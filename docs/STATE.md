@@ -41,6 +41,12 @@
 - Linux/KVM A/B/A/B count-20 batch measurements are retained with the delivery evidence and a benchstat summary. The host-only four-stream 4 KiB sample showed Seal at 21.30 µs batched versus 30.13 µs sequential, and Open at 21.34 µs versus 31.39 µs, both with zero allocations. The grouping executes four independent AES/IGE streams in the accelerated varied-key kernel; no Zen 4, Windows, or bare-metal conclusion is made.
 - SHA-NI remains selected by the existing runtime dispatch for message-key and derivation SHA-256 blocks. No speculative goroutine overlap was retained: it would add synchronization or allocation overhead on the two-vCPU host and was not required by the measured multistream path.
 
+## Dispatch checkpoint D
+
+- `GTG_KERNEL` accepts `purego`, `aesni-reference`, and `aesni-folded` on amd64. It is an explicit test and measurement override: automatic selection remains AES-NI-gated and keeps the folded default, while `purego` clears every native dispatch hook.
+- `core.Kernel` and `core.KernelVariants` expose the selected dispatch identity and available request names through the public `ige` package. The dispatch benchmark covers 16 B, 4 KiB, 64 KiB, and 1 MiB in both directions, and subprocess tests force every available override through a full round trip.
+- This checkpoint does not claim a VAES or AVX-512 implementation, a cache tuner, or a completed 2/4/6/8 varying-key redesign. Those remain target-specific investigation items rather than unsupported dispatch claims.
+
 ## Current work order
 
 1. Complete varying-key IGE batch selection, dispatch controls, and target-host kernel investigation.

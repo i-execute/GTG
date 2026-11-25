@@ -28,6 +28,15 @@ var nativeIGEReferenceEncrypt func([]byte, []byte, *[240]byte)
 var nativeIGEReferenceDecrypt func([]byte, []byte, *[240]byte)
 var nativeIGEEncrypt4Varied func(*IGEKeyStream, uintptr)
 var nativeIGEDecrypt4Varied func(*IGEKeyStream, uintptr)
+var selectedIGEKernel = "purego"
+
+func Kernel() string {
+	return selectedIGEKernel
+}
+
+func KernelVariants() []string {
+	return []string{"purego", "aesni-reference", "aesni-folded"}
+}
 
 func NewIGE(key []byte) (*IGE, error) {
 	if len(key) != 32 {

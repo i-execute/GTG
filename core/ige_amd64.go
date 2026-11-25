@@ -1,16 +1,46 @@
 package core
 
+import "os"
+
 func init() {
-	if hasAESNI() {
-		nativeIGEPrepare = expand256AESNI
-		nativeIGEEncrypt = encryptIGEFoldAESNI
-		nativeIGEDecrypt = decryptIGEFoldAESNI
-		nativeIGEEncrypt4 = encryptIGE4AESNI
-		nativeIGEReferenceEncrypt = referenceIGEEncryptAESNI
-		nativeIGEReferenceDecrypt = referenceIGEDecryptAESNI
-		nativeIGEEncrypt4Varied = encryptIGE4VariedAESNI
-		nativeIGEDecrypt4Varied = decryptIGE4VariedAESNI
+	if !hasAESNI() {
+		return
 	}
+	configureAESNIKernel(os.Getenv("GTG_KERNEL"))
+}
+
+func configureAESNIKernel(requested string) {
+	nativeIGEPrepare = nil
+	nativeIGEEncrypt = nil
+	nativeIGEDecrypt = nil
+	nativeIGEEncrypt4 = nil
+	nativeIGEReferenceEncrypt = nil
+	nativeIGEReferenceDecrypt = nil
+	nativeIGEEncrypt4Varied = nil
+	nativeIGEDecrypt4Varied = nil
+	if requested == "purego" {
+		selectedIGEKernel = "purego"
+		return
+	}
+	nativeIGEPrepare = expand256AESNI
+	nativeIGEEncrypt4 = encryptIGE4AESNI
+	nativeIGEReferenceEncrypt = referenceIGEEncryptAESNI
+	nativeIGEReferenceDecrypt = referenceIGEDecryptAESNI
+	if requested == "aesni-reference" {
+		nativeIGEEncrypt = encryptIGEAESNI
+		nativeIGEDecrypt = decryptIGEAESNI
+		selectedIGEKernel = "aesni-reference"
+		return
+	}
+	nativeIGEEncrypt = encryptIGEFoldAESNI
+	nativeIGEDecrypt = decryptIGEFoldAESNI
+	nativeIGEEncrypt4Varied = encryptIGE4VariedAESNI
+	nativeIGEDecrypt4Varied = decryptIGE4VariedAESNI
+	if requested == "aesni-folded" {
+		selectedIGEKernel = "aesni-folded"
+		return
+	}
+	selectedIGEKernel = "aesni-folded"
 }
 
 func hasAESNI() bool

@@ -5,6 +5,7 @@ func init() {
 		nativeIGEPrepare = expand256ARM
 		nativeIGEEncrypt = encryptIGEARM
 		nativeIGEDecrypt = decryptIGEARM
+		selectedIGEKernel = "arm-aes"
 	}
 }
 
