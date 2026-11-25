@@ -61,6 +61,13 @@
 4. Run fuzz, full-package cross-build, scans, and release packaging after each additional checkpoint.
 5. Keep benchmark work in GTG-bench only; do not add external-comparison material to GTG.
 
+## Delivery checkpoint F
+
+- Final Linux validation with Go 1.27.4 and `GOGC=20` passed: single-worker package tests, vet, assembly declaration vet, and race tests. Bounded ten-second fuzz campaigns passed for direct IGE, varied-key IGE batch, and MTProto Seal/Open batch paths.
+- CGO-disabled package builds passed for Linux amd64 and arm64 plus Windows amd64 and arm64. These are compile checks only; they do not substitute for Windows execution.
+- `git fsck --full`, staged-diff checks, next-branch author/committer checks, and full-history tracked-blob and commit-message scans for prohibited comparison names passed. `main` and tags remained unchanged.
+- Final benchmark evidence remains bounded to the Linux Intel KVM host. It is not a claim about Zen 4, Windows, or bare-metal behavior.
+
 ## Required verification before any delivery
 
 ```text
