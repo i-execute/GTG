@@ -20,6 +20,7 @@ type MTProto struct {
 	expected [16]byte
 	actual   [16]byte
 	engine   IGE
+	batch    [4]IGEKeyStream
 	padding  paddingRNG
 }
 
@@ -67,6 +68,7 @@ func (x *MTProto) Destroy() {
 	clear(x.engine.key[:])
 	clear(x.engine.enc[:])
 	clear(x.engine.dec[:])
+	clear(x.batch[:])
 	x.engine.block = nil
 	x.padding.clear()
 	x.hash.reset()
@@ -193,6 +195,97 @@ func (x *MTProto) AuthorizationKeyID() [8]byte {
 }
 
 func (x *MTProto) SealBatch(streams []MTProtoSealStream) error {
+	if err := validateSealBatch(streams); err != nil {
+		return err
+	}
+	if !batchDistinctSeal(streams) || nativeIGEPrepare == nil || len(streams) < 4 {
+		return sealBatchSequential(streams)
+	}
+	processed := 0
+	for len(streams)-processed >= 4 {
+		group := streams[processed : processed+4]
+		keys := &group[0].Box.batch
+		for i := range group {
+			stream := &group[i]
+			stream.Box.messageKey(&stream.Box.expected, stream.Plaintext, stream.Direction)
+			stream.Box.derive(&stream.Box.expected, stream.Direction)
+			stream.Ciphertext = stream.Dst[:len(stream.Dst)+len(stream.Plaintext)]
+			if err := stream.Box.prepareTransform(); err != nil {
+				clear(keys[:])
+				clearSealBatch(group)
+				return err
+			}
+			keys[i] = IGEKeyStream{IGE: &stream.Box.engine, Dst: stream.Ciphertext[len(stream.Dst):], Src: stream.Plaintext, IV: stream.Box.iv[:]}
+		}
+		if err := EncryptBatchVaried(keys[:]); err != nil {
+			clear(keys[:])
+			clearSealBatch(group)
+			return err
+		}
+		clear(keys[:])
+		for i := range group {
+			stream := &group[i]
+			stream.MessageKey = stream.Box.expected
+			clear(stream.Box.expected[:])
+			stream.Box.finishTransform()
+		}
+		processed += 4
+	}
+	return sealBatchSequential(streams[processed:])
+}
+
+func (x *MTProto) OpenBatch(streams []MTProtoOpenStream) error {
+	if err := validateOpenBatch(streams); err != nil {
+		return err
+	}
+	if !batchDistinctOpen(streams) || nativeIGEPrepare == nil || len(streams) < 4 {
+		return openBatchSequential(streams)
+	}
+	processed := 0
+	for len(streams)-processed >= 4 {
+		group := streams[processed : processed+4]
+		keys := &group[0].Box.batch
+		for i := range group {
+			stream := &group[i]
+			copy(stream.Box.expected[:], stream.MessageKey)
+			stream.Box.derive(&stream.Box.expected, stream.Direction)
+			stream.Plaintext = stream.Dst[:len(stream.Dst)+len(stream.Ciphertext)]
+			if err := stream.Box.prepareTransform(); err != nil {
+				clear(keys[:])
+				clearOpenBatch(streams[:processed+4])
+				return err
+			}
+			keys[i] = IGEKeyStream{IGE: &stream.Box.engine, Dst: stream.Plaintext[len(stream.Dst):], Src: stream.Ciphertext, IV: stream.Box.iv[:]}
+		}
+		if err := DecryptBatchVaried(keys[:]); err != nil {
+			clear(keys[:])
+			clearOpenBatch(streams[:processed+4])
+			return err
+		}
+		clear(keys[:])
+		valid := 1
+		for i := range group {
+			stream := &group[i]
+			stream.Box.messageKey(&stream.Box.actual, stream.Plaintext[len(stream.Dst):], stream.Direction)
+			valid &= subtle.ConstantTimeCompare(stream.Box.actual[:], stream.Box.expected[:])
+			clear(stream.Box.actual[:])
+			clear(stream.Box.expected[:])
+			stream.Box.finishTransform()
+		}
+		if valid != 1 {
+			clearOpenBatch(streams[:processed+4])
+			return ErrMTProtoMessageKey
+		}
+		processed += 4
+	}
+	if err := openBatchSequential(streams[processed:]); err != nil {
+		clearOpenBatch(streams[:processed])
+		return err
+	}
+	return nil
+}
+
+func validateSealBatch(streams []MTProtoSealStream) error {
 	for i := range streams {
 		stream := &streams[i]
 		if stream.Box == nil {
@@ -205,22 +298,13 @@ func (x *MTProto) SealBatch(streams []MTProtoSealStream) error {
 			return ErrMTProtoDestination
 		}
 		if stream.Direction > ServerToClient {
-			return errors.New("gtg: invalid MTProto direction")
+			return ErrMTProtoPacket
 		}
-	}
-	for i := range streams {
-		stream := &streams[i]
-		messageKey, ciphertext, err := stream.Box.Seal(stream.Dst, stream.Plaintext, stream.Direction)
-		if err != nil {
-			return err
-		}
-		stream.MessageKey = messageKey
-		stream.Ciphertext = ciphertext
 	}
 	return nil
 }
 
-func (x *MTProto) OpenBatch(streams []MTProtoOpenStream) error {
+func validateOpenBatch(streams []MTProtoOpenStream) error {
 	for i := range streams {
 		stream := &streams[i]
 		if stream.Box == nil {
@@ -236,18 +320,82 @@ func (x *MTProto) OpenBatch(streams []MTProtoOpenStream) error {
 			return ErrMTProtoDestination
 		}
 		if stream.Direction > ServerToClient {
-			return errors.New("gtg: invalid MTProto direction")
+			return ErrMTProtoPacket
 		}
 	}
+	return nil
+}
+
+func batchDistinctSeal(streams []MTProtoSealStream) bool {
+	for i := range streams {
+		for j := 0; j < i; j++ {
+			if streams[i].Box == streams[j].Box {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+func batchDistinctOpen(streams []MTProtoOpenStream) bool {
+	for i := range streams {
+		for j := 0; j < i; j++ {
+			if streams[i].Box == streams[j].Box {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+func sealBatchSequential(streams []MTProtoSealStream) error {
+	for i := range streams {
+		stream := &streams[i]
+		messageKey, ciphertext, err := stream.Box.Seal(stream.Dst, stream.Plaintext, stream.Direction)
+		if err != nil {
+			return err
+		}
+		stream.MessageKey = messageKey
+		stream.Ciphertext = ciphertext
+	}
+	return nil
+}
+
+func openBatchSequential(streams []MTProtoOpenStream) error {
 	for i := range streams {
 		stream := &streams[i]
 		plaintext, err := stream.Box.Open(stream.Dst, stream.MessageKey, stream.Ciphertext, stream.Direction)
 		if err != nil {
+			clearOpenBatch(streams[:i+1])
 			return err
 		}
 		stream.Plaintext = plaintext
 	}
 	return nil
+}
+
+func clearSealBatch(streams []MTProtoSealStream) {
+	for i := range streams {
+		stream := &streams[i]
+		if stream.Box != nil {
+			clear(stream.Box.expected[:])
+			stream.Box.finishTransform()
+		}
+		clear(stream.Ciphertext)
+	}
+}
+
+func clearOpenBatch(streams []MTProtoOpenStream) {
+	for i := range streams {
+		stream := &streams[i]
+		if stream.Box != nil {
+			clear(stream.Box.actual[:])
+			clear(stream.Box.expected[:])
+			stream.Box.finishTransform()
+		}
+		clear(stream.Plaintext)
+		stream.Plaintext = nil
+	}
 }
 
 func (x *MTProto) messageKey(out *[16]byte, plaintext []byte, direction Direction) {
@@ -287,19 +435,25 @@ func (x *MTProto) transform(dst, src []byte, decrypt bool) error {
 	if len(src) == 0 {
 		return nil
 	}
-	copy(x.engine.key[:], x.key[:])
+	if err := x.prepareTransform(); err != nil {
+		return err
+	}
+	defer x.finishTransform()
 	if nativeIGEPrepare != nil {
-		nativeIGEPrepare(&x.engine.key, &x.engine.enc, &x.engine.dec)
 		if decrypt {
 			nativeIGEDecrypt(dst, src, &x.engine.dec, &x.iv)
 		} else {
 			nativeIGEEncrypt(dst, src, &x.engine.enc, &x.iv)
 		}
-		clear(x.engine.key[:])
-		clear(x.engine.enc[:])
-		clear(x.engine.dec[:])
-		clear(x.key[:])
-		clear(x.iv[:])
+		return nil
+	}
+	return x.engine.transform(dst, src, x.iv[:], decrypt)
+}
+
+func (x *MTProto) prepareTransform() error {
+	copy(x.engine.key[:], x.key[:])
+	if nativeIGEPrepare != nil {
+		nativeIGEPrepare(&x.engine.key, &x.engine.enc, &x.engine.dec)
 		return nil
 	}
 	block, err := aes.NewCipher(x.key[:])
@@ -307,10 +461,14 @@ func (x *MTProto) transform(dst, src []byte, decrypt bool) error {
 		return err
 	}
 	x.engine.block = block
-	err = x.engine.transform(dst, src, x.iv[:], decrypt)
+	return nil
+}
+
+func (x *MTProto) finishTransform() {
 	x.engine.block = nil
 	clear(x.engine.key[:])
+	clear(x.engine.enc[:])
+	clear(x.engine.dec[:])
 	clear(x.key[:])
 	clear(x.iv[:])
-	return err
 }

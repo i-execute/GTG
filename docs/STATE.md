@@ -32,11 +32,20 @@
 - Linux/KVM A/B/A/B (`count=20`, `benchstat`) retained the folded decrypt path: 4 KiB 3.598 µs versus 3.671 µs baseline, 64 KiB 57.98 µs versus 59.00 µs, and 1 MiB 932.5 µs versus 949.6 µs.
 - The 4096-block continuous-chain ceiling on this Intel/KVM host was 52.20 µs encrypt and 52.38 µs decrypt. IGE caller-buffer encrypt was 52.38 µs and folded decrypt 57.50 µs, approximately 91.1% of the decrypt chain ceiling. The requested 97% target was not reached on this host; no unsupported extrapolation is made.
 
+## Crypto checkpoint C
+
+- `SealBatch` and `OpenBatch` now use the existing four-message varied-key AES path for distinct batches of four or more streams, while smaller, repeated-box, and pure-Go-dispatch cases retain the sequential path. The public API remains zero-allocation after caller buffers and boxes are established.
+- Batch Open derives, decrypts, hashes, and constant-time verifies every stream in a native four-message group before it returns any plaintext from that group. A mismatch clears all processed batch output and returns the existing unified rejection error.
+- The existing two-worker `MTProtoPool` Open path now clears packet and payload output for all Open streams if any stream fails. This preserves a usable independent-message pipeline without releasing mixed authenticated and rejected results.
+- Differential batch tests compare four, six, and eight streams at 16 B and 4 KiB with sequential Seal/Open. Authentication-rejection tests verify batch and pool clearing. `FuzzMTProtoBatch` exercises the new Seal/Open batch path.
+- Linux/KVM A/B/A/B count-20 batch measurements are retained with the delivery evidence and a benchstat summary. The host-only four-stream 4 KiB sample showed Seal at 21.30 µs batched versus 30.13 µs sequential, and Open at 21.34 µs versus 31.39 µs, both with zero allocations. The grouping executes four independent AES/IGE streams in the accelerated varied-key kernel; no Zen 4, Windows, or bare-metal conclusion is made.
+- SHA-NI remains selected by the existing runtime dispatch for message-key and derivation SHA-256 blocks. No speculative goroutine overlap was retained: it would add synchronization or allocation overhead on the two-vCPU host and was not required by the measured multistream path.
+
 ## Current work order
 
-1. Add bounded MTProto Seal/Open benchmark coverage and analyze only retained A/B/A/B results on the actual target host.
+1. Complete varying-key IGE batch selection, dispatch controls, and target-host kernel investigation.
 2. Audit schema regeneration and extend transport lifecycle, update handling, and recovery paths with protocol-level tests.
-3. Extend GTG-bench timer calibration, operation matrix, system reporting, and keyboard interaction independently of GTG source.
+3. Extend GTG-bench kernel reporting, timer verification, and worker-series credibility independently of GTG source.
 4. Run fuzz, full-package cross-build, scans, and release packaging after each additional checkpoint.
 5. Keep benchmark work in GTG-bench only; do not add external-comparison material to GTG.
 

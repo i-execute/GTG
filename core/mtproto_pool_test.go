@@ -2,6 +2,7 @@ package core
 
 import (
 	"bytes"
+	"errors"
 	"testing"
 )
 
@@ -35,6 +36,44 @@ func TestMTProtoPool(t *testing.T) {
 	for i := range streams {
 		if !bytes.Equal(streams[i].Payload[:len(plain[i])], plain[i]) {
 			t.Fatalf("stream=%d", i)
+		}
+	}
+}
+
+func TestMTProtoPoolOpenRejectsAtomically(t *testing.T) {
+	pool, err := NewMTProtoPool(2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer pool.Close()
+	streams := make([]MTProtoPacketStream, 4)
+	for i := range streams {
+		box, err := NewMTProto(makePattern(256, byte(201+i)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		packet := make([]byte, 24+4096, 24+4096+1024)
+		copy(packet[24:], makePattern(4096, byte(221+i)))
+		streams[i] = MTProtoPacketStream{Box: box, Packet: packet, Direction: ClientToServer}
+	}
+	if err := pool.Process(streams); err != nil {
+		t.Fatal(err)
+	}
+	for i := range streams {
+		streams[i].Open = true
+	}
+	streams[2].Packet[8] ^= 1
+	if err := pool.Process(streams); !errors.Is(err, ErrMTProtoPacket) {
+		t.Fatalf("error=%v", err)
+	}
+	for i := range streams {
+		if streams[i].Payload != nil {
+			t.Fatalf("stream=%d payload was retained", i)
+		}
+		for _, value := range streams[i].Packet {
+			if value != 0 {
+				t.Fatalf("stream=%d packet was retained", i)
+			}
 		}
 	}
 }

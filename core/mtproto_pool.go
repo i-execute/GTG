@@ -76,6 +76,14 @@ func (p *MTProtoPool) Process(streams []MTProtoPacketStream) error {
 			break
 		}
 	}
+	if err != nil {
+		for i := range streams {
+			if streams[i].Open {
+				clear(streams[i].Packet)
+				streams[i].Payload = nil
+			}
+		}
+	}
 	p.streams = nil
 	p.active = false
 	p.mu.Unlock()
