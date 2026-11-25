@@ -34,6 +34,43 @@ func FuzzIGE(f *testing.F) {
 	})
 }
 
+func FuzzIGEVariedBatch(f *testing.F) {
+	f.Add([]byte("key"), []byte("iv"), []byte("payload"), byte(4))
+	f.Fuzz(func(t *testing.T, keySeed, ivSeed, payload []byte, countByte byte) {
+		if len(payload) > 65536 {
+			payload = payload[:65536]
+		}
+		payload = payload[:len(payload)&^15]
+		count := 2 + int(countByte%4)*2
+		streams := make([]IGEKeyStream, count)
+		wants := make([][]byte, count)
+		for i := range streams {
+			key := sha256.Sum256(append(append([]byte(nil), keySeed...), byte(i)))
+			iv := sha256.Sum256(append(append([]byte(nil), ivSeed...), byte(i)))
+			engine, err := NewIGE(key[:])
+			if err != nil {
+				t.Fatal(err)
+			}
+			streams[i] = IGEKeyStream{IGE: engine, Src: append([]byte(nil), payload...), Dst: make([]byte, len(payload)), IV: iv[:]}
+			wants[i] = append([]byte(nil), payload...)
+		}
+		if err := EncryptBatchVaried(streams); err != nil {
+			t.Fatal(err)
+		}
+		for i := range streams {
+			streams[i].Src = streams[i].Dst
+		}
+		if err := DecryptBatchVaried(streams); err != nil {
+			t.Fatal(err)
+		}
+		for i := range streams {
+			if !bytes.Equal(streams[i].Dst, wants[i]) {
+				t.Fatalf("stream=%d round-trip mismatch", i)
+			}
+		}
+	})
+}
+
 func FuzzMTProtoBatch(f *testing.F) {
 	f.Add([]byte("authorization key"), []byte("batch payload"))
 	f.Add(make([]byte, 256), make([]byte, 65536))

@@ -45,7 +45,8 @@
 
 - `GTG_KERNEL` accepts `purego`, `aesni-reference`, and `aesni-folded` on amd64. It is an explicit test and measurement override: automatic selection remains AES-NI-gated and keeps the folded default, while `purego` clears every native dispatch hook.
 - `core.Kernel` and `core.KernelVariants` expose the selected dispatch identity and available request names through the public `ige` package. The dispatch benchmark covers 16 B, 4 KiB, 64 KiB, and 1 MiB in both directions, and subprocess tests force every available override through a full round trip.
-- This checkpoint does not claim a VAES or AVX-512 implementation, a cache tuner, or a completed 2/4/6/8 varying-key redesign. Those remain target-specific investigation items rather than unsupported dispatch claims.
+- `FuzzIGEVariedBatch` covers two, four, six, and eight varied-key streams in both directions. The existing transform already accepts those counts and uses four-stream native groups when eligible; tails retain the checked scalar path.
+- This checkpoint does not claim a VAES or AVX-512 implementation or a cache tuner. Same-message IGE decrypt feedback makes the next block depend on the preceding plaintext, so two- and four-block unrolling cannot create independent AES decrypt chains; no unroll variant was retained without measured evidence. These remain target-specific investigation items rather than unsupported dispatch claims.
 
 ## Current work order
 
