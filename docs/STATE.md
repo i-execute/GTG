@@ -48,6 +48,11 @@
 - `FuzzIGEVariedBatch` covers two, four, six, and eight varied-key streams in both directions. The existing transform already accepts those counts and uses four-stream native groups when eligible; tails retain the checked scalar path.
 - This checkpoint does not claim a VAES or AVX-512 implementation or a cache tuner. Same-message IGE decrypt feedback makes the next block depend on the preceding plaintext, so two- and four-block unrolling cannot create independent AES decrypt chains; no unroll variant was retained without measured evidence. These remain target-specific investigation items rather than unsupported dispatch claims.
 
+## Output-overhead checkpoint E
+
+- Fresh allocating output was measured separately from caller-buffer IGE without unsafe runtime hooks or a hidden buffer pool. Linux/KVM A/B/A/B count-20 at 4 KiB measured caller-buffer encrypt at 3.270 µs and fresh allocation at 5.703 µs; at 1 MiB it measured 852.0 µs and 2.392 ms. Caller buffers remained zero allocation; fresh form was exactly one allocation and the body size per operation.
+- No allocation-elision change was retained. Reusing a caller-visible allocation or retaining it in a hidden pool would change ownership, lifetime, or zeroization behavior. The public caller-buffer API remains the safe high-throughput form, and benchmark comparisons record allocating and caller-buffer forms separately.
+
 ## Current work order
 
 1. Complete varying-key IGE batch selection, dispatch controls, and target-host kernel investigation.
