@@ -28,10 +28,15 @@ func TestIGEDecryptDifferential(t *testing.T) {
 		if !bytes.Equal(baseline, want) {
 			t.Fatalf("baseline mismatch size=%d", size)
 		}
+		folded := make([]byte, size)
+		decryptIGEFoldAESNI(folded, ciphertext, &ige.dec, (*[32]byte)(iv))
+		if !bytes.Equal(folded, want) {
+			t.Fatalf("folded mismatch size=%d", size)
+		}
 		inplace := append([]byte(nil), ciphertext...)
-		decryptIGEAESNI(inplace, inplace, &ige.dec, (*[32]byte)(iv))
+		decryptIGEFoldAESNI(inplace, inplace, &ige.dec, (*[32]byte)(iv))
 		if !bytes.Equal(inplace, want) {
-			t.Fatalf("in-place mismatch size=%d", size)
+			t.Fatalf("in-place folded mismatch size=%d", size)
 		}
 	}
 }

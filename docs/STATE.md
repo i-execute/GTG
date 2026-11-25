@@ -25,6 +25,13 @@
 - Split vault OS-dependent memory locking and file-lock behavior behind allowed build tags so session and vault paths cross-compile for Linux and Windows targets without cgo.
 - Ran `FuzzStoreOpen` for a bounded 30-second single-worker campaign under `GOGC=20`. It completed without a crash, failure, or persisted corpus addition; it is bounded malformed-input evidence, not an exhaustive security proof.
 
+## Crypto checkpoint B
+
+- Added an AES-NI folded IGE decrypt kernel. It carries the next IGE input through the final AES decrypt round, preserves exact in-place behavior, and remains behind the existing pure-Go fallback on systems without AES-NI.
+- Differential validation covers caller-buffer and in-place decrypt against `crypto/aes` IGE reference vectors across 16 B through 64 KiB. Kernel benchmark rows report zero allocations.
+- Linux/KVM A/B/A/B (`count=20`, `benchstat`) retained the folded decrypt path: 4 KiB 3.598 µs versus 3.671 µs baseline, 64 KiB 57.98 µs versus 59.00 µs, and 1 MiB 932.5 µs versus 949.6 µs.
+- The 4096-block continuous-chain ceiling on this Intel/KVM host was 52.20 µs encrypt and 52.38 µs decrypt. IGE caller-buffer encrypt was 52.38 µs and folded decrypt 57.50 µs, approximately 91.1% of the decrypt chain ceiling. The requested 97% target was not reached on this host; no unsupported extrapolation is made.
+
 ## Current work order
 
 1. Add bounded MTProto Seal/Open benchmark coverage and analyze only retained A/B/A/B results on the actual target host.
