@@ -26,6 +26,8 @@ var nativeIGEDecrypt func([]byte, []byte, *[240]byte, *[32]byte)
 var nativeIGEEncrypt4 func(*IGEStream, *[240]byte, uintptr)
 var nativeIGEReferenceEncrypt func([]byte, []byte, *[240]byte)
 var nativeIGEReferenceDecrypt func([]byte, []byte, *[240]byte)
+var nativeIGEEncrypt2Varied func(*IGEKeyStream, uintptr)
+var nativeIGEDecrypt2Varied func(*IGEKeyStream, uintptr)
 var nativeIGEEncrypt4Varied func(*IGEKeyStream, uintptr)
 var nativeIGEDecrypt4Varied func(*IGEKeyStream, uintptr)
 var selectedIGEKernel = "purego"
@@ -35,7 +37,7 @@ func Kernel() string {
 }
 
 func KernelVariants() []string {
-	return []string{"purego", "aesni-reference", "aesni-folded"}
+	return []string{"purego", "aesni-reference", "aesni-folded", "vaes2", "vaes4"}
 }
 
 func NewIGE(key []byte) (*IGE, error) {
@@ -214,6 +216,19 @@ func transformBatchVaried(streams []IGEKeyStream, decrypt bool) error {
 			if !decrypt && nativeIGEEncrypt4Varied != nil {
 				nativeIGEEncrypt4Varied(&streams[0], blocks)
 				streams = streams[4:]
+				continue
+			}
+		}
+		if len(streams) >= 2 && len(streams[0].Src) != 0 && equalStreamBlockCounts(streams[:2]) {
+			blocks := uintptr(len(streams[0].Src) >> 4)
+			if decrypt && nativeIGEDecrypt2Varied != nil {
+				nativeIGEDecrypt2Varied(&streams[0], blocks)
+				streams = streams[2:]
+				continue
+			}
+			if !decrypt && nativeIGEEncrypt2Varied != nil {
+				nativeIGEEncrypt2Varied(&streams[0], blocks)
+				streams = streams[2:]
 				continue
 			}
 		}
