@@ -11,6 +11,8 @@ var ErrMTProtoDestination = errors.New("gtg: MTProto destination capacity is too
 var ErrMTProtoMessageKey = errors.New("gtg: MTProto message key mismatch")
 var ErrMTProtoPacket = errors.New("gtg: MTProto packet rejected")
 
+var nativeMTProtoOpenFused func(dst, src []byte, dec *[240]byte, iv *[32]byte, state *[8]uint32, first *[64]byte, hashes uintptr)
+
 type MTProto struct {
 	auth     [256]byte
 	authID   [8]byte
@@ -114,12 +116,14 @@ func (x *MTProto) Open(dst, messageKey, ciphertext []byte, direction Direction) 
 	copy(x.expected[:], messageKey)
 	x.derive(&x.expected, direction)
 	out := dst[:len(dst)+len(ciphertext)]
-	err := x.transform(out[len(dst):], ciphertext, true)
-	if err != nil {
-		clear(out[len(dst):])
-		return nil, err
+	if !x.openFused(out[len(dst):], ciphertext, direction) {
+		err := x.transform(out[len(dst):], ciphertext, true)
+		if err != nil {
+			clear(out[len(dst):])
+			return nil, err
+		}
+		x.messageKey(&x.actual, out[len(dst):], direction)
 	}
-	x.messageKey(&x.actual, out[len(dst):], direction)
 	valid := subtle.ConstantTimeCompare(x.actual[:], x.expected[:]) == 1
 	clear(x.actual[:])
 	clear(x.expected[:])
@@ -174,12 +178,14 @@ func (x *MTProto) OpenInPlace(packet []byte, direction Direction) ([]byte, error
 	payload := packet[24:]
 	copy(x.expected[:], packet[8:24])
 	x.derive(&x.expected, direction)
-	if err := x.transform(payload, payload, true); err != nil {
-		clear(payload)
-		clear(x.expected[:])
-		return nil, ErrMTProtoPacket
+	if !x.openFused(payload, payload, direction) {
+		if err := x.transform(payload, payload, true); err != nil {
+			clear(payload)
+			clear(x.expected[:])
+			return nil, ErrMTProtoPacket
+		}
+		x.messageKey(&x.actual, payload, direction)
 	}
-	x.messageKey(&x.actual, payload, direction)
 	valid := subtle.ConstantTimeCompare(x.actual[:], x.expected[:])
 	clear(x.actual[:])
 	clear(x.expected[:])
@@ -429,6 +435,33 @@ func (x *MTProto) derive(messageKey *[16]byte, direction Direction) {
 	copy(x.iv[24:], b[24:])
 	clear(a[:])
 	clear(b[:])
+}
+
+func (x *MTProto) openFused(dst, src []byte, direction Direction) bool {
+	if nativeMTProtoOpenFused == nil || nativeIGEPrepare == nil || nativeSHA256Block == nil || !sha256StateUseNative || len(src) < 4096 {
+		return false
+	}
+	if err := x.prepareTransform(); err != nil {
+		return false
+	}
+	var full [32]byte
+	offset := int(direction) * 8
+	x.hash.reset()
+	copy(x.hash.x[:32], x.auth[88+offset:120+offset])
+	hashes := uintptr((len(src) + 32) / 64)
+	nativeMTProtoOpenFused(dst, src, &x.engine.dec, &x.iv, &x.hash.h, &x.hash.x, hashes)
+	remainder := (len(src) + 32) & 63
+	x.hash.length = uint64(len(src) + 32)
+	x.hash.nx = remainder
+	clear(x.hash.x[:])
+	if remainder != 0 {
+		copy(x.hash.x[:], dst[len(dst)-remainder:])
+	}
+	x.hash.sum(&full)
+	copy(x.actual[:], full[8:24])
+	clear(full[:])
+	x.finishTransform()
+	return true
 }
 
 func (x *MTProto) transform(dst, src []byte, decrypt bool) error {

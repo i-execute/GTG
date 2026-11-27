@@ -1,0 +1,132 @@
+#include "textflag.h"
+
+TEXT ·decryptIGEHashFused(SB), NOSPLIT, $128-88
+	MOVQ dst_base+0(FP), AX
+	MOVQ src_base+24(FP), BX
+	MOVQ src_len+32(FP), R8
+	SHRQ $4, R8
+	MOVQ dec+48(FP), DX
+	MOVQ iv+56(FP), SI
+	MOVQ state+64(FP), DI
+	MOVQ first+72(FP), R12
+	MOVQ hashes+80(FP), R11
+	MOVOU 0(SI), X1
+	MOVOU 16(SI), X2
+	XORQ R9, R9
+	MOVQ $2, R10
+mtproto_fused_loop:
+	MOVOU (BX), X4
+	MOVOU X4, X0
+	PXOR X2, X0
+	MOVOU 0(DX), X3
+	PXOR X3, X0
+	MOVOU 16(DX), X3
+	AESDEC X3, X0
+	MOVOU 32(DX), X3
+	AESDEC X3, X0
+	MOVOU 48(DX), X3
+	AESDEC X3, X0
+	MOVOU 64(DX), X3
+	AESDEC X3, X0
+	MOVOU 80(DX), X3
+	AESDEC X3, X0
+	MOVOU 96(DX), X3
+	AESDEC X3, X0
+	MOVOU 112(DX), X3
+	AESDEC X3, X0
+	MOVOU 128(DX), X3
+	AESDEC X3, X0
+	MOVOU 144(DX), X3
+	AESDEC X3, X0
+	MOVOU 160(DX), X3
+	AESDEC X3, X0
+	MOVOU 176(DX), X3
+	AESDEC X3, X0
+	MOVOU 192(DX), X3
+	AESDEC X3, X0
+	MOVOU 208(DX), X3
+	AESDEC X3, X0
+	MOVOU 224(DX), X3
+	AESDECLAST X3, X0
+	PXOR X1, X0
+	MOVOU X0, (AX)
+	CMPQ R9, $2
+	JAE mtproto_fused_no_first
+	MOVQ R9, SI
+	SHLQ $4, SI
+	ADDQ $32, SI
+	ADDQ R12, SI
+	MOVOU X0, (SI)
+mtproto_fused_no_first:
+	MOVOU X4, X1
+	MOVOU X0, X2
+	ADDQ $16, AX
+	ADDQ $16, BX
+	INCQ R9
+	DECQ R8
+	CMPQ R9, R10
+	JNE mtproto_fused_continue
+	TESTQ R11, R11
+	JE mtproto_fused_continue
+	MOVQ AX, 16(SP)
+	MOVQ BX, 24(SP)
+	MOVQ DX, 32(SP)
+	MOVQ R8, 40(SP)
+	MOVQ R9, 48(SP)
+	MOVQ R10, 56(SP)
+	MOVQ R11, 64(SP)
+	MOVOU X1, 72(SP)
+	MOVOU X2, 88(SP)
+	MOVQ DI, 104(SP)
+	MOVQ R12, 112(SP)
+	CMPQ R9, $2
+	JNE mtproto_fused_hash_dst
+	MOVQ R12, SI
+	JMP mtproto_fused_hash_call
+mtproto_fused_hash_dst:
+	LEAQ -64(AX), SI
+mtproto_fused_hash_call:
+	MOVQ DI, 0(SP)
+	MOVQ SI, 8(SP)
+	CALL ·sha256BlockNI(SB)
+	MOVQ 16(SP), AX
+	MOVQ 24(SP), BX
+	MOVQ 32(SP), DX
+	MOVQ 40(SP), R8
+	MOVQ 48(SP), R9
+	MOVQ 56(SP), R10
+	MOVQ 64(SP), R11
+	MOVOU 72(SP), X1
+	MOVOU 88(SP), X2
+	MOVQ 104(SP), DI
+	MOVQ 112(SP), R12
+	ADDQ $4, R10
+	DECQ R11
+mtproto_fused_continue:
+	TESTQ R8, R8
+	JNZ mtproto_fused_loop
+	PXOR X0, X0
+	PXOR X1, X1
+	PXOR X2, X2
+	PXOR X3, X3
+	PXOR X4, X4
+	PXOR X5, X5
+	PXOR X6, X6
+	PXOR X7, X7
+	PXOR X8, X8
+	PXOR X9, X9
+	PXOR X10, X10
+	PXOR X11, X11
+	PXOR X12, X12
+	PXOR X13, X13
+	PXOR X14, X14
+	PXOR X15, X15
+	MOVOU X0, 0(SP)
+	MOVOU X0, 16(SP)
+	MOVOU X0, 32(SP)
+	MOVOU X0, 48(SP)
+	MOVOU X0, 64(SP)
+	MOVOU X0, 80(SP)
+	MOVOU X0, 96(SP)
+	MOVOU X0, 112(SP)
+	RET
