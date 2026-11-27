@@ -2,7 +2,6 @@ package core
 
 import (
 	"errors"
-	"runtime"
 	"sync"
 )
 
@@ -32,7 +31,7 @@ type MTProtoPool struct {
 
 func NewMTProtoPool(workers int) (*MTProtoPool, error) {
 	if workers <= 0 {
-		workers = runtime.GOMAXPROCS(0)
+		workers = Tune().Workers
 	}
 	if workers <= 0 {
 		return nil, ErrMTProtoPool
