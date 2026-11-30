@@ -80,3 +80,10 @@ GOGC=20 go test -p 1 -race ./... -count=1
 ```
 
 Additional fuzz, cross-build, static scans, and live checks are tracked as work is added.
+
+## Live verification recovery checkpoint
+
+- The verified recovery input contains GTG `next` at `147a4da39063d57d3c6b87550d2e8f7aa8cb4984`; the expected later object is not present in the input or public remote. The public remote remains behind that recovery input. Work continues from the verified archive on `next` only.
+- Integration-tagged MTProto checks now read only the permitted API, bot, and chat environment names. The extra live-toggle and endpoint environment names were removed. `scripts/live-check.sh` exits successfully when the required bot values are absent and otherwise runs the bounded integration package set.
+- No permitted live environment values were set for this run. Live verification is therefore not verified live, with no network or chat action performed.
+- The recovered checkpoint predates the Bot HTTP API and unified runtime work requested for live parity. Their live scenarios are explicitly incomplete rather than represented as available.

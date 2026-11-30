@@ -14,14 +14,14 @@ import (
 )
 
 func TestIntegrationTestDCReqPQ(t *testing.T) {
-	if os.Getenv("GTG_TELEGRAM_INTEGRATION") != "1" {
-		t.Skip("set GTG_TELEGRAM_INTEGRATION=1 to enable the public test-DC probe")
+	apiID := os.Getenv("GTG_API_ID")
+	apiHash := []byte(os.Getenv("GTG_API_HASH"))
+	if apiID == "" || len(apiHash) == 0 {
+		clear(apiHash)
+		t.Skip("live test-DC probe requires GTG_API_ID and GTG_API_HASH")
 	}
-	target := os.Getenv("GTG_TELEGRAM_TEST_DC")
-	if target == "" {
-		target = "test-api.telegram.org:443"
-	}
-	connection, err := net.DialTimeout("tcp", target, 10*time.Second)
+	clear(apiHash)
+	connection, err := net.DialTimeout("tcp", "test-api.telegram.org:443", 10*time.Second)
 	if err != nil {
 		t.Skipf("test DC unavailable: %v", err)
 	}

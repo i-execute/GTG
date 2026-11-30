@@ -19,9 +19,6 @@ import (
 )
 
 func TestLiveBotSession(t *testing.T) {
-	if os.Getenv("GTG_LIVE") != "1" {
-		t.Skip("set GTG_LIVE=1 to enable live bot checks")
-	}
 	token := []byte(os.Getenv("GTG_BOT_TOKEN"))
 	apiHash := []byte(os.Getenv("GTG_API_HASH"))
 	apiID, err := strconv.Atoi(os.Getenv("GTG_API_ID"))
@@ -113,7 +110,7 @@ func TestLiveBotSession(t *testing.T) {
 	if _, err := restoredClient.GetMe(ctx); err != nil {
 		t.Fatal("restored getMe failed")
 	}
-	if os.Getenv("GTG_LIVE_MESSAGES") == "1" {
+	if os.Getenv("GTG_CHAT_ID") != "" {
 		runLiveMessageCheck(t, ctx, restoredClient)
 	}
 }

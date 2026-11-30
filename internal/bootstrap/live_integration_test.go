@@ -11,9 +11,13 @@ import (
 )
 
 func TestLiveBootstrapAuthorization(t *testing.T) {
-	if os.Getenv("GTG_LIVE") != "1" {
-		t.Skip("set GTG_LIVE=1 to enable live MTProto bootstrap authorization")
+	apiID := os.Getenv("GTG_API_ID")
+	apiHash := []byte(os.Getenv("GTG_API_HASH"))
+	if apiID == "" || len(apiHash) == 0 {
+		clear(apiHash)
+		t.Skip("live bootstrap requires GTG_API_ID and GTG_API_HASH")
 	}
+	clear(apiHash)
 	endpoints := []struct {
 		address string
 		test    bool
