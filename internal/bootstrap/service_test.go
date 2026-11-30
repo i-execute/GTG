@@ -51,10 +51,13 @@ func TestFutureSaltMergeAndPublicInputBounds(t *testing.T) {
 	if _, _, err := session.DestroyAuthKey(nil, DestroyAuthKeyConfirmation{}); err != ErrConfirmation {
 		t.Fatal("destructive action accepted without confirmation")
 	}
-	if ids := serviceIDs([]uint64{1, 2}); len(ids) != 2 {
+	if ids, ok := serviceIDs([]uint64{1, 2}); !ok || len(ids) != 2 {
 		t.Fatal("service IDs rejected")
 	}
-	if ids := serviceIDs([]uint64{0}); ids != nil {
+	if _, ok := serviceIDs([]uint64{0}); ok {
 		t.Fatal("zero service ID accepted")
+	}
+	if _, _, err := session.RequestState(nil, []uint64{0}); err != ErrEncrypted {
+		t.Fatal("zero request-state ID accepted")
 	}
 }

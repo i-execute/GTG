@@ -78,18 +78,27 @@ func (x *EncryptedSession) DestroyAuthKey(ctx context.Context, confirmation Dest
 }
 
 func (x *EncryptedSession) RequestState(ctx context.Context, messageIDs []uint64) (uint64, [][]byte, error) {
-	return x.exchangeDynamic(ctx, tl.Dynamic{Name: "msgs_state_req", Fields: map[string]any{"msg_ids": serviceIDs(messageIDs)}})
+	ids, ok := serviceIDs(messageIDs)
+	if !ok {
+		return 0, nil, ErrEncrypted
+	}
+	return x.exchangeDynamic(ctx, tl.Dynamic{Name: "msgs_state_req", Fields: map[string]any{"msg_ids": ids}})
 }
 
 func (x *EncryptedSession) RequestResend(ctx context.Context, messageIDs []uint64) (uint64, [][]byte, error) {
-	return x.exchangeDynamic(ctx, tl.Dynamic{Name: "msg_resend_req", Fields: map[string]any{"msg_ids": serviceIDs(messageIDs)}})
+	ids, ok := serviceIDs(messageIDs)
+	if !ok {
+		return 0, nil, ErrEncrypted
+	}
+	return x.exchangeDynamic(ctx, tl.Dynamic{Name: "msg_resend_req", Fields: map[string]any{"msg_ids": ids}})
 }
 
 func (x *EncryptedSession) RequestAllInfo(ctx context.Context, messageIDs []uint64, info string) (uint64, [][]byte, error) {
-	if len(info) > 4096 {
+	ids, ok := serviceIDs(messageIDs)
+	if !ok || len(info) > 4096 {
 		return 0, nil, ErrEncrypted
 	}
-	return x.exchangeDynamic(ctx, tl.Dynamic{Name: "msgs_all_info", Fields: map[string]any{"msg_ids": serviceIDs(messageIDs), "info": info}})
+	return x.exchangeDynamic(ctx, tl.Dynamic{Name: "msgs_all_info", Fields: map[string]any{"msg_ids": ids, "info": info}})
 }
 
 func (x *EncryptedSession) PingDelayDisconnect(ctx context.Context, pingID uint64, disconnect time.Duration) (uint64, [][]byte, error) {
@@ -191,16 +200,16 @@ func selectFutureSalt(values []FutureSalt, unix int64) (int64, bool) {
 	return 0, false
 }
 
-func serviceIDs(values []uint64) []any {
+func serviceIDs(values []uint64) ([]any, bool) {
 	if len(values) == 0 || len(values) > 64 {
-		return nil
+		return nil, false
 	}
 	out := make([]any, len(values))
 	for index, value := range values {
 		if value == 0 {
-			return nil
+			return nil, false
 		}
 		out[index] = int64(value)
 	}
-	return out
+	return out, true
 }
