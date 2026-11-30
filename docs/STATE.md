@@ -103,5 +103,5 @@ Additional fuzz, cross-build, static scans, and live checks are tracked as work 
 ## Decoder fuzzing recovery checkpoint
 
 - The ordinary dynamic decoder fuzz target no longer imports the generated codec benchmark dependency. The benchmark source is opt-in behind the `benchmark` build tag, while the fuzz target builds a 97-declaration schema with flags, vectors, fixed integers, scalar byte/text values, and nesting.
-- A single-worker ten-minute dynamic decoder campaign completed 18,462,300 executions without a panic, failure, or retained crash input. The target compiled and ran under the constrained host budget.
-- The complete generated-schema target is isolated behind `fullfuzz`; `docs/FUZZING.md` records the command for a larger owner machine. Typed reduced-schema fuzz generation and the absent Bot API/Fake-TLS/WebSocket boundaries remain incomplete in the recovered checkpoint.
+- A single-worker ten-minute dynamic decoder campaign completed 17,931,797 executions after the reduced-registry split, without a panic, failure, or retained crash input. The target compiled and ran under the constrained host budget.
+- The complete generated-schema target is isolated behind `fullfuzz`; `docs/FUZZING.md` records the command for a larger owner machine. The reduced registry is now an independent `internal/tlfuzz` package. Typed reduced-schema generation and the absent Bot API/Fake-TLS/WebSocket boundaries remain incomplete in the recovered checkpoint.
