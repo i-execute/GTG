@@ -2,7 +2,7 @@
 
 ## Small dynamic target
 
-The ordinary `tl` fuzz target imports the dynamic codec and a generated-at-test-time 97-declaration schema only. It does not import the full generated declaration surface. The schema includes two flag words, true flags, vectors, bytes, strings, fixed 128-bit and 256-bit values, nested objects, and result-type variants. Bounds are intentionally lower than production defaults to prioritize malformed-input coverage within a small worker memory budget.
+The ordinary `tl` fuzz target imports the dynamic codec and `internal/tlfuzz`, a small 97-declaration registry package. It does not import the full generated declaration surface. The schema includes two flag words, true flags, vectors, bytes, strings, fixed 128-bit and 256-bit values, nested objects, and result-type variants. Bounds are intentionally lower than production defaults to prioritize malformed-input coverage within a small worker memory budget.
 
 ```text
 go test -p 1 ./tl -run '^$' -fuzz '^FuzzDynamicDecode$' -fuzztime=10m -parallel=1

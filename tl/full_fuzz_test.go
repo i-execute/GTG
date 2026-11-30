@@ -1,11 +1,12 @@
 //go:build fullfuzz
 
-package tl
+package tl_test
 
 import (
 	"testing"
 
 	"github.com/i-execute/GTG/internal/tlgen"
+	"github.com/i-execute/GTG/tl"
 )
 
 func FuzzFullGeneratedDynamicDecode(f *testing.F) {
@@ -22,6 +23,6 @@ func FuzzFullGeneratedDynamicDecode(f *testing.F) {
 		if len(input) > 1<<20 {
 			t.Skip()
 		}
-		_, _, _ = schema.DecodeWithLimits(input, Limits{MaxInput: 1 << 20, MaxBytes: 1 << 18, MaxVector: 4096, MaxDepth: 16})
+		_, _, _ = schema.DecodeWithLimits(input, tl.Limits{MaxInput: 1 << 20, MaxBytes: 1 << 18, MaxVector: 4096, MaxDepth: 16})
 	})
 }
