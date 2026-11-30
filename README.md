@@ -18,6 +18,7 @@ go test -p 1 ./... -count=1
 go vet -p 1 ./...
 go test -p 1 -race ./... -count=1
 go vet -asmdecl ./core
+scripts/check-examples.sh
 ```
 
 `-p 1` is suitable for constrained builders with the generated TL surface. It changes only package-build parallelism.
@@ -65,4 +66,7 @@ Do not treat GTG as a complete Telegram client. Full session negotiation, autono
 - [Entities](docs/entities.md)
 - [Authorization](docs/authorization.md)
 - [High-level API](docs/api.md)
+- [API stability](docs/API-STABILITY.md)
+- [Security model](docs/SECURITY.md)
+- [v0.2.0 release checklist](docs/RELEASE-v0.2.0.md)
 - [Limitations](docs/limitations.md)

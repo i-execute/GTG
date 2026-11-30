@@ -1,5 +1,11 @@
 # Project state
 
+## Release preparation checkpoint
+
+- API stability, security review, unreleased v0.2.0 checklist/changelog, executable local-only example proof, and Linux/Windows/race/fuzz CI configuration are prepared.
+- The private timing module is prepared outside this repository. It has no result claim because compilation of its complete reference package exceeded this host's memory/time budget; no timing data is stored here.
+- CI fuzzing is a one-minute regression smoke. The ten-minute reduced decoder campaign is recorded separately; unavailable live, full-schema, and missing-surface checks remain explicitly incomplete.
+
 ## Next client-layer program
 
 - Active branch: `next`, based on public `v0.1.0` at `545d0b7f8b1ad0e5ccbc28e9f3d12208e833ba13`.
@@ -83,7 +89,7 @@ Additional fuzz, cross-build, static scans, and live checks are tracked as work 
 
 ## Live verification recovery checkpoint
 
-- The verified recovery input contains GTG `next` at `147a4da39063d57d3c6b87550d2e8f7aa8cb4984`; the expected later object is not present in the input or public remote. The public remote remains behind that recovery input. Work continues from the verified archive on `next` only.
+- The verified recovery input contains GTG `next` at `147a4da39063d57d3c6b87550d2e8f7aa8cb4984`; the expected later object is not present in the input or public remote. The checked public `next` ref advertises that same recovery revision. Local work continues from the verified archive on `next` only; no push occurred.
 - Integration-tagged MTProto checks now read only the permitted API, bot, and chat environment names. The extra live-toggle and endpoint environment names were removed. `scripts/live-check.sh` exits successfully when the required bot values are absent and otherwise runs the bounded integration package set.
 - No permitted live environment values were set for this run. Live verification is therefore not verified live, with no network or chat action performed.
 - The recovered checkpoint predates the Bot HTTP API and unified runtime work requested for live parity. Their live scenarios are explicitly incomplete rather than represented as available.
@@ -91,7 +97,7 @@ Additional fuzz, cross-build, static scans, and live checks are tracked as work 
 ## Session service recovery checkpoint
 
 - Future-salt values now have bounded interval storage, deduplication, server-time selection, and parser coverage for incoming `future_salts`. A `bad_server_salt` updates the active salt through the same service path.
-- Public request encoders now exist for future salts, drop-answer, destroy-session, state, resend, all-info, and context-bounded ping-delay-disconnect. The irreversible auth-key operation requires an explicit confirmation value and is not invoked by tests.
+- Public request encoders now exist for future salts, drop-answer, destroy-session, state, resend, all-info, and context-bounded ping-delay-disconnect. Service-ID vectors reject empty, zero, and over-bound input. The irreversible auth-key operation requires an explicit confirmation value and is not invoked by tests.
 - The recovered checkpoint has no vault integration for future salts, no proactive refresh scheduler, no replay store, and no reordered/lost-ack fake-peer matrix. These items remain incomplete and are recorded in `docs/SESSION.md`.
 
 ## Decoder fuzzing recovery checkpoint

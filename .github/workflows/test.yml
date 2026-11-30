@@ -1,4 +1,4 @@
-name: test
+name: ci
 
 on:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  go:
+  linux:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,3 +18,32 @@ jobs:
       - run: go test -p 1 ./... -count=1
       - run: go vet -p 1 ./...
       - run: go vet -asmdecl ./core
+      - run: scripts/check-examples.sh
+
+  race:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+      - run: go test -race -p 1 ./... -count=1
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+      - run: go test -p 1 ./... -count=1
+      - run: go vet -p 1 ./...
+
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+      - run: go test -p 1 ./tl -run '^$' -fuzz '^FuzzDynamicDecode$' -fuzztime=1m -parallel=1
