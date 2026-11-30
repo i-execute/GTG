@@ -40,8 +40,8 @@ Credentials, accounts, stores, and decoded portable bytes must be destroyed by c
 
 | Object | Incoming handling | Public request surface | Current status |
 | --- | --- | --- | --- |
-| `bad_server_salt` | Replaces the current salt and requests retry from the exchange loop. | Not applicable. | Implemented locally. |
-| `future_salts` | Valid interval entries are deduplicated, sorted, bounded to 64, and selected only while valid. | `GetFutureSalts`. | Implemented locally; vault persistence and scheduled refresh remain incomplete. |
+| `bad_server_salt` | Replaces the current salt and requests retry from the exchange loop. | Not applicable. | Implemented locally; a net.Pipe peer test covers retry. |
+| `future_salts` | Valid interval entries are deduplicated, sorted, bounded to 64, and selected only while valid. | `GetFutureSalts`. | Local net.Pipe coverage includes duplicate and reordered frames; vault persistence and scheduled refresh remain incomplete. |
 | `rpc_drop_answer` | Response delivery remains an ordinary RPC result. | `RPCDropAnswer`. | Request encoding implemented; peer response matrix remains incomplete. |
 | `destroy_session` | Response delivery remains an ordinary RPC result. | `DestroySession`. | Request encoding implemented; peer response matrix remains incomplete. |
 | `destroy_auth_key` | No automatic invocation. | `DestroyAuthKey` requires `DestroyAuthKeyConfirmation{Irreversible:true}`. | Encoding is guarded; no test invokes it. |
