@@ -1,3 +1,5 @@
+//go:build benchmark
+
 package tl_test
 
 import (

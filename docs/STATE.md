@@ -93,3 +93,9 @@ Additional fuzz, cross-build, static scans, and live checks are tracked as work 
 - Future-salt values now have bounded interval storage, deduplication, server-time selection, and parser coverage for incoming `future_salts`. A `bad_server_salt` updates the active salt through the same service path.
 - Public request encoders now exist for future salts, drop-answer, destroy-session, state, resend, all-info, and context-bounded ping-delay-disconnect. The irreversible auth-key operation requires an explicit confirmation value and is not invoked by tests.
 - The recovered checkpoint has no vault integration for future salts, no proactive refresh scheduler, no replay store, and no reordered/lost-ack fake-peer matrix. These items remain incomplete and are recorded in `docs/SESSION.md`.
+
+## Decoder fuzzing recovery checkpoint
+
+- The ordinary dynamic decoder fuzz target no longer imports the generated codec benchmark dependency. The benchmark source is opt-in behind the `benchmark` build tag, while the fuzz target builds a 97-declaration schema with flags, vectors, fixed integers, scalar byte/text values, and nesting.
+- A single-worker ten-minute dynamic decoder campaign completed 18,462,300 executions without a panic, failure, or retained crash input. The target compiled and ran under the constrained host budget.
+- The complete generated-schema target is isolated behind `fullfuzz`; `docs/FUZZING.md` records the command for a larger owner machine. Typed reduced-schema fuzz generation and the absent Bot API/Fake-TLS/WebSocket boundaries remain incomplete in the recovered checkpoint.

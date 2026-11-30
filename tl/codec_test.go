@@ -3,6 +3,7 @@ package tl
 import (
 	"bytes"
 	"encoding/binary"
+	"strconv"
 	"testing"
 )
 
@@ -61,17 +62,33 @@ func TestUnknownConstructorIsPreserved(t *testing.T) {
 }
 
 func FuzzDynamicDecode(f *testing.F) {
-	schema, err := Build([]Declaration{{Name: "vector", Constructor: 0x1cb5c415, Result: "Vector t"}, {Name: "node", Constructor: 0x10101010, Result: "Node", Fields: []Field{{Name: "value", Type: "int", Flag: -1}}}})
+	schema, err := fuzzSchema()
 	if err != nil {
 		f.Fatal(err)
 	}
-	seed, err := schema.Encode(Dynamic{Name: "node", Fields: map[string]any{"value": int(1)}})
-	if err != nil {
-		f.Fatal(err)
+	for _, declaration := range schema.Declarations() {
+		seed := make([]byte, 4)
+		binary.LittleEndian.PutUint32(seed, declaration.Constructor)
+		f.Add(seed)
 	}
-	f.Add(seed)
 	f.Fuzz(func(t *testing.T, input []byte) {
-		_, _, _ = schema.Decode(input)
-		_, _, _ = schema.DecodeZeroCopyWithLimits(input, DefaultLimits())
+		if len(input) > 1<<20 {
+			t.Skip()
+		}
+		_, _, _ = schema.DecodeWithLimits(input, Limits{MaxInput: 1 << 20, MaxBytes: 1 << 18, MaxVector: 4096, MaxDepth: 16})
+		_, _, _ = schema.DecodeZeroCopyWithLimits(input, Limits{MaxInput: 1 << 20, MaxBytes: 1 << 18, MaxVector: 4096, MaxDepth: 16})
 	})
+}
+
+func fuzzSchema() (*Schema, error) {
+	declarations := []Declaration{{Name: "vector", Constructor: 0x1cb5c415, Result: "Vector t"}}
+	types := []string{"int", "long", "double", "bytes", "string", "int128", "int256", "Vector<int>", "Vector<bytes>", "Node"}
+	for index := 0; index < 96; index++ {
+		fields := []Field{{Name: "flags", Type: "#", Flag: -1}, {Name: "flags2", Type: "#", Flag: -1}, {Name: "enabled", Type: "flags.0?true", Flag: 0}, {Name: "label", Type: "flags2.1?string", Flag: 1}, {Name: "value", Type: types[index%len(types)], Flag: -1}}
+		if index%3 == 0 {
+			fields = append(fields, Field{Name: "nested", Type: "Node", Flag: -1})
+		}
+		declarations = append(declarations, Declaration{Name: "fuzz_node_" + strconv.Itoa(index), Constructor: uint32(0x61000000 + index), Result: "Node", Fields: fields})
+	}
+	return Build(declarations)
 }
