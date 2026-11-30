@@ -35,3 +35,19 @@ _ = session.RotateFile(path, credential, replacement)
 ```
 
 Credentials, accounts, stores, and decoded portable bytes must be destroyed by callers after use.
+
+## Service-object recovery matrix
+
+| Object | Incoming handling | Public request surface | Current status |
+| --- | --- | --- | --- |
+| `bad_server_salt` | Replaces the current salt and requests retry from the exchange loop. | Not applicable. | Implemented locally. |
+| `future_salts` | Valid interval entries are deduplicated, sorted, bounded to 64, and selected only while valid. | `GetFutureSalts`. | Implemented locally; vault persistence and scheduled refresh remain incomplete. |
+| `rpc_drop_answer` | Response delivery remains an ordinary RPC result. | `RPCDropAnswer`. | Request encoding implemented; peer response matrix remains incomplete. |
+| `destroy_session` | Response delivery remains an ordinary RPC result. | `DestroySession`. | Request encoding implemented; peer response matrix remains incomplete. |
+| `destroy_auth_key` | No automatic invocation. | `DestroyAuthKey` requires `DestroyAuthKeyConfirmation{Irreversible:true}`. | Encoding is guarded; no test invokes it. |
+| `msgs_state_req` | Not yet synthesized automatically. | `RequestState`. | Request encoding implemented. |
+| `msg_resend_req` | Not yet replayed automatically. | `RequestResend`. | Request encoding implemented. |
+| `msgs_all_info` | Accepted only as an RPC payload. | `RequestAllInfo`. | Request encoding implemented. |
+| `ping_delay_disconnect` | Existing ping path handles pong. | `PingDelayDisconnect`. | Request encoding implemented. |
+
+The recovery checkpoint does not claim loss, duplicate, reordered-frame, or vault-persistence completion until those local-peer scenarios exist.

@@ -8,8 +8,6 @@ import (
 	"io"
 	"sync"
 	"time"
-
-	"github.com/i-execute/GTG/internal/tlgen"
 )
 
 const (
@@ -22,14 +20,15 @@ const (
 var ErrEncrypted = errors.New("gtg: bootstrap encrypted exchange failed")
 
 type EncryptedSession struct {
-	mu         sync.Mutex
-	connection *Connection
-	box        *legacyMTProto
-	salt       [8]byte
-	sessionID  [8]byte
-	offset     int64
-	messages   messageIDs
-	sequence   uint32
+	mu          sync.Mutex
+	connection  *Connection
+	box         *legacyMTProto
+	salt        [8]byte
+	sessionID   [8]byte
+	offset      int64
+	messages    messageIDs
+	sequence    uint32
+	futureSalts []FutureSalt
 }
 
 func DialExistingAuth(ctx context.Context, endpoint string, transport Transport, authKey []byte, serverSalt [8]byte, timeOffset int64) (*EncryptedSession, error) {
@@ -85,6 +84,8 @@ func (x *EncryptedSession) Close() error {
 	}
 	clear(x.sessionID[:])
 	clear(x.salt[:])
+	clear(x.futureSalts)
+	x.futureSalts = nil
 	if x.connection != nil {
 		err := x.connection.Close()
 		x.connection = nil
@@ -161,7 +162,7 @@ func (x *EncryptedSession) Exchange(ctx context.Context, body []byte) (uint64, [
 			if len(messages) == 0 {
 				continue
 			}
-			if x.acceptSalt(messages) {
+			if x.acceptService(messages) {
 				clearMessages(messages)
 				clearMessages(collected)
 				break
@@ -237,24 +238,6 @@ func (x *EncryptedSession) read() ([]byte, error) {
 		return body, nil
 	}
 	return nil, ErrEncrypted
-}
-
-func (x *EncryptedSession) acceptSalt(messages [][]byte) bool {
-	updated := false
-	schema := tlgen.Schema()
-	for _, message := range messages {
-		value, unknown, err := schema.Decode(message)
-		if err != nil || unknown != nil || value.Name != "bad_server_salt" {
-			continue
-		}
-		salt, ok := value.Fields["new_server_salt"].(int64)
-		if !ok {
-			continue
-		}
-		binary.LittleEndian.PutUint64(x.salt[:], uint64(salt))
-		updated = true
-	}
-	return updated
 }
 
 func unpackMessages(body []byte) [][]byte {

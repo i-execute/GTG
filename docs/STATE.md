@@ -87,3 +87,9 @@ Additional fuzz, cross-build, static scans, and live checks are tracked as work 
 - Integration-tagged MTProto checks now read only the permitted API, bot, and chat environment names. The extra live-toggle and endpoint environment names were removed. `scripts/live-check.sh` exits successfully when the required bot values are absent and otherwise runs the bounded integration package set.
 - No permitted live environment values were set for this run. Live verification is therefore not verified live, with no network or chat action performed.
 - The recovered checkpoint predates the Bot HTTP API and unified runtime work requested for live parity. Their live scenarios are explicitly incomplete rather than represented as available.
+
+## Session service recovery checkpoint
+
+- Future-salt values now have bounded interval storage, deduplication, server-time selection, and parser coverage for incoming `future_salts`. A `bad_server_salt` updates the active salt through the same service path.
+- Public request encoders now exist for future salts, drop-answer, destroy-session, state, resend, all-info, and context-bounded ping-delay-disconnect. The irreversible auth-key operation requires an explicit confirmation value and is not invoked by tests.
+- The recovered checkpoint has no vault integration for future salts, no proactive refresh scheduler, no replay store, and no reordered/lost-ack fake-peer matrix. These items remain incomplete and are recorded in `docs/SESSION.md`.
