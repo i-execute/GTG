@@ -66,6 +66,7 @@ Do not treat GTG as a complete Telegram client. Full session negotiation, autono
 - [Entities](docs/entities.md)
 - [Authorization](docs/authorization.md)
 - [High-level API](docs/api.md)
+- [Bot API surface](docs/BOTAPI.md)
 - [API stability](docs/API-STABILITY.md)
 - [Security model](docs/SECURITY.md)
 - [v0.2.0 release checklist](docs/RELEASE-v0.2.0.md)

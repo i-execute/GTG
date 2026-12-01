@@ -21,7 +21,7 @@ Live verification is **not verified live** in this checkout. The required enviro
 | Plain bootstrap and encrypted ping | Prepared | Integration test requires API ID and API hash. |
 | Bot MTProto authorization and restored session | Prepared | Integration test requires bot token, API ID, and API hash. |
 | Bot chat message lifecycle | Prepared | Runs only with the supplied chat ID and performs bounded cleanup. |
-| Bot HTTP API lifecycle | Incomplete | The recovered source checkpoint has no Bot API package; a live HTTP test cannot be compiled until that missing surface is restored. |
+| Bot HTTP API lifecycle | Prepared locally | The generated catalog and client have local HTTP-server coverage; external execution remains unverified until permitted environment values are supplied. |
 | String-session user checks | Incomplete | No public string-session importer or bounded user-live runner exists in the recovered checkpoint. |
 | Unified Bot/MTProto router event | Incomplete | The recovered checkpoint has no unified runtime package. |
 

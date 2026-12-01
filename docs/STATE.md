@@ -105,3 +105,10 @@ Additional fuzz, cross-build, static scans, and live checks are tracked as work 
 - The ordinary dynamic decoder fuzz target no longer imports the generated codec benchmark dependency. The benchmark source is opt-in behind the `benchmark` build tag, while the fuzz target builds a 97-declaration schema with flags, vectors, fixed integers, scalar byte/text values, and nesting.
 - A single-worker ten-minute dynamic decoder campaign completed 17,931,797 executions after the reduced-registry split, without a panic, failure, or retained crash input. The target compiled and ran under the constrained host budget.
 - The complete generated-schema target is isolated behind `fullfuzz`; `docs/FUZZING.md` records the command for a larger owner machine. The reduced registry is now an independent `internal/tlfuzz` package. Typed reduced-schema generation and the absent Bot API/Fake-TLS/WebSocket boundaries remain incomplete in the recovered checkpoint.
+
+## Bot API generation checkpoint
+
+- Added `botapi`, a context-first Bot API client with bounded JSON and multipart requests, upload/download limits, proxy support, retry-after handling, long-poll update retrieval, a secret-token webhook handler, strict response envelopes, and dynamic retention of unknown result fields.
+- `cmd/botapigen` now fetches the official Bot API document, records normalized type/method specifications and source digest/revision, and deterministically generates field-shaped object/request structs, method names, and the catalog. The catalog currently records 387 types and 185 methods. The scheduled workflow creates a review branch and pull request when this source changes.
+- Local `httptest` coverage exercises malformed and error responses, retry-after, cancellation, multipart upload, download paths, update payloads, webhook secret verification, generated catalog lookup, and deterministic regeneration.
+- The generated parameter surface uses named dynamic parameter maps to preserve Bot API unions and forward-compatible fields. Fully field-shaped generated request/result structs, live Bot API execution, and a unified runtime remain incomplete and are not claimed here.

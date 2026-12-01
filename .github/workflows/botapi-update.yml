@@ -1,0 +1,43 @@
+name: botapi-update
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: botapi-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+      - run: scripts/update-botapi.sh
+      - id: diff
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="botapi-update-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$branch"
+          git add botapi/spec.json botapi/catalog_generated.go botapi/botapi.lock.json
+          git commit -m "schema: update bot api catalog"
+          git push origin "$branch"
+          gh pr create --base next --head "$branch" --title "Schema update: Bot API catalog" --body "Automated official Bot API documentation refresh. Review the normalized specification and generated catalog before merging." --label schema
+        env:
+          GH_TOKEN: ${{ github.token }}
