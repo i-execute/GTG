@@ -12,9 +12,9 @@ Refresh from the official source and regenerate in one command:
 scripts/update-botapi.sh
 ```
 
-The command fetches the official page, normalizes it, regenerates the catalog, and updates the source lock. `go test ./cmd/botapigen` proves that rendering the committed specification reproduces the committed generated source exactly. Review both `spec.json` and the generated diff before accepting an upstream documentation change.
+The command fetches the official page, validates its table structure before replacing `spec.json`, stores a compressed frozen source fixture, normalizes it, regenerates the catalog, and updates the source lock. A parse failure returns before `spec.json` is written. `go test ./cmd/botapigen` proves that rendering the committed specification reproduces the committed generated source exactly and parses the frozen official HTML fixture. Review both `spec.json` and the generated diff before accepting an upstream documentation change.
 
-`botapi.Methods`, `botapi.Method`, `botapi.Types`, and `botapi.Type` expose the whole catalog. The generator emits field-shaped Go object structs plus one named request struct and named client method per documented method through `Client.Typed()`. Primitive and array fields have concrete Go types. Union and evolving object request fields use `any`; complex response fields retain `json.RawMessage`. This preserves forward-compatible dynamic decoding while keeping method and common scalar fields typed.
+`botapi.Methods`, `botapi.Method`, `botapi.Types`, and `botapi.Type` expose the whole catalog. The generator emits field-shaped Go object structs plus one named request struct and named client method per documented method through `Client.Typed()`. Primitive and array fields have concrete Go types. The documented `ReplyMarkup`, `InputMedia`, `ChatMember`, `ReactionType`, `BotCommandScope`, `MenuButton`, `MessageOrigin`, `ChatBoostSource`, `PassportElementError`, `InlineQueryResult`, and `InputMessageContent` alternatives are generated as tagged Go interfaces. Each has a decode function and an `Unknown...` alternative retaining a cloned `Object` for lossless forward handling. Other evolving request fields use `any`; complex response fields retain `json.RawMessage`. This preserves forward-compatible dynamic decoding while keeping method and common scalar fields typed.
 
 ## Dynamic behavior
 

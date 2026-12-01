@@ -9,8 +9,9 @@ type FieldInfo struct {
 }
 
 type TypeInfo struct {
-	Name   string
-	Fields []FieldInfo
+	Name     string
+	Fields   []FieldInfo
+	Variants []string
 }
 
 type MethodInfo struct {
@@ -34,6 +35,7 @@ func Type(name string) (TypeInfo, bool) {
 	for _, value := range generatedTypes {
 		if value.Name == name {
 			value.Fields = append([]FieldInfo(nil), value.Fields...)
+			value.Variants = append([]string(nil), value.Variants...)
 			return value, true
 		}
 	}

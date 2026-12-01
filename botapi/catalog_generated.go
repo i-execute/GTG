@@ -294,7 +294,7 @@ type ChatBoost struct {
 	AddDate        int64           `json:"add_date"`
 	BoostID        string          `json:"boost_id"`
 	ExpirationDate int64           `json:"expiration_date"`
-	Source         json.RawMessage `json:"source"`
+	Source         ChatBoostSource `json:"source"`
 }
 
 type ChatBoostAdded struct {
@@ -305,7 +305,7 @@ type ChatBoostRemoved struct {
 	BoostID    string          `json:"boost_id"`
 	Chat       json.RawMessage `json:"chat"`
 	RemoveDate int64           `json:"remove_date"`
-	Source     json.RawMessage `json:"source"`
+	Source     ChatBoostSource `json:"source"`
 }
 
 type ChatBoostSourceGiftCode struct {
@@ -332,61 +332,61 @@ type ChatBoostUpdated struct {
 }
 
 type ChatFullInfo struct {
-	AccentColorID                      int64              `json:"accent_color_id"`
-	AcceptedGiftTypes                  json.RawMessage    `json:"accepted_gift_types"`
-	ActiveUsernames                    *[]string          `json:"active_usernames,omitempty"`
-	AvailableReactions                 *[]json.RawMessage `json:"available_reactions,omitempty"`
-	BackgroundCustomEmojiID            *string            `json:"background_custom_emoji_id,omitempty"`
-	Bio                                *string            `json:"bio,omitempty"`
-	Birthdate                          *json.RawMessage   `json:"birthdate,omitempty"`
-	BusinessIntro                      *json.RawMessage   `json:"business_intro,omitempty"`
-	BusinessLocation                   *json.RawMessage   `json:"business_location,omitempty"`
-	BusinessOpeningHours               *json.RawMessage   `json:"business_opening_hours,omitempty"`
-	CanSendPaidMedia                   *bool              `json:"can_send_paid_media,omitempty"`
-	CanSetStickerSet                   *bool              `json:"can_set_sticker_set,omitempty"`
-	Community                          *json.RawMessage   `json:"community,omitempty"`
-	CustomEmojiStickerSetName          *string            `json:"custom_emoji_sticker_set_name,omitempty"`
-	Description                        *string            `json:"description,omitempty"`
-	EmojiStatusCustomEmojiID           *string            `json:"emoji_status_custom_emoji_id,omitempty"`
-	EmojiStatusExpirationDate          *int64             `json:"emoji_status_expiration_date,omitempty"`
-	FirstName                          *string            `json:"first_name,omitempty"`
-	FirstProfileAudio                  *json.RawMessage   `json:"first_profile_audio,omitempty"`
-	GuardBot                           *json.RawMessage   `json:"guard_bot,omitempty"`
-	HasAggressiveAntiSpamEnabled       *bool              `json:"has_aggressive_anti_spam_enabled,omitempty"`
-	HasHiddenMembers                   *bool              `json:"has_hidden_members,omitempty"`
-	HasPrivateForwards                 *bool              `json:"has_private_forwards,omitempty"`
-	HasProtectedContent                *bool              `json:"has_protected_content,omitempty"`
-	HasRestrictedVoiceAndVideoMessages *bool              `json:"has_restricted_voice_and_video_messages,omitempty"`
-	HasVisibleHistory                  *bool              `json:"has_visible_history,omitempty"`
-	ID                                 int64              `json:"id"`
-	InviteLink                         *string            `json:"invite_link,omitempty"`
-	IsDirectMessages                   *bool              `json:"is_direct_messages,omitempty"`
-	IsForum                            *bool              `json:"is_forum,omitempty"`
-	JoinByRequest                      *bool              `json:"join_by_request,omitempty"`
-	JoinToSendMessages                 *bool              `json:"join_to_send_messages,omitempty"`
-	LastName                           *string            `json:"last_name,omitempty"`
-	LinkedChatID                       *int64             `json:"linked_chat_id,omitempty"`
-	Location                           *json.RawMessage   `json:"location,omitempty"`
-	MaxReactionCount                   int64              `json:"max_reaction_count"`
-	MessageAutoDeleteTime              *int64             `json:"message_auto_delete_time,omitempty"`
-	PaidMessageStarCount               *int64             `json:"paid_message_star_count,omitempty"`
-	ParentChat                         *json.RawMessage   `json:"parent_chat,omitempty"`
-	Permissions                        *json.RawMessage   `json:"permissions,omitempty"`
-	PersonalChat                       *json.RawMessage   `json:"personal_chat,omitempty"`
-	Photo                              *json.RawMessage   `json:"photo,omitempty"`
-	PinnedMessage                      *json.RawMessage   `json:"pinned_message,omitempty"`
-	ProfileAccentColorID               *int64             `json:"profile_accent_color_id,omitempty"`
-	ProfileBackgroundCustomEmojiID     *string            `json:"profile_background_custom_emoji_id,omitempty"`
-	Rating                             *json.RawMessage   `json:"rating,omitempty"`
-	ShareTheme                         *json.RawMessage   `json:"share_theme,omitempty"`
-	SlowModeDelay                      *int64             `json:"slow_mode_delay,omitempty"`
-	StickerSetName                     *string            `json:"sticker_set_name,omitempty"`
-	Title                              *string            `json:"title,omitempty"`
-	TonWalletCard                      *json.RawMessage   `json:"ton_wallet_card,omitempty"`
-	Type                               string             `json:"type"`
-	UniqueGiftColors                   *json.RawMessage   `json:"unique_gift_colors,omitempty"`
-	UnrestrictBoostCount               *int64             `json:"unrestrict_boost_count,omitempty"`
-	Username                           *string            `json:"username,omitempty"`
+	AccentColorID                      int64            `json:"accent_color_id"`
+	AcceptedGiftTypes                  json.RawMessage  `json:"accepted_gift_types"`
+	ActiveUsernames                    *[]string        `json:"active_usernames,omitempty"`
+	AvailableReactions                 []ReactionType   `json:"available_reactions,omitempty"`
+	BackgroundCustomEmojiID            *string          `json:"background_custom_emoji_id,omitempty"`
+	Bio                                *string          `json:"bio,omitempty"`
+	Birthdate                          *json.RawMessage `json:"birthdate,omitempty"`
+	BusinessIntro                      *json.RawMessage `json:"business_intro,omitempty"`
+	BusinessLocation                   *json.RawMessage `json:"business_location,omitempty"`
+	BusinessOpeningHours               *json.RawMessage `json:"business_opening_hours,omitempty"`
+	CanSendPaidMedia                   *bool            `json:"can_send_paid_media,omitempty"`
+	CanSetStickerSet                   *bool            `json:"can_set_sticker_set,omitempty"`
+	Community                          *json.RawMessage `json:"community,omitempty"`
+	CustomEmojiStickerSetName          *string          `json:"custom_emoji_sticker_set_name,omitempty"`
+	Description                        *string          `json:"description,omitempty"`
+	EmojiStatusCustomEmojiID           *string          `json:"emoji_status_custom_emoji_id,omitempty"`
+	EmojiStatusExpirationDate          *int64           `json:"emoji_status_expiration_date,omitempty"`
+	FirstName                          *string          `json:"first_name,omitempty"`
+	FirstProfileAudio                  *json.RawMessage `json:"first_profile_audio,omitempty"`
+	GuardBot                           *json.RawMessage `json:"guard_bot,omitempty"`
+	HasAggressiveAntiSpamEnabled       *bool            `json:"has_aggressive_anti_spam_enabled,omitempty"`
+	HasHiddenMembers                   *bool            `json:"has_hidden_members,omitempty"`
+	HasPrivateForwards                 *bool            `json:"has_private_forwards,omitempty"`
+	HasProtectedContent                *bool            `json:"has_protected_content,omitempty"`
+	HasRestrictedVoiceAndVideoMessages *bool            `json:"has_restricted_voice_and_video_messages,omitempty"`
+	HasVisibleHistory                  *bool            `json:"has_visible_history,omitempty"`
+	ID                                 int64            `json:"id"`
+	InviteLink                         *string          `json:"invite_link,omitempty"`
+	IsDirectMessages                   *bool            `json:"is_direct_messages,omitempty"`
+	IsForum                            *bool            `json:"is_forum,omitempty"`
+	JoinByRequest                      *bool            `json:"join_by_request,omitempty"`
+	JoinToSendMessages                 *bool            `json:"join_to_send_messages,omitempty"`
+	LastName                           *string          `json:"last_name,omitempty"`
+	LinkedChatID                       *int64           `json:"linked_chat_id,omitempty"`
+	Location                           *json.RawMessage `json:"location,omitempty"`
+	MaxReactionCount                   int64            `json:"max_reaction_count"`
+	MessageAutoDeleteTime              *int64           `json:"message_auto_delete_time,omitempty"`
+	PaidMessageStarCount               *int64           `json:"paid_message_star_count,omitempty"`
+	ParentChat                         *json.RawMessage `json:"parent_chat,omitempty"`
+	Permissions                        *json.RawMessage `json:"permissions,omitempty"`
+	PersonalChat                       *json.RawMessage `json:"personal_chat,omitempty"`
+	Photo                              *json.RawMessage `json:"photo,omitempty"`
+	PinnedMessage                      *json.RawMessage `json:"pinned_message,omitempty"`
+	ProfileAccentColorID               *int64           `json:"profile_accent_color_id,omitempty"`
+	ProfileBackgroundCustomEmojiID     *string          `json:"profile_background_custom_emoji_id,omitempty"`
+	Rating                             *json.RawMessage `json:"rating,omitempty"`
+	ShareTheme                         *json.RawMessage `json:"share_theme,omitempty"`
+	SlowModeDelay                      *int64           `json:"slow_mode_delay,omitempty"`
+	StickerSetName                     *string          `json:"sticker_set_name,omitempty"`
+	Title                              *string          `json:"title,omitempty"`
+	TonWalletCard                      *json.RawMessage `json:"ton_wallet_card,omitempty"`
+	Type                               string           `json:"type"`
+	UniqueGiftColors                   *json.RawMessage `json:"unique_gift_colors,omitempty"`
+	UnrestrictBoostCount               *int64           `json:"unrestrict_boost_count,omitempty"`
+	Username                           *string          `json:"username,omitempty"`
 }
 
 type ChatInviteLink struct {
@@ -497,8 +497,8 @@ type ChatMemberUpdated struct {
 	Date                    int64            `json:"date"`
 	From                    json.RawMessage  `json:"from"`
 	InviteLink              *json.RawMessage `json:"invite_link,omitempty"`
-	NewChatMember           json.RawMessage  `json:"new_chat_member"`
-	OldChatMember           json.RawMessage  `json:"old_chat_member"`
+	NewChatMember           ChatMember       `json:"new_chat_member"`
+	OldChatMember           ChatMember       `json:"old_chat_member"`
 	ViaChatFolderInviteLink *bool            `json:"via_chat_folder_invite_link,omitempty"`
 	ViaJoinRequest          *bool            `json:"via_join_request,omitempty"`
 }
@@ -703,7 +703,7 @@ type ExternalReplyInfo struct {
 	LivePhoto          *json.RawMessage   `json:"live_photo,omitempty"`
 	Location           *json.RawMessage   `json:"location,omitempty"`
 	MessageID          *int64             `json:"message_id,omitempty"`
-	Origin             json.RawMessage    `json:"origin"`
+	Origin             MessageOrigin      `json:"origin"`
 	PaidMedia          *json.RawMessage   `json:"paid_media,omitempty"`
 	Photo              *[]json.RawMessage `json:"photo,omitempty"`
 	Poll               *json.RawMessage   `json:"poll,omitempty"`
@@ -879,159 +879,159 @@ type InlineQuery struct {
 }
 
 type InlineQueryResultArticle struct {
-	Description         *string          `json:"description,omitempty"`
-	ID                  string           `json:"id"`
-	InputMessageContent json.RawMessage  `json:"input_message_content"`
-	ReplyMarkup         *json.RawMessage `json:"reply_markup,omitempty"`
-	ThumbnailHeight     *int64           `json:"thumbnail_height,omitempty"`
-	ThumbnailURL        *string          `json:"thumbnail_url,omitempty"`
-	ThumbnailWidth      *int64           `json:"thumbnail_width,omitempty"`
-	Title               string           `json:"title"`
-	Type                string           `json:"type"`
-	URL                 *string          `json:"url,omitempty"`
+	Description         *string             `json:"description,omitempty"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	ThumbnailHeight     *int64              `json:"thumbnail_height,omitempty"`
+	ThumbnailURL        *string             `json:"thumbnail_url,omitempty"`
+	ThumbnailWidth      *int64              `json:"thumbnail_width,omitempty"`
+	Title               string              `json:"title"`
+	Type                string              `json:"type"`
+	URL                 *string             `json:"url,omitempty"`
 }
 
 type InlineQueryResultAudio struct {
-	AudioDuration       *int64             `json:"audio_duration,omitempty"`
-	AudioURL            string             `json:"audio_url"`
-	Caption             *string            `json:"caption,omitempty"`
-	CaptionEntities     *[]json.RawMessage `json:"caption_entities,omitempty"`
-	ID                  string             `json:"id"`
-	InputMessageContent *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode           *string            `json:"parse_mode,omitempty"`
-	Performer           *string            `json:"performer,omitempty"`
-	ReplyMarkup         *json.RawMessage   `json:"reply_markup,omitempty"`
-	Title               string             `json:"title"`
-	Type                string             `json:"type"`
+	AudioDuration       *int64              `json:"audio_duration,omitempty"`
+	AudioURL            string              `json:"audio_url"`
+	Caption             *string             `json:"caption,omitempty"`
+	CaptionEntities     *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode           *string             `json:"parse_mode,omitempty"`
+	Performer           *string             `json:"performer,omitempty"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	Title               string              `json:"title"`
+	Type                string              `json:"type"`
 }
 
 type InlineQueryResultCachedAudio struct {
-	AudioFileID         string             `json:"audio_file_id"`
-	Caption             *string            `json:"caption,omitempty"`
-	CaptionEntities     *[]json.RawMessage `json:"caption_entities,omitempty"`
-	ID                  string             `json:"id"`
-	InputMessageContent *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode           *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup         *json.RawMessage   `json:"reply_markup,omitempty"`
-	Type                string             `json:"type"`
+	AudioFileID         string              `json:"audio_file_id"`
+	Caption             *string             `json:"caption,omitempty"`
+	CaptionEntities     *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode           *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	Type                string              `json:"type"`
 }
 
 type InlineQueryResultCachedDocument struct {
-	Caption             *string            `json:"caption,omitempty"`
-	CaptionEntities     *[]json.RawMessage `json:"caption_entities,omitempty"`
-	Description         *string            `json:"description,omitempty"`
-	DocumentFileID      string             `json:"document_file_id"`
-	ID                  string             `json:"id"`
-	InputMessageContent *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode           *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup         *json.RawMessage   `json:"reply_markup,omitempty"`
-	Title               string             `json:"title"`
-	Type                string             `json:"type"`
+	Caption             *string             `json:"caption,omitempty"`
+	CaptionEntities     *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	Description         *string             `json:"description,omitempty"`
+	DocumentFileID      string              `json:"document_file_id"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode           *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	Title               string              `json:"title"`
+	Type                string              `json:"type"`
 }
 
 type InlineQueryResultCachedGif struct {
-	Caption               *string            `json:"caption,omitempty"`
-	CaptionEntities       *[]json.RawMessage `json:"caption_entities,omitempty"`
-	GifFileID             string             `json:"gif_file_id"`
-	ID                    string             `json:"id"`
-	InputMessageContent   *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode             *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup           *json.RawMessage   `json:"reply_markup,omitempty"`
-	ShowCaptionAboveMedia *bool              `json:"show_caption_above_media,omitempty"`
-	Title                 *string            `json:"title,omitempty"`
-	Type                  string             `json:"type"`
+	Caption               *string             `json:"caption,omitempty"`
+	CaptionEntities       *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	GifFileID             string              `json:"gif_file_id"`
+	ID                    string              `json:"id"`
+	InputMessageContent   InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode             *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup           *json.RawMessage    `json:"reply_markup,omitempty"`
+	ShowCaptionAboveMedia *bool               `json:"show_caption_above_media,omitempty"`
+	Title                 *string             `json:"title,omitempty"`
+	Type                  string              `json:"type"`
 }
 
 type InlineQueryResultCachedMpeg4Gif struct {
-	Caption               *string            `json:"caption,omitempty"`
-	CaptionEntities       *[]json.RawMessage `json:"caption_entities,omitempty"`
-	ID                    string             `json:"id"`
-	InputMessageContent   *json.RawMessage   `json:"input_message_content,omitempty"`
-	Mpeg4FileID           string             `json:"mpeg4_file_id"`
-	ParseMode             *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup           *json.RawMessage   `json:"reply_markup,omitempty"`
-	ShowCaptionAboveMedia *bool              `json:"show_caption_above_media,omitempty"`
-	Title                 *string            `json:"title,omitempty"`
-	Type                  string             `json:"type"`
+	Caption               *string             `json:"caption,omitempty"`
+	CaptionEntities       *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	ID                    string              `json:"id"`
+	InputMessageContent   InputMessageContent `json:"input_message_content,omitempty"`
+	Mpeg4FileID           string              `json:"mpeg4_file_id"`
+	ParseMode             *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup           *json.RawMessage    `json:"reply_markup,omitempty"`
+	ShowCaptionAboveMedia *bool               `json:"show_caption_above_media,omitempty"`
+	Title                 *string             `json:"title,omitempty"`
+	Type                  string              `json:"type"`
 }
 
 type InlineQueryResultCachedPhoto struct {
-	Caption               *string            `json:"caption,omitempty"`
-	CaptionEntities       *[]json.RawMessage `json:"caption_entities,omitempty"`
-	Description           *string            `json:"description,omitempty"`
-	ID                    string             `json:"id"`
-	InputMessageContent   *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode             *string            `json:"parse_mode,omitempty"`
-	PhotoFileID           string             `json:"photo_file_id"`
-	ReplyMarkup           *json.RawMessage   `json:"reply_markup,omitempty"`
-	ShowCaptionAboveMedia *bool              `json:"show_caption_above_media,omitempty"`
-	Title                 *string            `json:"title,omitempty"`
-	Type                  string             `json:"type"`
+	Caption               *string             `json:"caption,omitempty"`
+	CaptionEntities       *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	Description           *string             `json:"description,omitempty"`
+	ID                    string              `json:"id"`
+	InputMessageContent   InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode             *string             `json:"parse_mode,omitempty"`
+	PhotoFileID           string              `json:"photo_file_id"`
+	ReplyMarkup           *json.RawMessage    `json:"reply_markup,omitempty"`
+	ShowCaptionAboveMedia *bool               `json:"show_caption_above_media,omitempty"`
+	Title                 *string             `json:"title,omitempty"`
+	Type                  string              `json:"type"`
 }
 
 type InlineQueryResultCachedSticker struct {
-	ID                  string           `json:"id"`
-	InputMessageContent *json.RawMessage `json:"input_message_content,omitempty"`
-	ReplyMarkup         *json.RawMessage `json:"reply_markup,omitempty"`
-	StickerFileID       string           `json:"sticker_file_id"`
-	Type                string           `json:"type"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	StickerFileID       string              `json:"sticker_file_id"`
+	Type                string              `json:"type"`
 }
 
 type InlineQueryResultCachedVideo struct {
-	Caption               *string            `json:"caption,omitempty"`
-	CaptionEntities       *[]json.RawMessage `json:"caption_entities,omitempty"`
-	Description           *string            `json:"description,omitempty"`
-	ID                    string             `json:"id"`
-	InputMessageContent   *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode             *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup           *json.RawMessage   `json:"reply_markup,omitempty"`
-	ShowCaptionAboveMedia *bool              `json:"show_caption_above_media,omitempty"`
-	Title                 string             `json:"title"`
-	Type                  string             `json:"type"`
-	VideoFileID           string             `json:"video_file_id"`
+	Caption               *string             `json:"caption,omitempty"`
+	CaptionEntities       *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	Description           *string             `json:"description,omitempty"`
+	ID                    string              `json:"id"`
+	InputMessageContent   InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode             *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup           *json.RawMessage    `json:"reply_markup,omitempty"`
+	ShowCaptionAboveMedia *bool               `json:"show_caption_above_media,omitempty"`
+	Title                 string              `json:"title"`
+	Type                  string              `json:"type"`
+	VideoFileID           string              `json:"video_file_id"`
 }
 
 type InlineQueryResultCachedVoice struct {
-	Caption             *string            `json:"caption,omitempty"`
-	CaptionEntities     *[]json.RawMessage `json:"caption_entities,omitempty"`
-	ID                  string             `json:"id"`
-	InputMessageContent *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode           *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup         *json.RawMessage   `json:"reply_markup,omitempty"`
-	Title               string             `json:"title"`
-	Type                string             `json:"type"`
-	VoiceFileID         string             `json:"voice_file_id"`
+	Caption             *string             `json:"caption,omitempty"`
+	CaptionEntities     *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode           *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	Title               string              `json:"title"`
+	Type                string              `json:"type"`
+	VoiceFileID         string              `json:"voice_file_id"`
 }
 
 type InlineQueryResultContact struct {
-	FirstName           string           `json:"first_name"`
-	ID                  string           `json:"id"`
-	InputMessageContent *json.RawMessage `json:"input_message_content,omitempty"`
-	LastName            *string          `json:"last_name,omitempty"`
-	PhoneNumber         string           `json:"phone_number"`
-	ReplyMarkup         *json.RawMessage `json:"reply_markup,omitempty"`
-	ThumbnailHeight     *int64           `json:"thumbnail_height,omitempty"`
-	ThumbnailURL        *string          `json:"thumbnail_url,omitempty"`
-	ThumbnailWidth      *int64           `json:"thumbnail_width,omitempty"`
-	Type                string           `json:"type"`
-	Vcard               *string          `json:"vcard,omitempty"`
+	FirstName           string              `json:"first_name"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
+	LastName            *string             `json:"last_name,omitempty"`
+	PhoneNumber         string              `json:"phone_number"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	ThumbnailHeight     *int64              `json:"thumbnail_height,omitempty"`
+	ThumbnailURL        *string             `json:"thumbnail_url,omitempty"`
+	ThumbnailWidth      *int64              `json:"thumbnail_width,omitempty"`
+	Type                string              `json:"type"`
+	Vcard               *string             `json:"vcard,omitempty"`
 }
 
 type InlineQueryResultDocument struct {
-	Caption             *string            `json:"caption,omitempty"`
-	CaptionEntities     *[]json.RawMessage `json:"caption_entities,omitempty"`
-	Description         *string            `json:"description,omitempty"`
-	DocumentURL         string             `json:"document_url"`
-	ID                  string             `json:"id"`
-	InputMessageContent *json.RawMessage   `json:"input_message_content,omitempty"`
-	MimeType            string             `json:"mime_type"`
-	ParseMode           *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup         *json.RawMessage   `json:"reply_markup,omitempty"`
-	ThumbnailHeight     *int64             `json:"thumbnail_height,omitempty"`
-	ThumbnailURL        *string            `json:"thumbnail_url,omitempty"`
-	ThumbnailWidth      *int64             `json:"thumbnail_width,omitempty"`
-	Title               string             `json:"title"`
-	Type                string             `json:"type"`
+	Caption             *string             `json:"caption,omitempty"`
+	CaptionEntities     *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	Description         *string             `json:"description,omitempty"`
+	DocumentURL         string              `json:"document_url"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
+	MimeType            string              `json:"mime_type"`
+	ParseMode           *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	ThumbnailHeight     *int64              `json:"thumbnail_height,omitempty"`
+	ThumbnailURL        *string             `json:"thumbnail_url,omitempty"`
+	ThumbnailWidth      *int64              `json:"thumbnail_width,omitempty"`
+	Title               string              `json:"title"`
+	Type                string              `json:"type"`
 }
 
 type InlineQueryResultGame struct {
@@ -1042,123 +1042,123 @@ type InlineQueryResultGame struct {
 }
 
 type InlineQueryResultGif struct {
-	Caption               *string            `json:"caption,omitempty"`
-	CaptionEntities       *[]json.RawMessage `json:"caption_entities,omitempty"`
-	GifDuration           *int64             `json:"gif_duration,omitempty"`
-	GifHeight             *int64             `json:"gif_height,omitempty"`
-	GifURL                string             `json:"gif_url"`
-	GifWidth              *int64             `json:"gif_width,omitempty"`
-	ID                    string             `json:"id"`
-	InputMessageContent   *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode             *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup           *json.RawMessage   `json:"reply_markup,omitempty"`
-	ShowCaptionAboveMedia *bool              `json:"show_caption_above_media,omitempty"`
-	ThumbnailMimeType     *string            `json:"thumbnail_mime_type,omitempty"`
-	ThumbnailURL          string             `json:"thumbnail_url"`
-	Title                 *string            `json:"title,omitempty"`
-	Type                  string             `json:"type"`
+	Caption               *string             `json:"caption,omitempty"`
+	CaptionEntities       *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	GifDuration           *int64              `json:"gif_duration,omitempty"`
+	GifHeight             *int64              `json:"gif_height,omitempty"`
+	GifURL                string              `json:"gif_url"`
+	GifWidth              *int64              `json:"gif_width,omitempty"`
+	ID                    string              `json:"id"`
+	InputMessageContent   InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode             *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup           *json.RawMessage    `json:"reply_markup,omitempty"`
+	ShowCaptionAboveMedia *bool               `json:"show_caption_above_media,omitempty"`
+	ThumbnailMimeType     *string             `json:"thumbnail_mime_type,omitempty"`
+	ThumbnailURL          string              `json:"thumbnail_url"`
+	Title                 *string             `json:"title,omitempty"`
+	Type                  string              `json:"type"`
 }
 
 type InlineQueryResultLocation struct {
-	Heading              *int64           `json:"heading,omitempty"`
-	HorizontalAccuracy   *float64         `json:"horizontal_accuracy,omitempty"`
-	ID                   string           `json:"id"`
-	InputMessageContent  *json.RawMessage `json:"input_message_content,omitempty"`
-	Latitude             float64          `json:"latitude"`
-	LivePeriod           *int64           `json:"live_period,omitempty"`
-	Longitude            float64          `json:"longitude"`
-	ProximityAlertRadius *int64           `json:"proximity_alert_radius,omitempty"`
-	ReplyMarkup          *json.RawMessage `json:"reply_markup,omitempty"`
-	ThumbnailHeight      *int64           `json:"thumbnail_height,omitempty"`
-	ThumbnailURL         *string          `json:"thumbnail_url,omitempty"`
-	ThumbnailWidth       *int64           `json:"thumbnail_width,omitempty"`
-	Title                string           `json:"title"`
-	Type                 string           `json:"type"`
+	Heading              *int64              `json:"heading,omitempty"`
+	HorizontalAccuracy   *float64            `json:"horizontal_accuracy,omitempty"`
+	ID                   string              `json:"id"`
+	InputMessageContent  InputMessageContent `json:"input_message_content,omitempty"`
+	Latitude             float64             `json:"latitude"`
+	LivePeriod           *int64              `json:"live_period,omitempty"`
+	Longitude            float64             `json:"longitude"`
+	ProximityAlertRadius *int64              `json:"proximity_alert_radius,omitempty"`
+	ReplyMarkup          *json.RawMessage    `json:"reply_markup,omitempty"`
+	ThumbnailHeight      *int64              `json:"thumbnail_height,omitempty"`
+	ThumbnailURL         *string             `json:"thumbnail_url,omitempty"`
+	ThumbnailWidth       *int64              `json:"thumbnail_width,omitempty"`
+	Title                string              `json:"title"`
+	Type                 string              `json:"type"`
 }
 
 type InlineQueryResultMpeg4Gif struct {
-	Caption               *string            `json:"caption,omitempty"`
-	CaptionEntities       *[]json.RawMessage `json:"caption_entities,omitempty"`
-	ID                    string             `json:"id"`
-	InputMessageContent   *json.RawMessage   `json:"input_message_content,omitempty"`
-	Mpeg4Duration         *int64             `json:"mpeg4_duration,omitempty"`
-	Mpeg4Height           *int64             `json:"mpeg4_height,omitempty"`
-	Mpeg4URL              string             `json:"mpeg4_url"`
-	Mpeg4Width            *int64             `json:"mpeg4_width,omitempty"`
-	ParseMode             *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup           *json.RawMessage   `json:"reply_markup,omitempty"`
-	ShowCaptionAboveMedia *bool              `json:"show_caption_above_media,omitempty"`
-	ThumbnailMimeType     *string            `json:"thumbnail_mime_type,omitempty"`
-	ThumbnailURL          string             `json:"thumbnail_url"`
-	Title                 *string            `json:"title,omitempty"`
-	Type                  string             `json:"type"`
+	Caption               *string             `json:"caption,omitempty"`
+	CaptionEntities       *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	ID                    string              `json:"id"`
+	InputMessageContent   InputMessageContent `json:"input_message_content,omitempty"`
+	Mpeg4Duration         *int64              `json:"mpeg4_duration,omitempty"`
+	Mpeg4Height           *int64              `json:"mpeg4_height,omitempty"`
+	Mpeg4URL              string              `json:"mpeg4_url"`
+	Mpeg4Width            *int64              `json:"mpeg4_width,omitempty"`
+	ParseMode             *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup           *json.RawMessage    `json:"reply_markup,omitempty"`
+	ShowCaptionAboveMedia *bool               `json:"show_caption_above_media,omitempty"`
+	ThumbnailMimeType     *string             `json:"thumbnail_mime_type,omitempty"`
+	ThumbnailURL          string              `json:"thumbnail_url"`
+	Title                 *string             `json:"title,omitempty"`
+	Type                  string              `json:"type"`
 }
 
 type InlineQueryResultPhoto struct {
-	Caption               *string            `json:"caption,omitempty"`
-	CaptionEntities       *[]json.RawMessage `json:"caption_entities,omitempty"`
-	Description           *string            `json:"description,omitempty"`
-	ID                    string             `json:"id"`
-	InputMessageContent   *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode             *string            `json:"parse_mode,omitempty"`
-	PhotoHeight           *int64             `json:"photo_height,omitempty"`
-	PhotoURL              string             `json:"photo_url"`
-	PhotoWidth            *int64             `json:"photo_width,omitempty"`
-	ReplyMarkup           *json.RawMessage   `json:"reply_markup,omitempty"`
-	ShowCaptionAboveMedia *bool              `json:"show_caption_above_media,omitempty"`
-	ThumbnailURL          string             `json:"thumbnail_url"`
-	Title                 *string            `json:"title,omitempty"`
-	Type                  string             `json:"type"`
+	Caption               *string             `json:"caption,omitempty"`
+	CaptionEntities       *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	Description           *string             `json:"description,omitempty"`
+	ID                    string              `json:"id"`
+	InputMessageContent   InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode             *string             `json:"parse_mode,omitempty"`
+	PhotoHeight           *int64              `json:"photo_height,omitempty"`
+	PhotoURL              string              `json:"photo_url"`
+	PhotoWidth            *int64              `json:"photo_width,omitempty"`
+	ReplyMarkup           *json.RawMessage    `json:"reply_markup,omitempty"`
+	ShowCaptionAboveMedia *bool               `json:"show_caption_above_media,omitempty"`
+	ThumbnailURL          string              `json:"thumbnail_url"`
+	Title                 *string             `json:"title,omitempty"`
+	Type                  string              `json:"type"`
 }
 
 type InlineQueryResultVenue struct {
-	Address             string           `json:"address"`
-	FoursquareID        *string          `json:"foursquare_id,omitempty"`
-	FoursquareType      *string          `json:"foursquare_type,omitempty"`
-	GooglePlaceID       *string          `json:"google_place_id,omitempty"`
-	GooglePlaceType     *string          `json:"google_place_type,omitempty"`
-	ID                  string           `json:"id"`
-	InputMessageContent *json.RawMessage `json:"input_message_content,omitempty"`
-	Latitude            float64          `json:"latitude"`
-	Longitude           float64          `json:"longitude"`
-	ReplyMarkup         *json.RawMessage `json:"reply_markup,omitempty"`
-	ThumbnailHeight     *int64           `json:"thumbnail_height,omitempty"`
-	ThumbnailURL        *string          `json:"thumbnail_url,omitempty"`
-	ThumbnailWidth      *int64           `json:"thumbnail_width,omitempty"`
-	Title               string           `json:"title"`
-	Type                string           `json:"type"`
+	Address             string              `json:"address"`
+	FoursquareID        *string             `json:"foursquare_id,omitempty"`
+	FoursquareType      *string             `json:"foursquare_type,omitempty"`
+	GooglePlaceID       *string             `json:"google_place_id,omitempty"`
+	GooglePlaceType     *string             `json:"google_place_type,omitempty"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
+	Latitude            float64             `json:"latitude"`
+	Longitude           float64             `json:"longitude"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	ThumbnailHeight     *int64              `json:"thumbnail_height,omitempty"`
+	ThumbnailURL        *string             `json:"thumbnail_url,omitempty"`
+	ThumbnailWidth      *int64              `json:"thumbnail_width,omitempty"`
+	Title               string              `json:"title"`
+	Type                string              `json:"type"`
 }
 
 type InlineQueryResultVideo struct {
-	Caption               *string            `json:"caption,omitempty"`
-	CaptionEntities       *[]json.RawMessage `json:"caption_entities,omitempty"`
-	Description           *string            `json:"description,omitempty"`
-	ID                    string             `json:"id"`
-	InputMessageContent   *json.RawMessage   `json:"input_message_content,omitempty"`
-	MimeType              string             `json:"mime_type"`
-	ParseMode             *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup           *json.RawMessage   `json:"reply_markup,omitempty"`
-	ShowCaptionAboveMedia *bool              `json:"show_caption_above_media,omitempty"`
-	ThumbnailURL          string             `json:"thumbnail_url"`
-	Title                 string             `json:"title"`
-	Type                  string             `json:"type"`
-	VideoDuration         *int64             `json:"video_duration,omitempty"`
-	VideoHeight           *int64             `json:"video_height,omitempty"`
-	VideoURL              string             `json:"video_url"`
-	VideoWidth            *int64             `json:"video_width,omitempty"`
+	Caption               *string             `json:"caption,omitempty"`
+	CaptionEntities       *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	Description           *string             `json:"description,omitempty"`
+	ID                    string              `json:"id"`
+	InputMessageContent   InputMessageContent `json:"input_message_content,omitempty"`
+	MimeType              string              `json:"mime_type"`
+	ParseMode             *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup           *json.RawMessage    `json:"reply_markup,omitempty"`
+	ShowCaptionAboveMedia *bool               `json:"show_caption_above_media,omitempty"`
+	ThumbnailURL          string              `json:"thumbnail_url"`
+	Title                 string              `json:"title"`
+	Type                  string              `json:"type"`
+	VideoDuration         *int64              `json:"video_duration,omitempty"`
+	VideoHeight           *int64              `json:"video_height,omitempty"`
+	VideoURL              string              `json:"video_url"`
+	VideoWidth            *int64              `json:"video_width,omitempty"`
 }
 
 type InlineQueryResultVoice struct {
-	Caption             *string            `json:"caption,omitempty"`
-	CaptionEntities     *[]json.RawMessage `json:"caption_entities,omitempty"`
-	ID                  string             `json:"id"`
-	InputMessageContent *json.RawMessage   `json:"input_message_content,omitempty"`
-	ParseMode           *string            `json:"parse_mode,omitempty"`
-	ReplyMarkup         *json.RawMessage   `json:"reply_markup,omitempty"`
-	Title               string             `json:"title"`
-	Type                string             `json:"type"`
-	VoiceDuration       *int64             `json:"voice_duration,omitempty"`
-	VoiceURL            string             `json:"voice_url"`
+	Caption             *string             `json:"caption,omitempty"`
+	CaptionEntities     *[]json.RawMessage  `json:"caption_entities,omitempty"`
+	ID                  string              `json:"id"`
+	InputMessageContent InputMessageContent `json:"input_message_content,omitempty"`
+	ParseMode           *string             `json:"parse_mode,omitempty"`
+	ReplyMarkup         *json.RawMessage    `json:"reply_markup,omitempty"`
+	Title               string              `json:"title"`
+	Type                string              `json:"type"`
+	VoiceDuration       *int64              `json:"voice_duration,omitempty"`
+	VoiceURL            string              `json:"voice_url"`
 }
 
 type InlineQueryResultsButton struct {
@@ -1541,8 +1541,8 @@ type InputRichMessageContent struct {
 }
 
 type InputRichMessageMedia struct {
-	ID    string          `json:"id"`
-	Media json.RawMessage `json:"media"`
+	ID    string     `json:"id"`
+	Media InputMedia `json:"media"`
 }
 
 type InputSharedWidgetMessageContent struct {
@@ -1780,7 +1780,7 @@ type Message struct {
 	ForumTopicCreated             *json.RawMessage   `json:"forum_topic_created,omitempty"`
 	ForumTopicEdited              *json.RawMessage   `json:"forum_topic_edited,omitempty"`
 	ForumTopicReopened            *json.RawMessage   `json:"forum_topic_reopened,omitempty"`
-	ForwardOrigin                 *json.RawMessage   `json:"forward_origin,omitempty"`
+	ForwardOrigin                 MessageOrigin      `json:"forward_origin,omitempty"`
 	From                          *json.RawMessage   `json:"from,omitempty"`
 	Game                          *json.RawMessage   `json:"game,omitempty"`
 	GeneralForumTopicHidden       *json.RawMessage   `json:"general_forum_topic_hidden,omitempty"`
@@ -1930,13 +1930,13 @@ type MessageReactionCountUpdated struct {
 }
 
 type MessageReactionUpdated struct {
-	ActorChat   *json.RawMessage  `json:"actor_chat,omitempty"`
-	Chat        json.RawMessage   `json:"chat"`
-	Date        int64             `json:"date"`
-	MessageID   int64             `json:"message_id"`
-	NewReaction []json.RawMessage `json:"new_reaction"`
-	OldReaction []json.RawMessage `json:"old_reaction"`
-	User        *json.RawMessage  `json:"user,omitempty"`
+	ActorChat   *json.RawMessage `json:"actor_chat,omitempty"`
+	Chat        json.RawMessage  `json:"chat"`
+	Date        int64            `json:"date"`
+	MessageID   int64            `json:"message_id"`
+	NewReaction []ReactionType   `json:"new_reaction"`
+	OldReaction []ReactionType   `json:"old_reaction"`
+	User        *json.RawMessage `json:"user,omitempty"`
 }
 
 type OrderInfo struct {
@@ -2198,8 +2198,8 @@ type ProximityAlertTriggered struct {
 }
 
 type ReactionCount struct {
-	TotalCount int64           `json:"total_count"`
-	Type       json.RawMessage `json:"type"`
+	TotalCount int64        `json:"total_count"`
+	Type       ReactionType `json:"type"`
 }
 
 type ReactionTypeCustomEmoji struct {
@@ -2724,10 +2724,10 @@ type StoryAreaTypeLocation struct {
 }
 
 type StoryAreaTypeSuggestedReaction struct {
-	IsDark       *bool           `json:"is_dark,omitempty"`
-	IsFlipped    *bool           `json:"is_flipped,omitempty"`
-	ReactionType json.RawMessage `json:"reaction_type"`
-	Type         string          `json:"type"`
+	IsDark       *bool        `json:"is_dark,omitempty"`
+	IsFlipped    *bool        `json:"is_flipped,omitempty"`
+	ReactionType ReactionType `json:"reaction_type"`
+	Type         string       `json:"type"`
 }
 
 type StoryAreaTypeUniqueGift struct {
@@ -3162,394 +3162,1567 @@ type WriteAccessAllowed struct {
 	WebAppName         *string          `json:"web_app_name,omitempty"`
 }
 
+type BotCommandScope interface{ botCommandScope() }
+type UnknownBotCommandScope struct{ Object Object }
+
+func (UnknownBotCommandScope) botCommandScope()               {}
+func (BotCommandScopeAllChatAdministrators) botCommandScope() {}
+func (BotCommandScopeAllGroupChats) botCommandScope()         {}
+func (BotCommandScopeAllPrivateChats) botCommandScope()       {}
+func (BotCommandScopeChat) botCommandScope()                  {}
+func (BotCommandScopeChatAdministrators) botCommandScope()    {}
+func (BotCommandScopeChatMember) botCommandScope()            {}
+func (BotCommandScopeDefault) botCommandScope()               {}
+func DecodeBotCommandScope(value Object) BotCommandScope {
+	if _, ok := value["chat_id"]; ok {
+		return decodeBotCommandScopeBotCommandScopeChat(value)
+	}
+	if _, ok := value["chat_id"]; ok {
+		return decodeBotCommandScopeBotCommandScopeChatAdministrators(value)
+	}
+	if _, ok := value["chat_id"]; ok {
+		return decodeBotCommandScopeBotCommandScopeChatMember(value)
+	}
+	return UnknownBotCommandScope{Object: value.Clone()}
+}
+func decodeBotCommandScopeBotCommandScopeAllChatAdministrators(value Object) BotCommandScope {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	var result BotCommandScopeAllChatAdministrators
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBotCommandScopeBotCommandScopeAllGroupChats(value Object) BotCommandScope {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	var result BotCommandScopeAllGroupChats
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBotCommandScopeBotCommandScopeAllPrivateChats(value Object) BotCommandScope {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	var result BotCommandScopeAllPrivateChats
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBotCommandScopeBotCommandScopeChat(value Object) BotCommandScope {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	var result BotCommandScopeChat
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBotCommandScopeBotCommandScopeChatAdministrators(value Object) BotCommandScope {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	var result BotCommandScopeChatAdministrators
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBotCommandScopeBotCommandScopeChatMember(value Object) BotCommandScope {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	var result BotCommandScopeChatMember
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBotCommandScopeBotCommandScopeDefault(value Object) BotCommandScope {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	var result BotCommandScopeDefault
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBotCommandScope{Object: value.Clone()}
+	}
+	return result
+}
+
+type ChatBoostSource interface{ chatBoostSource() }
+type UnknownChatBoostSource struct{ Object Object }
+
+func (UnknownChatBoostSource) chatBoostSource()  {}
+func (ChatBoostSourceGiftCode) chatBoostSource() {}
+func (ChatBoostSourceGiveaway) chatBoostSource() {}
+func (ChatBoostSourcePremium) chatBoostSource()  {}
+func DecodeChatBoostSource(value Object) ChatBoostSource {
+	if _, ok := value["source"]; ok {
+		return decodeChatBoostSourceChatBoostSourceGiftCode(value)
+	}
+	if _, ok := value["giveaway_message_id"]; ok {
+		return decodeChatBoostSourceChatBoostSourceGiveaway(value)
+	}
+	if _, ok := value["source"]; ok {
+		return decodeChatBoostSourceChatBoostSourcePremium(value)
+	}
+	return UnknownChatBoostSource{Object: value.Clone()}
+}
+func decodeChatBoostSourceChatBoostSourceGiftCode(value Object) ChatBoostSource {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatBoostSource{Object: value.Clone()}
+	}
+	var result ChatBoostSourceGiftCode
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatBoostSource{Object: value.Clone()}
+	}
+	return result
+}
+func decodeChatBoostSourceChatBoostSourceGiveaway(value Object) ChatBoostSource {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatBoostSource{Object: value.Clone()}
+	}
+	var result ChatBoostSourceGiveaway
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatBoostSource{Object: value.Clone()}
+	}
+	return result
+}
+func decodeChatBoostSourceChatBoostSourcePremium(value Object) ChatBoostSource {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatBoostSource{Object: value.Clone()}
+	}
+	var result ChatBoostSourcePremium
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatBoostSource{Object: value.Clone()}
+	}
+	return result
+}
+
+type ChatMember interface{ chatMember() }
+type UnknownChatMember struct{ Object Object }
+
+func (UnknownChatMember) chatMember()       {}
+func (ChatMemberAdministrator) chatMember() {}
+func (ChatMemberBanned) chatMember()        {}
+func (ChatMemberLeft) chatMember()          {}
+func (ChatMemberMember) chatMember()        {}
+func (ChatMemberOwner) chatMember()         {}
+func (ChatMemberRestricted) chatMember()    {}
+func DecodeChatMember(value Object) ChatMember {
+	if _, ok := value["can_be_edited"]; ok {
+		return decodeChatMemberChatMemberAdministrator(value)
+	}
+	if _, ok := value["status"]; ok {
+		return decodeChatMemberChatMemberBanned(value)
+	}
+	if _, ok := value["status"]; ok {
+		return decodeChatMemberChatMemberLeft(value)
+	}
+	if _, ok := value["status"]; ok {
+		return decodeChatMemberChatMemberMember(value)
+	}
+	if _, ok := value["is_anonymous"]; ok {
+		return decodeChatMemberChatMemberOwner(value)
+	}
+	if _, ok := value["can_add_web_page_previews"]; ok {
+		return decodeChatMemberChatMemberRestricted(value)
+	}
+	return UnknownChatMember{Object: value.Clone()}
+}
+func decodeChatMemberChatMemberAdministrator(value Object) ChatMember {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	var result ChatMemberAdministrator
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	return result
+}
+func decodeChatMemberChatMemberBanned(value Object) ChatMember {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	var result ChatMemberBanned
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	return result
+}
+func decodeChatMemberChatMemberLeft(value Object) ChatMember {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	var result ChatMemberLeft
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	return result
+}
+func decodeChatMemberChatMemberMember(value Object) ChatMember {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	var result ChatMemberMember
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	return result
+}
+func decodeChatMemberChatMemberOwner(value Object) ChatMember {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	var result ChatMemberOwner
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	return result
+}
+func decodeChatMemberChatMemberRestricted(value Object) ChatMember {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	var result ChatMemberRestricted
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatMember{Object: value.Clone()}
+	}
+	return result
+}
+
+type InlineQueryResult interface{ inlineQueryResult() }
+type UnknownInlineQueryResult struct{ Object Object }
+
+func (UnknownInlineQueryResult) inlineQueryResult()        {}
+func (InlineQueryResultArticle) inlineQueryResult()        {}
+func (InlineQueryResultAudio) inlineQueryResult()          {}
+func (InlineQueryResultCachedAudio) inlineQueryResult()    {}
+func (InlineQueryResultCachedDocument) inlineQueryResult() {}
+func (InlineQueryResultCachedGif) inlineQueryResult()      {}
+func (InlineQueryResultCachedMpeg4Gif) inlineQueryResult() {}
+func (InlineQueryResultCachedPhoto) inlineQueryResult()    {}
+func (InlineQueryResultCachedSticker) inlineQueryResult()  {}
+func (InlineQueryResultCachedVideo) inlineQueryResult()    {}
+func (InlineQueryResultCachedVoice) inlineQueryResult()    {}
+func (InlineQueryResultContact) inlineQueryResult()        {}
+func (InlineQueryResultDocument) inlineQueryResult()       {}
+func (InlineQueryResultGame) inlineQueryResult()           {}
+func (InlineQueryResultGif) inlineQueryResult()            {}
+func (InlineQueryResultLocation) inlineQueryResult()       {}
+func (InlineQueryResultMpeg4Gif) inlineQueryResult()       {}
+func (InlineQueryResultPhoto) inlineQueryResult()          {}
+func (InlineQueryResultVenue) inlineQueryResult()          {}
+func (InlineQueryResultVideo) inlineQueryResult()          {}
+func (InlineQueryResultVoice) inlineQueryResult()          {}
+func DecodeInlineQueryResult(value Object) InlineQueryResult {
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultArticle(value)
+	}
+	if _, ok := value["audio_url"]; ok {
+		return decodeInlineQueryResultInlineQueryResultAudio(value)
+	}
+	if _, ok := value["audio_file_id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultCachedAudio(value)
+	}
+	if _, ok := value["document_file_id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultCachedDocument(value)
+	}
+	if _, ok := value["gif_file_id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultCachedGif(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultCachedMpeg4Gif(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultCachedPhoto(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultCachedSticker(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultCachedVideo(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultCachedVoice(value)
+	}
+	if _, ok := value["first_name"]; ok {
+		return decodeInlineQueryResultInlineQueryResultContact(value)
+	}
+	if _, ok := value["document_url"]; ok {
+		return decodeInlineQueryResultInlineQueryResultDocument(value)
+	}
+	if _, ok := value["game_short_name"]; ok {
+		return decodeInlineQueryResultInlineQueryResultGame(value)
+	}
+	if _, ok := value["gif_url"]; ok {
+		return decodeInlineQueryResultInlineQueryResultGif(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultLocation(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultMpeg4Gif(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultPhoto(value)
+	}
+	if _, ok := value["address"]; ok {
+		return decodeInlineQueryResultInlineQueryResultVenue(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultVideo(value)
+	}
+	if _, ok := value["id"]; ok {
+		return decodeInlineQueryResultInlineQueryResultVoice(value)
+	}
+	return UnknownInlineQueryResult{Object: value.Clone()}
+}
+func decodeInlineQueryResultInlineQueryResultArticle(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultArticle
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultAudio(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultAudio
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultCachedAudio(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultCachedAudio
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultCachedDocument(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultCachedDocument
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultCachedGif(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultCachedGif
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultCachedMpeg4Gif(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultCachedMpeg4Gif
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultCachedPhoto(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultCachedPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultCachedSticker(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultCachedSticker
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultCachedVideo(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultCachedVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultCachedVoice(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultCachedVoice
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultContact(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultContact
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultDocument(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultDocument
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultGame(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultGame
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultGif(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultGif
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultLocation(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultLocation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultMpeg4Gif(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultMpeg4Gif
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultPhoto(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultVenue(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultVenue
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultVideo(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInlineQueryResultInlineQueryResultVoice(value Object) InlineQueryResult {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	var result InlineQueryResultVoice
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInlineQueryResult{Object: value.Clone()}
+	}
+	return result
+}
+
+type InputMedia interface{ inputMedia() }
+type UnknownInputMedia struct{ Object Object }
+
+func (UnknownInputMedia) inputMedia()   {}
+func (InputMediaAnimation) inputMedia() {}
+func (InputMediaAudio) inputMedia()     {}
+func (InputMediaDocument) inputMedia()  {}
+func (InputMediaLivePhoto) inputMedia() {}
+func (InputMediaPhoto) inputMedia()     {}
+func (InputMediaVideo) inputMedia()     {}
+func DecodeInputMedia(value Object) InputMedia {
+	if _, ok := value["media"]; ok {
+		return decodeInputMediaInputMediaAnimation(value)
+	}
+	if _, ok := value["media"]; ok {
+		return decodeInputMediaInputMediaAudio(value)
+	}
+	if _, ok := value["media"]; ok {
+		return decodeInputMediaInputMediaDocument(value)
+	}
+	if _, ok := value["media"]; ok {
+		return decodeInputMediaInputMediaLivePhoto(value)
+	}
+	if _, ok := value["media"]; ok {
+		return decodeInputMediaInputMediaPhoto(value)
+	}
+	if _, ok := value["media"]; ok {
+		return decodeInputMediaInputMediaVideo(value)
+	}
+	return UnknownInputMedia{Object: value.Clone()}
+}
+func decodeInputMediaInputMediaAnimation(value Object) InputMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	var result InputMediaAnimation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMediaInputMediaAudio(value Object) InputMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	var result InputMediaAudio
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMediaInputMediaDocument(value Object) InputMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	var result InputMediaDocument
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMediaInputMediaLivePhoto(value Object) InputMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	var result InputMediaLivePhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMediaInputMediaPhoto(value Object) InputMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	var result InputMediaPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMediaInputMediaVideo(value Object) InputMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	var result InputMediaVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMedia{Object: value.Clone()}
+	}
+	return result
+}
+
+type InputMessageContent interface{ inputMessageContent() }
+type UnknownInputMessageContent struct{ Object Object }
+
+func (UnknownInputMessageContent) inputMessageContent()      {}
+func (InputContactMessageContent) inputMessageContent()      {}
+func (InputInvoiceMessageContent) inputMessageContent()      {}
+func (InputLocationMessageContent) inputMessageContent()     {}
+func (InputRichMessageContent) inputMessageContent()         {}
+func (InputSharedWidgetMessageContent) inputMessageContent() {}
+func (InputTextMessageContent) inputMessageContent()         {}
+func (InputVenueMessageContent) inputMessageContent()        {}
+func (InputWidgetMessageContent) inputMessageContent()       {}
+func DecodeInputMessageContent(value Object) InputMessageContent {
+	if _, ok := value["first_name"]; ok {
+		return decodeInputMessageContentInputContactMessageContent(value)
+	}
+	if _, ok := value["currency"]; ok {
+		return decodeInputMessageContentInputInvoiceMessageContent(value)
+	}
+	if _, ok := value["latitude"]; ok {
+		return decodeInputMessageContentInputLocationMessageContent(value)
+	}
+	if _, ok := value["rich_message"]; ok {
+		return decodeInputMessageContentInputRichMessageContent(value)
+	}
+	if _, ok := value["widget_id"]; ok {
+		return decodeInputMessageContentInputSharedWidgetMessageContent(value)
+	}
+	if _, ok := value["message_text"]; ok {
+		return decodeInputMessageContentInputTextMessageContent(value)
+	}
+	if _, ok := value["address"]; ok {
+		return decodeInputMessageContentInputVenueMessageContent(value)
+	}
+	if _, ok := value["html"]; ok {
+		return decodeInputMessageContentInputWidgetMessageContent(value)
+	}
+	return UnknownInputMessageContent{Object: value.Clone()}
+}
+func decodeInputMessageContentInputContactMessageContent(value Object) InputMessageContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	var result InputContactMessageContent
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMessageContentInputInvoiceMessageContent(value Object) InputMessageContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	var result InputInvoiceMessageContent
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMessageContentInputLocationMessageContent(value Object) InputMessageContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	var result InputLocationMessageContent
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMessageContentInputRichMessageContent(value Object) InputMessageContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	var result InputRichMessageContent
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMessageContentInputSharedWidgetMessageContent(value Object) InputMessageContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	var result InputSharedWidgetMessageContent
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMessageContentInputTextMessageContent(value Object) InputMessageContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	var result InputTextMessageContent
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMessageContentInputVenueMessageContent(value Object) InputMessageContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	var result InputVenueMessageContent
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputMessageContentInputWidgetMessageContent(value Object) InputMessageContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	var result InputWidgetMessageContent
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputMessageContent{Object: value.Clone()}
+	}
+	return result
+}
+
+type MenuButton interface{ menuButton() }
+type UnknownMenuButton struct{ Object Object }
+
+func (UnknownMenuButton) menuButton()  {}
+func (MenuButtonCommands) menuButton() {}
+func (MenuButtonDefault) menuButton()  {}
+func (MenuButtonWebApp) menuButton()   {}
+func DecodeMenuButton(value Object) MenuButton {
+	if _, ok := value["text"]; ok {
+		return decodeMenuButtonMenuButtonWebApp(value)
+	}
+	return UnknownMenuButton{Object: value.Clone()}
+}
+func decodeMenuButtonMenuButtonCommands(value Object) MenuButton {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownMenuButton{Object: value.Clone()}
+	}
+	var result MenuButtonCommands
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownMenuButton{Object: value.Clone()}
+	}
+	return result
+}
+func decodeMenuButtonMenuButtonDefault(value Object) MenuButton {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownMenuButton{Object: value.Clone()}
+	}
+	var result MenuButtonDefault
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownMenuButton{Object: value.Clone()}
+	}
+	return result
+}
+func decodeMenuButtonMenuButtonWebApp(value Object) MenuButton {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownMenuButton{Object: value.Clone()}
+	}
+	var result MenuButtonWebApp
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownMenuButton{Object: value.Clone()}
+	}
+	return result
+}
+
+type MessageOrigin interface{ messageOrigin() }
+type UnknownMessageOrigin struct{ Object Object }
+
+func (UnknownMessageOrigin) messageOrigin()    {}
+func (MessageOriginChannel) messageOrigin()    {}
+func (MessageOriginChat) messageOrigin()       {}
+func (MessageOriginHiddenUser) messageOrigin() {}
+func (MessageOriginUser) messageOrigin()       {}
+func DecodeMessageOrigin(value Object) MessageOrigin {
+	if _, ok := value["chat"]; ok {
+		return decodeMessageOriginMessageOriginChannel(value)
+	}
+	if _, ok := value["date"]; ok {
+		return decodeMessageOriginMessageOriginChat(value)
+	}
+	if _, ok := value["date"]; ok {
+		return decodeMessageOriginMessageOriginHiddenUser(value)
+	}
+	if _, ok := value["date"]; ok {
+		return decodeMessageOriginMessageOriginUser(value)
+	}
+	return UnknownMessageOrigin{Object: value.Clone()}
+}
+func decodeMessageOriginMessageOriginChannel(value Object) MessageOrigin {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownMessageOrigin{Object: value.Clone()}
+	}
+	var result MessageOriginChannel
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownMessageOrigin{Object: value.Clone()}
+	}
+	return result
+}
+func decodeMessageOriginMessageOriginChat(value Object) MessageOrigin {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownMessageOrigin{Object: value.Clone()}
+	}
+	var result MessageOriginChat
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownMessageOrigin{Object: value.Clone()}
+	}
+	return result
+}
+func decodeMessageOriginMessageOriginHiddenUser(value Object) MessageOrigin {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownMessageOrigin{Object: value.Clone()}
+	}
+	var result MessageOriginHiddenUser
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownMessageOrigin{Object: value.Clone()}
+	}
+	return result
+}
+func decodeMessageOriginMessageOriginUser(value Object) MessageOrigin {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownMessageOrigin{Object: value.Clone()}
+	}
+	var result MessageOriginUser
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownMessageOrigin{Object: value.Clone()}
+	}
+	return result
+}
+
+type PassportElementError interface{ passportElementError() }
+type UnknownPassportElementError struct{ Object Object }
+
+func (UnknownPassportElementError) passportElementError()          {}
+func (PassportElementErrorDataField) passportElementError()        {}
+func (PassportElementErrorFile) passportElementError()             {}
+func (PassportElementErrorFiles) passportElementError()            {}
+func (PassportElementErrorFrontSide) passportElementError()        {}
+func (PassportElementErrorReverseSide) passportElementError()      {}
+func (PassportElementErrorSelfie) passportElementError()           {}
+func (PassportElementErrorTranslationFile) passportElementError()  {}
+func (PassportElementErrorTranslationFiles) passportElementError() {}
+func (PassportElementErrorUnspecified) passportElementError()      {}
+func DecodePassportElementError(value Object) PassportElementError {
+	if _, ok := value["data_hash"]; ok {
+		return decodePassportElementErrorPassportElementErrorDataField(value)
+	}
+	if _, ok := value["file_hash"]; ok {
+		return decodePassportElementErrorPassportElementErrorFile(value)
+	}
+	if _, ok := value["file_hashes"]; ok {
+		return decodePassportElementErrorPassportElementErrorFiles(value)
+	}
+	if _, ok := value["file_hash"]; ok {
+		return decodePassportElementErrorPassportElementErrorFrontSide(value)
+	}
+	if _, ok := value["file_hash"]; ok {
+		return decodePassportElementErrorPassportElementErrorReverseSide(value)
+	}
+	if _, ok := value["file_hash"]; ok {
+		return decodePassportElementErrorPassportElementErrorSelfie(value)
+	}
+	if _, ok := value["file_hash"]; ok {
+		return decodePassportElementErrorPassportElementErrorTranslationFile(value)
+	}
+	if _, ok := value["file_hashes"]; ok {
+		return decodePassportElementErrorPassportElementErrorTranslationFiles(value)
+	}
+	if _, ok := value["element_hash"]; ok {
+		return decodePassportElementErrorPassportElementErrorUnspecified(value)
+	}
+	return UnknownPassportElementError{Object: value.Clone()}
+}
+func decodePassportElementErrorPassportElementErrorDataField(value Object) PassportElementError {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	var result PassportElementErrorDataField
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	return result
+}
+func decodePassportElementErrorPassportElementErrorFile(value Object) PassportElementError {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	var result PassportElementErrorFile
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	return result
+}
+func decodePassportElementErrorPassportElementErrorFiles(value Object) PassportElementError {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	var result PassportElementErrorFiles
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	return result
+}
+func decodePassportElementErrorPassportElementErrorFrontSide(value Object) PassportElementError {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	var result PassportElementErrorFrontSide
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	return result
+}
+func decodePassportElementErrorPassportElementErrorReverseSide(value Object) PassportElementError {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	var result PassportElementErrorReverseSide
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	return result
+}
+func decodePassportElementErrorPassportElementErrorSelfie(value Object) PassportElementError {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	var result PassportElementErrorSelfie
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	return result
+}
+func decodePassportElementErrorPassportElementErrorTranslationFile(value Object) PassportElementError {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	var result PassportElementErrorTranslationFile
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	return result
+}
+func decodePassportElementErrorPassportElementErrorTranslationFiles(value Object) PassportElementError {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	var result PassportElementErrorTranslationFiles
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	return result
+}
+func decodePassportElementErrorPassportElementErrorUnspecified(value Object) PassportElementError {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	var result PassportElementErrorUnspecified
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPassportElementError{Object: value.Clone()}
+	}
+	return result
+}
+
+type ReactionType interface{ reactionType() }
+type UnknownReactionType struct{ Object Object }
+
+func (UnknownReactionType) reactionType()     {}
+func (ReactionTypeCustomEmoji) reactionType() {}
+func (ReactionTypeEmoji) reactionType()       {}
+func (ReactionTypePaid) reactionType()        {}
+func DecodeReactionType(value Object) ReactionType {
+	if _, ok := value["custom_emoji_id"]; ok {
+		return decodeReactionTypeReactionTypeCustomEmoji(value)
+	}
+	if _, ok := value["emoji"]; ok {
+		return decodeReactionTypeReactionTypeEmoji(value)
+	}
+	return UnknownReactionType{Object: value.Clone()}
+}
+func decodeReactionTypeReactionTypeCustomEmoji(value Object) ReactionType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownReactionType{Object: value.Clone()}
+	}
+	var result ReactionTypeCustomEmoji
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownReactionType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeReactionTypeReactionTypeEmoji(value Object) ReactionType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownReactionType{Object: value.Clone()}
+	}
+	var result ReactionTypeEmoji
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownReactionType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeReactionTypeReactionTypePaid(value Object) ReactionType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownReactionType{Object: value.Clone()}
+	}
+	var result ReactionTypePaid
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownReactionType{Object: value.Clone()}
+	}
+	return result
+}
+
+type ReplyMarkup interface{ replyMarkup() }
+type UnknownReplyMarkup struct{ Object Object }
+
+func (UnknownReplyMarkup) replyMarkup()   {}
+func (ForceReply) replyMarkup()           {}
+func (InlineKeyboardMarkup) replyMarkup() {}
+func (ReplyKeyboardMarkup) replyMarkup()  {}
+func (ReplyKeyboardRemove) replyMarkup()  {}
+func DecodeReplyMarkup(value Object) ReplyMarkup {
+	if _, ok := value["force_reply"]; ok {
+		return decodeReplyMarkupForceReply(value)
+	}
+	if _, ok := value["inline_keyboard"]; ok {
+		return decodeReplyMarkupInlineKeyboardMarkup(value)
+	}
+	if _, ok := value["keyboard"]; ok {
+		return decodeReplyMarkupReplyKeyboardMarkup(value)
+	}
+	if _, ok := value["remove_keyboard"]; ok {
+		return decodeReplyMarkupReplyKeyboardRemove(value)
+	}
+	return UnknownReplyMarkup{Object: value.Clone()}
+}
+func decodeReplyMarkupForceReply(value Object) ReplyMarkup {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownReplyMarkup{Object: value.Clone()}
+	}
+	var result ForceReply
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownReplyMarkup{Object: value.Clone()}
+	}
+	return result
+}
+func decodeReplyMarkupInlineKeyboardMarkup(value Object) ReplyMarkup {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownReplyMarkup{Object: value.Clone()}
+	}
+	var result InlineKeyboardMarkup
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownReplyMarkup{Object: value.Clone()}
+	}
+	return result
+}
+func decodeReplyMarkupReplyKeyboardMarkup(value Object) ReplyMarkup {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownReplyMarkup{Object: value.Clone()}
+	}
+	var result ReplyKeyboardMarkup
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownReplyMarkup{Object: value.Clone()}
+	}
+	return result
+}
+func decodeReplyMarkupReplyKeyboardRemove(value Object) ReplyMarkup {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownReplyMarkup{Object: value.Clone()}
+	}
+	var result ReplyKeyboardRemove
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownReplyMarkup{Object: value.Clone()}
+	}
+	return result
+}
+
 var generatedTypes = []TypeInfo{
-	{Name: "AcceptedGiftTypes", Fields: []FieldInfo{{Name: "gifts_from_channels", Type: "Boolean", Optional: false}, {Name: "limited_gifts", Type: "Boolean", Optional: false}, {Name: "premium_subscription", Type: "Boolean", Optional: false}, {Name: "unique_gifts", Type: "Boolean", Optional: false}, {Name: "unlimited_gifts", Type: "Boolean", Optional: false}}},
-	{Name: "AffiliateInfo", Fields: []FieldInfo{{Name: "affiliate_chat", Type: "Chat", Optional: true}, {Name: "affiliate_user", Type: "User", Optional: true}, {Name: "amount", Type: "Integer", Optional: false}, {Name: "commission_per_mille", Type: "Integer", Optional: false}, {Name: "nanostar_amount", Type: "Integer", Optional: true}}},
-	{Name: "Animation", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "width", Type: "Integer", Optional: false}}},
-	{Name: "AreaPosition", Fields: []FieldInfo{{Name: "corner_radius_percentage", Type: "Float", Optional: false}, {Name: "height_percentage", Type: "Float", Optional: false}, {Name: "rotation_angle", Type: "Float", Optional: false}, {Name: "width_percentage", Type: "Float", Optional: false}, {Name: "x_percentage", Type: "Float", Optional: false}, {Name: "y_percentage", Type: "Float", Optional: false}}},
-	{Name: "Audio", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "performer", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "title", Type: "String", Optional: true}}},
-	{Name: "BackgroundFillFreeformGradient", Fields: []FieldInfo{{Name: "colors", Type: "Array of Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "BackgroundFillGradient", Fields: []FieldInfo{{Name: "bottom_color", Type: "Integer", Optional: false}, {Name: "rotation_angle", Type: "Integer", Optional: false}, {Name: "top_color", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "BackgroundFillSolid", Fields: []FieldInfo{{Name: "color", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "BackgroundTypeChatTheme", Fields: []FieldInfo{{Name: "theme_name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "BackgroundTypeFill", Fields: []FieldInfo{{Name: "dark_theme_dimming", Type: "Integer", Optional: false}, {Name: "fill", Type: "BackgroundFill", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "BackgroundTypePattern", Fields: []FieldInfo{{Name: "document", Type: "Document", Optional: false}, {Name: "fill", Type: "BackgroundFill", Optional: false}, {Name: "intensity", Type: "Integer", Optional: false}, {Name: "is_inverted", Type: "True", Optional: true}, {Name: "is_moving", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "BackgroundTypeWallpaper", Fields: []FieldInfo{{Name: "dark_theme_dimming", Type: "Integer", Optional: false}, {Name: "document", Type: "Document", Optional: false}, {Name: "is_blurred", Type: "True", Optional: true}, {Name: "is_moving", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "Birthdate", Fields: []FieldInfo{{Name: "day", Type: "Integer", Optional: false}, {Name: "month", Type: "Integer", Optional: false}, {Name: "year", Type: "Integer", Optional: true}}},
-	{Name: "BotAccessSettings", Fields: []FieldInfo{{Name: "added_users", Type: "Array of User", Optional: true}, {Name: "is_access_restricted", Type: "Boolean", Optional: false}}},
-	{Name: "BotCommand", Fields: []FieldInfo{{Name: "command", Type: "String", Optional: false}, {Name: "description", Type: "String", Optional: false}, {Name: "is_ephemeral", Type: "Boolean", Optional: true}}},
-	{Name: "BotCommandScopeAllChatAdministrators", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "BotCommandScopeAllGroupChats", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "BotCommandScopeAllPrivateChats", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "BotCommandScopeChat", Fields: []FieldInfo{{Name: "chat_id", Type: "Integer or String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "BotCommandScopeChatAdministrators", Fields: []FieldInfo{{Name: "chat_id", Type: "Integer or String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "BotCommandScopeChatMember", Fields: []FieldInfo{{Name: "chat_id", Type: "Integer or String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "user_id", Type: "Integer", Optional: false}}},
-	{Name: "BotCommandScopeDefault", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "BotDescription", Fields: []FieldInfo{{Name: "description", Type: "String", Optional: false}}},
-	{Name: "BotFullInfo", Fields: []FieldInfo{{Name: "active_usernames", Type: "Array of String", Optional: true}, {Name: "allows_users_to_create_topics", Type: "Boolean", Optional: false}, {Name: "can_connect_to_business", Type: "Boolean", Optional: false}, {Name: "can_join_groups", Type: "Boolean", Optional: false}, {Name: "can_manage_bots", Type: "Boolean", Optional: false}, {Name: "can_read_all_group_messages", Type: "Boolean", Optional: false}, {Name: "first_name", Type: "String", Optional: false}, {Name: "has_main_web_app", Type: "Boolean", Optional: false}, {Name: "has_topic_sidebar", Type: "Boolean", Optional: false}, {Name: "has_topics_enabled", Type: "Boolean", Optional: false}, {Name: "id", Type: "Integer", Optional: false}, {Name: "inline_query_placeholder", Type: "String", Optional: true}, {Name: "is_bot", Type: "True", Optional: false}, {Name: "needs_inline_query_location", Type: "Boolean", Optional: false}, {Name: "supports_guest_queries", Type: "Boolean", Optional: false}, {Name: "supports_inline_queries", Type: "Boolean", Optional: false}, {Name: "supports_join_request_queries", Type: "Boolean", Optional: false}, {Name: "username", Type: "String", Optional: true}}},
-	{Name: "BotName", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}}},
-	{Name: "BotShortDescription", Fields: []FieldInfo{{Name: "short_description", Type: "String", Optional: false}}},
-	{Name: "BotSubscriptionUpdated", Fields: []FieldInfo{{Name: "invoice_payload", Type: "String", Optional: false}, {Name: "state", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "BusinessBotRights", Fields: []FieldInfo{{Name: "can_change_gift_settings", Type: "True", Optional: true}, {Name: "can_convert_gifts_to_stars", Type: "True", Optional: true}, {Name: "can_delete_all_messages", Type: "True", Optional: true}, {Name: "can_delete_sent_messages", Type: "True", Optional: true}, {Name: "can_edit_bio", Type: "True", Optional: true}, {Name: "can_edit_name", Type: "True", Optional: true}, {Name: "can_edit_profile_photo", Type: "True", Optional: true}, {Name: "can_edit_username", Type: "True", Optional: true}, {Name: "can_manage_stories", Type: "True", Optional: true}, {Name: "can_read_messages", Type: "True", Optional: true}, {Name: "can_reply", Type: "True", Optional: true}, {Name: "can_transfer_and_upgrade_gifts", Type: "True", Optional: true}, {Name: "can_transfer_stars", Type: "True", Optional: true}, {Name: "can_view_gifts_and_stars", Type: "True", Optional: true}}},
-	{Name: "BusinessConnection", Fields: []FieldInfo{{Name: "date", Type: "Integer", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "is_enabled", Type: "Boolean", Optional: false}, {Name: "rights", Type: "BusinessBotRights", Optional: true}, {Name: "user", Type: "User", Optional: false}, {Name: "user_chat_id", Type: "Integer", Optional: false}}},
-	{Name: "BusinessIntro", Fields: []FieldInfo{{Name: "message", Type: "String", Optional: true}, {Name: "sticker", Type: "Sticker", Optional: true}, {Name: "title", Type: "String", Optional: true}}},
-	{Name: "BusinessLocation", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "location", Type: "Location", Optional: true}}},
-	{Name: "BusinessMessagesDeleted", Fields: []FieldInfo{{Name: "business_connection_id", Type: "String", Optional: false}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "message_ids", Type: "Array of Integer", Optional: false}}},
-	{Name: "BusinessOpeningHours", Fields: []FieldInfo{{Name: "opening_hours", Type: "Array of BusinessOpeningHoursInterval", Optional: false}, {Name: "time_zone_name", Type: "String", Optional: false}}},
-	{Name: "BusinessOpeningHoursInterval", Fields: []FieldInfo{{Name: "closing_minute", Type: "Integer", Optional: false}, {Name: "opening_minute", Type: "Integer", Optional: false}}},
-	{Name: "CallbackQuery", Fields: []FieldInfo{{Name: "chat_instance", Type: "String", Optional: false}, {Name: "data", Type: "String", Optional: true}, {Name: "from", Type: "User", Optional: false}, {Name: "game_short_name", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "inline_message_id", Type: "String", Optional: true}, {Name: "message", Type: "MaybeInaccessibleMessage", Optional: true}}},
-	{Name: "Chat", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: true}, {Name: "id", Type: "Integer", Optional: false}, {Name: "is_direct_messages", Type: "True", Optional: true}, {Name: "is_forum", Type: "True", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "username", Type: "String", Optional: true}}},
-	{Name: "ChatAdministratorRights", Fields: []FieldInfo{{Name: "can_change_info", Type: "Boolean", Optional: false}, {Name: "can_delete_messages", Type: "Boolean", Optional: false}, {Name: "can_delete_stories", Type: "Boolean", Optional: false}, {Name: "can_edit_messages", Type: "Boolean", Optional: true}, {Name: "can_edit_stories", Type: "Boolean", Optional: false}, {Name: "can_invite_users", Type: "Boolean", Optional: false}, {Name: "can_manage_chat", Type: "Boolean", Optional: false}, {Name: "can_manage_direct_messages", Type: "Boolean", Optional: true}, {Name: "can_manage_tags", Type: "Boolean", Optional: true}, {Name: "can_manage_topics", Type: "Boolean", Optional: true}, {Name: "can_manage_video_chats", Type: "Boolean", Optional: false}, {Name: "can_pin_messages", Type: "Boolean", Optional: true}, {Name: "can_post_messages", Type: "Boolean", Optional: true}, {Name: "can_post_stories", Type: "Boolean", Optional: false}, {Name: "can_promote_members", Type: "Boolean", Optional: false}, {Name: "can_restrict_members", Type: "Boolean", Optional: false}, {Name: "can_send_welcome_messages", Type: "Boolean", Optional: false}, {Name: "is_anonymous", Type: "Boolean", Optional: false}}},
-	{Name: "ChatBackground", Fields: []FieldInfo{{Name: "type", Type: "BackgroundType", Optional: false}}},
-	{Name: "ChatBoost", Fields: []FieldInfo{{Name: "add_date", Type: "Integer", Optional: false}, {Name: "boost_id", Type: "String", Optional: false}, {Name: "expiration_date", Type: "Integer", Optional: false}, {Name: "source", Type: "ChatBoostSource", Optional: false}}},
-	{Name: "ChatBoostAdded", Fields: []FieldInfo{{Name: "boost_count", Type: "Integer", Optional: false}}},
-	{Name: "ChatBoostRemoved", Fields: []FieldInfo{{Name: "boost_id", Type: "String", Optional: false}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "remove_date", Type: "Integer", Optional: false}, {Name: "source", Type: "ChatBoostSource", Optional: false}}},
-	{Name: "ChatBoostSourceGiftCode", Fields: []FieldInfo{{Name: "source", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "ChatBoostSourceGiveaway", Fields: []FieldInfo{{Name: "giveaway_message_id", Type: "Integer", Optional: false}, {Name: "is_unclaimed", Type: "True", Optional: true}, {Name: "prize_star_count", Type: "Integer", Optional: true}, {Name: "source", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: true}}},
-	{Name: "ChatBoostSourcePremium", Fields: []FieldInfo{{Name: "source", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "ChatBoostUpdated", Fields: []FieldInfo{{Name: "boost", Type: "ChatBoost", Optional: false}, {Name: "chat", Type: "Chat", Optional: false}}},
-	{Name: "ChatFullInfo", Fields: []FieldInfo{{Name: "accent_color_id", Type: "Integer", Optional: false}, {Name: "accepted_gift_types", Type: "AcceptedGiftTypes", Optional: false}, {Name: "active_usernames", Type: "Array of String", Optional: true}, {Name: "available_reactions", Type: "Array of ReactionType", Optional: true}, {Name: "background_custom_emoji_id", Type: "String", Optional: true}, {Name: "bio", Type: "String", Optional: true}, {Name: "birthdate", Type: "Birthdate", Optional: true}, {Name: "business_intro", Type: "BusinessIntro", Optional: true}, {Name: "business_location", Type: "BusinessLocation", Optional: true}, {Name: "business_opening_hours", Type: "BusinessOpeningHours", Optional: true}, {Name: "can_send_paid_media", Type: "True", Optional: true}, {Name: "can_set_sticker_set", Type: "True", Optional: true}, {Name: "community", Type: "Community", Optional: true}, {Name: "custom_emoji_sticker_set_name", Type: "String", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "emoji_status_custom_emoji_id", Type: "String", Optional: true}, {Name: "emoji_status_expiration_date", Type: "Integer", Optional: true}, {Name: "first_name", Type: "String", Optional: true}, {Name: "first_profile_audio", Type: "Audio", Optional: true}, {Name: "guard_bot", Type: "User", Optional: true}, {Name: "has_aggressive_anti_spam_enabled", Type: "True", Optional: true}, {Name: "has_hidden_members", Type: "True", Optional: true}, {Name: "has_private_forwards", Type: "True", Optional: true}, {Name: "has_protected_content", Type: "True", Optional: true}, {Name: "has_restricted_voice_and_video_messages", Type: "True", Optional: true}, {Name: "has_visible_history", Type: "True", Optional: true}, {Name: "id", Type: "Integer", Optional: false}, {Name: "invite_link", Type: "String", Optional: true}, {Name: "is_direct_messages", Type: "True", Optional: true}, {Name: "is_forum", Type: "True", Optional: true}, {Name: "join_by_request", Type: "True", Optional: true}, {Name: "join_to_send_messages", Type: "True", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "linked_chat_id", Type: "Integer", Optional: true}, {Name: "location", Type: "ChatLocation", Optional: true}, {Name: "max_reaction_count", Type: "Integer", Optional: false}, {Name: "message_auto_delete_time", Type: "Integer", Optional: true}, {Name: "paid_message_star_count", Type: "Integer", Optional: true}, {Name: "parent_chat", Type: "Chat", Optional: true}, {Name: "permissions", Type: "ChatPermissions", Optional: true}, {Name: "personal_chat", Type: "Chat", Optional: true}, {Name: "photo", Type: "ChatPhoto", Optional: true}, {Name: "pinned_message", Type: "Message", Optional: true}, {Name: "profile_accent_color_id", Type: "Integer", Optional: true}, {Name: "profile_background_custom_emoji_id", Type: "String", Optional: true}, {Name: "rating", Type: "UserRating", Optional: true}, {Name: "share_theme", Type: "ChatShareTheme", Optional: true}, {Name: "slow_mode_delay", Type: "Integer", Optional: true}, {Name: "sticker_set_name", Type: "String", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "ton_wallet_card", Type: "TonWalletCard", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "unique_gift_colors", Type: "UniqueGiftColors", Optional: true}, {Name: "unrestrict_boost_count", Type: "Integer", Optional: true}, {Name: "username", Type: "String", Optional: true}}},
-	{Name: "ChatInviteLink", Fields: []FieldInfo{{Name: "creates_join_request", Type: "Boolean", Optional: false}, {Name: "creator", Type: "User", Optional: false}, {Name: "expire_date", Type: "Integer", Optional: true}, {Name: "invite_link", Type: "String", Optional: false}, {Name: "is_primary", Type: "Boolean", Optional: false}, {Name: "is_revoked", Type: "Boolean", Optional: false}, {Name: "member_limit", Type: "Integer", Optional: true}, {Name: "name", Type: "String", Optional: true}, {Name: "pending_join_request_count", Type: "Integer", Optional: true}, {Name: "subscription_period", Type: "Integer", Optional: true}, {Name: "subscription_price", Type: "Integer", Optional: true}}},
-	{Name: "ChatJoinRequest", Fields: []FieldInfo{{Name: "bio", Type: "String", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "invite_link", Type: "ChatInviteLink", Optional: true}, {Name: "query_id", Type: "String", Optional: true}, {Name: "user_chat_id", Type: "Integer", Optional: false}}},
-	{Name: "ChatLocation", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "location", Type: "Location", Optional: false}}},
-	{Name: "ChatMemberAdministrator", Fields: []FieldInfo{{Name: "can_be_edited", Type: "Boolean", Optional: false}, {Name: "can_change_info", Type: "Boolean", Optional: false}, {Name: "can_delete_messages", Type: "Boolean", Optional: false}, {Name: "can_delete_stories", Type: "Boolean", Optional: false}, {Name: "can_edit_messages", Type: "Boolean", Optional: true}, {Name: "can_edit_stories", Type: "Boolean", Optional: false}, {Name: "can_invite_users", Type: "Boolean", Optional: false}, {Name: "can_manage_chat", Type: "Boolean", Optional: false}, {Name: "can_manage_direct_messages", Type: "Boolean", Optional: true}, {Name: "can_manage_tags", Type: "Boolean", Optional: true}, {Name: "can_manage_topics", Type: "Boolean", Optional: true}, {Name: "can_manage_video_chats", Type: "Boolean", Optional: false}, {Name: "can_pin_messages", Type: "Boolean", Optional: true}, {Name: "can_post_messages", Type: "Boolean", Optional: true}, {Name: "can_post_stories", Type: "Boolean", Optional: false}, {Name: "can_promote_members", Type: "Boolean", Optional: false}, {Name: "can_restrict_members", Type: "Boolean", Optional: false}, {Name: "can_send_welcome_messages", Type: "Boolean", Optional: false}, {Name: "custom_title", Type: "String", Optional: true}, {Name: "is_anonymous", Type: "Boolean", Optional: false}, {Name: "status", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "ChatMemberBanned", Fields: []FieldInfo{{Name: "status", Type: "String", Optional: false}, {Name: "until_date", Type: "Integer", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "ChatMemberLeft", Fields: []FieldInfo{{Name: "status", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "ChatMemberMember", Fields: []FieldInfo{{Name: "status", Type: "String", Optional: false}, {Name: "tag", Type: "String", Optional: true}, {Name: "until_date", Type: "Integer", Optional: true}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "ChatMemberOwner", Fields: []FieldInfo{{Name: "custom_title", Type: "String", Optional: true}, {Name: "is_anonymous", Type: "Boolean", Optional: false}, {Name: "status", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "ChatMemberRestricted", Fields: []FieldInfo{{Name: "can_add_web_page_previews", Type: "Boolean", Optional: false}, {Name: "can_change_info", Type: "Boolean", Optional: false}, {Name: "can_edit_tag", Type: "Boolean", Optional: false}, {Name: "can_invite_users", Type: "Boolean", Optional: false}, {Name: "can_manage_topics", Type: "Boolean", Optional: false}, {Name: "can_pin_messages", Type: "Boolean", Optional: false}, {Name: "can_react_to_messages", Type: "Boolean", Optional: false}, {Name: "can_send_audios", Type: "Boolean", Optional: false}, {Name: "can_send_documents", Type: "Boolean", Optional: false}, {Name: "can_send_messages", Type: "Boolean", Optional: false}, {Name: "can_send_other_messages", Type: "Boolean", Optional: false}, {Name: "can_send_photos", Type: "Boolean", Optional: false}, {Name: "can_send_polls", Type: "Boolean", Optional: false}, {Name: "can_send_video_notes", Type: "Boolean", Optional: false}, {Name: "can_send_videos", Type: "Boolean", Optional: false}, {Name: "can_send_voice_notes", Type: "Boolean", Optional: false}, {Name: "is_member", Type: "Boolean", Optional: false}, {Name: "status", Type: "String", Optional: false}, {Name: "tag", Type: "String", Optional: true}, {Name: "until_date", Type: "Integer", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "ChatMemberUpdated", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "invite_link", Type: "ChatInviteLink", Optional: true}, {Name: "new_chat_member", Type: "ChatMember", Optional: false}, {Name: "old_chat_member", Type: "ChatMember", Optional: false}, {Name: "via_chat_folder_invite_link", Type: "Boolean", Optional: true}, {Name: "via_join_request", Type: "Boolean", Optional: true}}},
-	{Name: "ChatOwnerChanged", Fields: []FieldInfo{{Name: "new_owner", Type: "User", Optional: false}}},
-	{Name: "ChatOwnerLeft", Fields: []FieldInfo{{Name: "new_owner", Type: "User", Optional: true}}},
-	{Name: "ChatPermissions", Fields: []FieldInfo{{Name: "can_add_web_page_previews", Type: "Boolean", Optional: true}, {Name: "can_change_info", Type: "Boolean", Optional: true}, {Name: "can_edit_tag", Type: "Boolean", Optional: true}, {Name: "can_invite_users", Type: "Boolean", Optional: true}, {Name: "can_manage_topics", Type: "Boolean", Optional: true}, {Name: "can_pin_messages", Type: "Boolean", Optional: true}, {Name: "can_react_to_messages", Type: "Boolean", Optional: true}, {Name: "can_send_audios", Type: "Boolean", Optional: true}, {Name: "can_send_documents", Type: "Boolean", Optional: true}, {Name: "can_send_messages", Type: "Boolean", Optional: true}, {Name: "can_send_other_messages", Type: "Boolean", Optional: true}, {Name: "can_send_photos", Type: "Boolean", Optional: true}, {Name: "can_send_polls", Type: "Boolean", Optional: true}, {Name: "can_send_video_notes", Type: "Boolean", Optional: true}, {Name: "can_send_videos", Type: "Boolean", Optional: true}, {Name: "can_send_voice_notes", Type: "Boolean", Optional: true}}},
-	{Name: "ChatPhoto", Fields: []FieldInfo{{Name: "big_file_id", Type: "String", Optional: false}, {Name: "big_file_unique_id", Type: "String", Optional: false}, {Name: "small_file_id", Type: "String", Optional: false}, {Name: "small_file_unique_id", Type: "String", Optional: false}}},
-	{Name: "ChatShareThemeBackdrop", Fields: []FieldInfo{{Name: "colors", Type: "UniqueGiftBackdropColors", Optional: false}, {Name: "id", Type: "Integer", Optional: false}, {Name: "name", Type: "String", Optional: false}}},
-	{Name: "ChatShareThemeBackdrops", Fields: []FieldInfo{{Name: "backdrops", Type: "Array of ChatShareThemeBackdrop", Optional: false}}},
-	{Name: "ChatShareThemeEmoji", Fields: []FieldInfo{{Name: "background_backdrop_id", Type: "Integer", Optional: true}, {Name: "emojis", Type: "Array of EmojiType", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "ChatShareThemeUniqueGift", Fields: []FieldInfo{{Name: "gift", Type: "UniqueGift", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "ChatShared", Fields: []FieldInfo{{Name: "chat_id", Type: "Integer", Optional: false}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "request_id", Type: "Integer", Optional: false}, {Name: "title", Type: "String", Optional: true}, {Name: "username", Type: "String", Optional: true}}},
-	{Name: "Checklist", Fields: []FieldInfo{{Name: "others_can_add_tasks", Type: "True", Optional: true}, {Name: "others_can_mark_tasks_as_done", Type: "True", Optional: true}, {Name: "tasks", Type: "Array of ChecklistTask", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "title_entities", Type: "Array of MessageEntity", Optional: true}}},
-	{Name: "ChecklistTask", Fields: []FieldInfo{{Name: "completed_by_chat", Type: "Chat", Optional: true}, {Name: "completed_by_user", Type: "User", Optional: true}, {Name: "completion_date", Type: "Integer", Optional: true}, {Name: "id", Type: "Integer", Optional: false}, {Name: "text", Type: "String", Optional: false}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}}},
-	{Name: "ChecklistTasksAdded", Fields: []FieldInfo{{Name: "checklist_message", Type: "Message", Optional: true}, {Name: "tasks", Type: "Array of ChecklistTask", Optional: false}}},
-	{Name: "ChecklistTasksDone", Fields: []FieldInfo{{Name: "checklist_message", Type: "Message", Optional: true}, {Name: "marked_as_done_task_ids", Type: "Array of Integer", Optional: true}, {Name: "marked_as_not_done_task_ids", Type: "Array of Integer", Optional: true}}},
-	{Name: "ChosenInlineResult", Fields: []FieldInfo{{Name: "from", Type: "User", Optional: false}, {Name: "inline_message_id", Type: "String", Optional: true}, {Name: "location", Type: "Location", Optional: true}, {Name: "query", Type: "String", Optional: false}, {Name: "result_id", Type: "String", Optional: false}}},
-	{Name: "Community", Fields: []FieldInfo{{Name: "id", Type: "Integer", Optional: false}, {Name: "name", Type: "String", Optional: false}}},
-	{Name: "CommunityChatAdded", Fields: []FieldInfo{{Name: "community", Type: "Community", Optional: false}}},
-	{Name: "CommunityChatJoined", Fields: []FieldInfo{{Name: "community", Type: "Community", Optional: false}}},
-	{Name: "Contact", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: false}, {Name: "last_name", Type: "String", Optional: true}, {Name: "phone_number", Type: "String", Optional: false}, {Name: "user_id", Type: "Integer", Optional: true}, {Name: "vcard", Type: "String", Optional: true}}},
-	{Name: "CopyTextButton", Fields: []FieldInfo{{Name: "text", Type: "String", Optional: false}}},
-	{Name: "Dice", Fields: []FieldInfo{{Name: "emoji", Type: "String", Optional: false}, {Name: "value", Type: "Integer", Optional: false}}},
-	{Name: "DirectMessagePriceChanged", Fields: []FieldInfo{{Name: "are_direct_messages_enabled", Type: "Boolean", Optional: false}, {Name: "direct_message_star_count", Type: "Integer", Optional: true}}},
-	{Name: "DirectMessagesTopic", Fields: []FieldInfo{{Name: "topic_id", Type: "Integer", Optional: false}, {Name: "user", Type: "User", Optional: true}}},
-	{Name: "Document", Fields: []FieldInfo{{Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}}},
-	{Name: "EmojiTypeCustomEmoji", Fields: []FieldInfo{{Name: "custom_emoji_id", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "EmojiTypeEmoji", Fields: []FieldInfo{{Name: "emoji", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "EncryptedCredentials", Fields: []FieldInfo{{Name: "data", Type: "String", Optional: false}, {Name: "hash", Type: "String", Optional: false}, {Name: "secret", Type: "String", Optional: false}}},
-	{Name: "EncryptedPassportElement", Fields: []FieldInfo{{Name: "data", Type: "String", Optional: true}, {Name: "email", Type: "String", Optional: true}, {Name: "files", Type: "Array of PassportFile", Optional: true}, {Name: "front_side", Type: "PassportFile", Optional: true}, {Name: "hash", Type: "String", Optional: false}, {Name: "phone_number", Type: "String", Optional: true}, {Name: "reverse_side", Type: "PassportFile", Optional: true}, {Name: "selfie", Type: "PassportFile", Optional: true}, {Name: "translation", Type: "Array of PassportFile", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "EphemeralMessageParameters", Fields: []FieldInfo{{Name: "callback_query_id", Type: "String", Optional: true}, {Name: "receiver_user_id", Type: "Integer", Optional: true}, {Name: "replace_callback_query_message", Type: "Boolean", Optional: true}}},
-	{Name: "ExternalReplyInfo", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: true}, {Name: "audio", Type: "Audio", Optional: true}, {Name: "chat", Type: "Chat", Optional: true}, {Name: "checklist", Type: "Checklist", Optional: true}, {Name: "contact", Type: "Contact", Optional: true}, {Name: "dice", Type: "Dice", Optional: true}, {Name: "document", Type: "Document", Optional: true}, {Name: "game", Type: "Game", Optional: true}, {Name: "giveaway", Type: "Giveaway", Optional: true}, {Name: "giveaway_winners", Type: "GiveawayWinners", Optional: true}, {Name: "has_media_spoiler", Type: "True", Optional: true}, {Name: "invoice", Type: "Invoice", Optional: true}, {Name: "link_preview_options", Type: "LinkPreviewOptions", Optional: true}, {Name: "live_photo", Type: "LivePhoto", Optional: true}, {Name: "location", Type: "Location", Optional: true}, {Name: "message_id", Type: "Integer", Optional: true}, {Name: "origin", Type: "MessageOrigin", Optional: false}, {Name: "paid_media", Type: "PaidMediaInfo", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "poll", Type: "Poll", Optional: true}, {Name: "sticker", Type: "Sticker", Optional: true}, {Name: "story", Type: "Story", Optional: true}, {Name: "venue", Type: "Venue", Optional: true}, {Name: "video", Type: "Video", Optional: true}, {Name: "video_note", Type: "VideoNote", Optional: true}, {Name: "voice", Type: "Voice", Optional: true}, {Name: "widget", Type: "Widget", Optional: true}}},
-	{Name: "File", Fields: []FieldInfo{{Name: "file_id", Type: "String", Optional: false}, {Name: "file_path", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}}},
-	{Name: "ForceReply", Fields: []FieldInfo{{Name: "force_reply", Type: "True", Optional: false}, {Name: "input_field_placeholder", Type: "String", Optional: true}, {Name: "selective", Type: "Boolean", Optional: true}}},
-	{Name: "ForumTopic", Fields: []FieldInfo{{Name: "icon_color", Type: "Integer", Optional: false}, {Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "is_name_implicit", Type: "True", Optional: true}, {Name: "message_thread_id", Type: "Integer", Optional: false}, {Name: "name", Type: "String", Optional: false}}},
-	{Name: "ForumTopicCreated", Fields: []FieldInfo{{Name: "icon_color", Type: "Integer", Optional: false}, {Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "is_name_implicit", Type: "True", Optional: true}, {Name: "name", Type: "String", Optional: false}}},
-	{Name: "ForumTopicEdited", Fields: []FieldInfo{{Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "name", Type: "String", Optional: true}}},
-	{Name: "Game", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: true}, {Name: "description", Type: "String", Optional: false}, {Name: "photo", Type: "Array of PhotoSize", Optional: false}, {Name: "text", Type: "String", Optional: true}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "title", Type: "String", Optional: false}}},
-	{Name: "GameHighScore", Fields: []FieldInfo{{Name: "position", Type: "Integer", Optional: false}, {Name: "score", Type: "Integer", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "Gift", Fields: []FieldInfo{{Name: "background", Type: "GiftBackground", Optional: true}, {Name: "has_colors", Type: "True", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "is_premium", Type: "True", Optional: true}, {Name: "personal_remaining_count", Type: "Integer", Optional: true}, {Name: "personal_total_count", Type: "Integer", Optional: true}, {Name: "publisher_chat", Type: "Chat", Optional: true}, {Name: "remaining_count", Type: "Integer", Optional: true}, {Name: "star_count", Type: "Integer", Optional: false}, {Name: "sticker", Type: "Sticker", Optional: false}, {Name: "total_count", Type: "Integer", Optional: true}, {Name: "unique_gift_variant_count", Type: "Integer", Optional: true}, {Name: "upgrade_star_count", Type: "Integer", Optional: true}}},
-	{Name: "GiftBackground", Fields: []FieldInfo{{Name: "center_color", Type: "Integer", Optional: false}, {Name: "edge_color", Type: "Integer", Optional: false}, {Name: "text_color", Type: "Integer", Optional: false}}},
-	{Name: "GiftInfo", Fields: []FieldInfo{{Name: "can_be_upgraded", Type: "True", Optional: true}, {Name: "convert_star_count", Type: "Integer", Optional: true}, {Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gift", Type: "Gift", Optional: false}, {Name: "is_private", Type: "True", Optional: true}, {Name: "is_upgrade_separate", Type: "True", Optional: true}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "prepaid_upgrade_star_count", Type: "Integer", Optional: true}, {Name: "text", Type: "String", Optional: true}, {Name: "unique_gift_number", Type: "Integer", Optional: true}}},
-	{Name: "Gifts", Fields: []FieldInfo{{Name: "gifts", Type: "Array of Gift", Optional: false}}},
-	{Name: "Giveaway", Fields: []FieldInfo{{Name: "chats", Type: "Array of Chat", Optional: false}, {Name: "country_codes", Type: "Array of String", Optional: true}, {Name: "has_public_winners", Type: "True", Optional: true}, {Name: "only_new_members", Type: "True", Optional: true}, {Name: "premium_subscription_month_count", Type: "Integer", Optional: true}, {Name: "prize_description", Type: "String", Optional: true}, {Name: "prize_star_count", Type: "Integer", Optional: true}, {Name: "winner_count", Type: "Integer", Optional: false}, {Name: "winners_selection_date", Type: "Integer", Optional: false}}},
-	{Name: "GiveawayCompleted", Fields: []FieldInfo{{Name: "giveaway_message", Type: "Message", Optional: true}, {Name: "is_star_giveaway", Type: "True", Optional: true}, {Name: "unclaimed_prize_count", Type: "Integer", Optional: true}, {Name: "winner_count", Type: "Integer", Optional: false}}},
-	{Name: "GiveawayCreated", Fields: []FieldInfo{{Name: "prize_star_count", Type: "Integer", Optional: true}}},
-	{Name: "GiveawayWinners", Fields: []FieldInfo{{Name: "additional_chat_count", Type: "Integer", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "giveaway_message_id", Type: "Integer", Optional: false}, {Name: "only_new_members", Type: "True", Optional: true}, {Name: "premium_subscription_month_count", Type: "Integer", Optional: true}, {Name: "prize_description", Type: "String", Optional: true}, {Name: "prize_star_count", Type: "Integer", Optional: true}, {Name: "unclaimed_prize_count", Type: "Integer", Optional: true}, {Name: "was_refunded", Type: "True", Optional: true}, {Name: "winner_count", Type: "Integer", Optional: false}, {Name: "winners", Type: "Array of User", Optional: false}, {Name: "winners_selection_date", Type: "Integer", Optional: false}}},
-	{Name: "InaccessibleMessage", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}}},
-	{Name: "InlineKeyboardButton", Fields: []FieldInfo{{Name: "callback_data", Type: "String", Optional: true}, {Name: "callback_game", Type: "CallbackGame", Optional: true}, {Name: "copy_text", Type: "CopyTextButton", Optional: true}, {Name: "disabled", Type: "DisabledButton", Optional: true}, {Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "login_url", Type: "LoginUrl", Optional: true}, {Name: "pay", Type: "Boolean", Optional: true}, {Name: "style", Type: "String", Optional: true}, {Name: "switch_inline_query", Type: "String", Optional: true}, {Name: "switch_inline_query_chosen_chat", Type: "SwitchInlineQueryChosenChat", Optional: true}, {Name: "switch_inline_query_current_chat", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: true}, {Name: "web_app", Type: "WebAppInfo", Optional: true}}},
-	{Name: "InlineKeyboardMarkup", Fields: []FieldInfo{{Name: "force_reply", Type: "Boolean", Optional: true}, {Name: "inline_keyboard", Type: "Array of Array of InlineKeyboardButton", Optional: false}}},
-	{Name: "InlineQuery", Fields: []FieldInfo{{Name: "chat_type", Type: "String", Optional: true}, {Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "location", Type: "Location", Optional: true}, {Name: "offset", Type: "String", Optional: false}, {Name: "query", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultArticle", Fields: []FieldInfo{{Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: true}}},
-	{Name: "InlineQueryResultAudio", Fields: []FieldInfo{{Name: "audio_duration", Type: "Integer", Optional: true}, {Name: "audio_url", Type: "String", Optional: false}, {Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "performer", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultCachedAudio", Fields: []FieldInfo{{Name: "audio_file_id", Type: "String", Optional: false}, {Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultCachedDocument", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "document_file_id", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultCachedGif", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gif_file_id", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultCachedMpeg4Gif", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "mpeg4_file_id", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultCachedPhoto", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "photo_file_id", Type: "String", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultCachedSticker", Fields: []FieldInfo{{Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "sticker_file_id", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultCachedVideo", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "video_file_id", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultCachedVoice", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "voice_file_id", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultContact", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "phone_number", Type: "String", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "vcard", Type: "String", Optional: true}}},
-	{Name: "InlineQueryResultDocument", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "document_url", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "mime_type", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultGame", Fields: []FieldInfo{{Name: "game_short_name", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultGif", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gif_duration", Type: "Integer", Optional: true}, {Name: "gif_height", Type: "Integer", Optional: true}, {Name: "gif_url", Type: "String", Optional: false}, {Name: "gif_width", Type: "Integer", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail_mime_type", Type: "String", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultLocation", Fields: []FieldInfo{{Name: "heading", Type: "Integer", Optional: true}, {Name: "horizontal_accuracy", Type: "Float", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "live_period", Type: "Integer", Optional: true}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "proximity_alert_radius", Type: "Integer", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultMpeg4Gif", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "mpeg4_duration", Type: "Integer", Optional: true}, {Name: "mpeg4_height", Type: "Integer", Optional: true}, {Name: "mpeg4_url", Type: "String", Optional: false}, {Name: "mpeg4_width", Type: "Integer", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail_mime_type", Type: "String", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultPhoto", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "photo_height", Type: "Integer", Optional: true}, {Name: "photo_url", Type: "String", Optional: false}, {Name: "photo_width", Type: "Integer", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultVenue", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "foursquare_id", Type: "String", Optional: true}, {Name: "foursquare_type", Type: "String", Optional: true}, {Name: "google_place_id", Type: "String", Optional: true}, {Name: "google_place_type", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultVideo", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "mime_type", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "video_duration", Type: "Integer", Optional: true}, {Name: "video_height", Type: "Integer", Optional: true}, {Name: "video_url", Type: "String", Optional: false}, {Name: "video_width", Type: "Integer", Optional: true}}},
-	{Name: "InlineQueryResultVoice", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "voice_duration", Type: "Integer", Optional: true}, {Name: "voice_url", Type: "String", Optional: false}}},
-	{Name: "InlineQueryResultsButton", Fields: []FieldInfo{{Name: "start_parameter", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "web_app", Type: "WebAppInfo", Optional: true}}},
-	{Name: "InputChecklist", Fields: []FieldInfo{{Name: "others_can_add_tasks", Type: "Boolean", Optional: true}, {Name: "others_can_mark_tasks_as_done", Type: "Boolean", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "tasks", Type: "Array of InputChecklistTask", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "title_entities", Type: "Array of MessageEntity", Optional: true}}},
-	{Name: "InputChecklistTask", Fields: []FieldInfo{{Name: "id", Type: "Integer", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}}},
-	{Name: "InputContactMessageContent", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: false}, {Name: "last_name", Type: "String", Optional: true}, {Name: "phone_number", Type: "String", Optional: false}, {Name: "vcard", Type: "String", Optional: true}}},
-	{Name: "InputInvoiceMessageContent", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "description", Type: "String", Optional: false}, {Name: "is_flexible", Type: "Boolean", Optional: true}, {Name: "max_tip_amount", Type: "Integer", Optional: true}, {Name: "need_email", Type: "Boolean", Optional: true}, {Name: "need_name", Type: "Boolean", Optional: true}, {Name: "need_phone_number", Type: "Boolean", Optional: true}, {Name: "need_shipping_address", Type: "Boolean", Optional: true}, {Name: "payload", Type: "String", Optional: false}, {Name: "photo_height", Type: "Integer", Optional: true}, {Name: "photo_size", Type: "Integer", Optional: true}, {Name: "photo_url", Type: "String", Optional: true}, {Name: "photo_width", Type: "Integer", Optional: true}, {Name: "prices", Type: "Array of LabeledPrice", Optional: false}, {Name: "provider_data", Type: "String", Optional: true}, {Name: "provider_token", Type: "String", Optional: true}, {Name: "send_email_to_provider", Type: "Boolean", Optional: true}, {Name: "send_phone_number_to_provider", Type: "Boolean", Optional: true}, {Name: "suggested_tip_amounts", Type: "Array of Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}}},
-	{Name: "InputLocationMessageContent", Fields: []FieldInfo{{Name: "heading", Type: "Integer", Optional: true}, {Name: "horizontal_accuracy", Type: "Float", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "live_period", Type: "Integer", Optional: true}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "proximity_alert_radius", Type: "Integer", Optional: true}}},
-	{Name: "InputMediaAnimation", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "has_spoiler", Type: "Boolean", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}},
-	{Name: "InputMediaAudio", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "performer", Type: "String", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputMediaDocument", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "disable_content_type_detection", Type: "Boolean", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputMediaLink", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}},
-	{Name: "InputMediaLivePhoto", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "has_spoiler", Type: "Boolean", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "photo", Type: "String", Optional: false}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputMediaLocation", Fields: []FieldInfo{{Name: "horizontal_accuracy", Type: "Float", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputMediaPhoto", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "has_spoiler", Type: "Boolean", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputMediaSticker", Fields: []FieldInfo{{Name: "emoji", Type: "String", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputMediaVenue", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "foursquare_id", Type: "String", Optional: true}, {Name: "foursquare_type", Type: "String", Optional: true}, {Name: "google_place_id", Type: "String", Optional: true}, {Name: "google_place_type", Type: "String", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputMediaVideo", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "cover", Type: "String", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "has_spoiler", Type: "Boolean", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "start_timestamp", Type: "Integer", Optional: true}, {Name: "supports_streaming", Type: "Boolean", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}},
-	{Name: "InputMediaVoiceNote", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputPaidMediaLivePhoto", Fields: []FieldInfo{{Name: "media", Type: "String", Optional: false}, {Name: "photo", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputPaidMediaPhoto", Fields: []FieldInfo{{Name: "media", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputPaidMediaVideo", Fields: []FieldInfo{{Name: "cover", Type: "String", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "start_timestamp", Type: "Integer", Optional: true}, {Name: "supports_streaming", Type: "Boolean", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}},
-	{Name: "InputPollOption", Fields: []FieldInfo{{Name: "media", Type: "InputPollOptionMedia", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "text_parse_mode", Type: "String", Optional: true}}},
-	{Name: "InputProfilePhotoAnimated", Fields: []FieldInfo{{Name: "animation", Type: "String", Optional: false}, {Name: "main_frame_timestamp", Type: "Float", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputProfilePhotoStatic", Fields: []FieldInfo{{Name: "photo", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockAnchor", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockAnimation", Fields: []FieldInfo{{Name: "animation", Type: "InputMediaAnimation", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockAudio", Fields: []FieldInfo{{Name: "audio", Type: "InputMediaAudio", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockBlockQuotation", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "credit", Type: "RichText", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockButtons", Fields: []FieldInfo{{Name: "align", Type: "String", Optional: true}, {Name: "buttons", Type: "Array of RichMessageButton", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockCollage", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockDetails", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "is_open", Type: "True", Optional: true}, {Name: "summary", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockDivider", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockDocument", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "document", Type: "InputMediaDocument", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockExpandableBlockQuotation", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "credit", Type: "RichText", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockFooter", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockList", Fields: []FieldInfo{{Name: "items", Type: "Array of InputRichBlockListItem", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockListItem", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "has_checkbox", Type: "True", Optional: true}, {Name: "is_checked", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: true}, {Name: "value", Type: "Integer", Optional: true}}},
-	{Name: "InputRichBlockMap", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "location", Type: "Location", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}, {Name: "zoom", Type: "Integer", Optional: true}}},
-	{Name: "InputRichBlockMathematicalExpression", Fields: []FieldInfo{{Name: "expression", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockParagraph", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockPhoto", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "photo", Type: "InputMediaPhoto", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockPreformatted", Fields: []FieldInfo{{Name: "language", Type: "String", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockPullQuotation", Fields: []FieldInfo{{Name: "credit", Type: "RichText", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockSectionHeading", Fields: []FieldInfo{{Name: "size", Type: "Integer", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockSlideshow", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockTable", Fields: []FieldInfo{{Name: "caption", Type: "RichText", Optional: true}, {Name: "cells", Type: "Array of Array of RichBlockTableCell", Optional: false}, {Name: "is_bordered", Type: "True", Optional: true}, {Name: "is_compact", Type: "True", Optional: true}, {Name: "is_striped", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockThinking", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputRichBlockVideo", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "video", Type: "InputMediaVideo", Optional: false}}},
-	{Name: "InputRichBlockVoiceNote", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "voice_note", Type: "InputMediaVoiceNote", Optional: false}}},
-	{Name: "InputRichMessage", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: true}, {Name: "html", Type: "String", Optional: true}, {Name: "is_rtl", Type: "Boolean", Optional: true}, {Name: "markdown", Type: "String", Optional: true}, {Name: "media", Type: "Array of InputRichMessageMedia", Optional: true}, {Name: "skip_entity_detection", Type: "Boolean", Optional: true}}},
-	{Name: "InputRichMessageContent", Fields: []FieldInfo{{Name: "rich_message", Type: "InputRichMessage", Optional: false}}},
-	{Name: "InputRichMessageMedia", Fields: []FieldInfo{{Name: "id", Type: "String", Optional: false}, {Name: "media", Type: "InputMediaAnimation or InputMediaAudio or InputMediaDocument or InputMediaPhoto or InputMediaVideo or InputMediaVoiceNote", Optional: false}}},
-	{Name: "InputSharedWidgetMessageContent", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "chat_data", Type: "String", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "widget_id", Type: "String", Optional: false}}},
-	{Name: "InputSticker", Fields: []FieldInfo{{Name: "emoji_list", Type: "Array of String", Optional: false}, {Name: "format", Type: "String", Optional: false}, {Name: "keywords", Type: "Array of String", Optional: true}, {Name: "mask_position", Type: "MaskPosition", Optional: true}, {Name: "sticker", Type: "String", Optional: false}}},
-	{Name: "InputStoryContentPhoto", Fields: []FieldInfo{{Name: "photo", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "InputStoryContentVideo", Fields: []FieldInfo{{Name: "cover_frame_timestamp", Type: "Float", Optional: true}, {Name: "duration", Type: "Float", Optional: true}, {Name: "is_animation", Type: "Boolean", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "video", Type: "String", Optional: false}}},
-	{Name: "InputTextMessageContent", Fields: []FieldInfo{{Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "link_preview_options", Type: "LinkPreviewOptions", Optional: true}, {Name: "message_text", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}}},
-	{Name: "InputVenueMessageContent", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "foursquare_id", Type: "String", Optional: true}, {Name: "foursquare_type", Type: "String", Optional: true}, {Name: "google_place_id", Type: "String", Optional: true}, {Name: "google_place_type", Type: "String", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "title", Type: "String", Optional: false}}},
-	{Name: "InputWidgetMessageContent", Fields: []FieldInfo{{Name: "allow_queries", Type: "Boolean", Optional: true}, {Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "chat_data", Type: "String", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "html", Type: "String", Optional: false}, {Name: "is_shared", Type: "Boolean", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "public_data", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "width", Type: "Integer", Optional: true}}},
-	{Name: "Invoice", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "description", Type: "String", Optional: false}, {Name: "start_parameter", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "total_amount", Type: "Integer", Optional: false}}},
-	{Name: "KeyboardButton", Fields: []FieldInfo{{Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "request_chat", Type: "KeyboardButtonRequestChat", Optional: true}, {Name: "request_contact", Type: "Boolean", Optional: true}, {Name: "request_location", Type: "Boolean", Optional: true}, {Name: "request_managed_bot", Type: "KeyboardButtonRequestManagedBot", Optional: true}, {Name: "request_poll", Type: "KeyboardButtonPollType", Optional: true}, {Name: "request_users", Type: "KeyboardButtonRequestUsers", Optional: true}, {Name: "style", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "web_app", Type: "WebAppInfo", Optional: true}}},
-	{Name: "KeyboardButtonPollType", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: true}}},
-	{Name: "KeyboardButtonRequestChat", Fields: []FieldInfo{{Name: "bot_administrator_rights", Type: "ChatAdministratorRights", Optional: true}, {Name: "bot_is_member", Type: "Boolean", Optional: true}, {Name: "chat_has_username", Type: "Boolean", Optional: true}, {Name: "chat_is_channel", Type: "Boolean", Optional: false}, {Name: "chat_is_created", Type: "Boolean", Optional: true}, {Name: "chat_is_forum", Type: "Boolean", Optional: true}, {Name: "request_id", Type: "Integer", Optional: false}, {Name: "request_photo", Type: "Boolean", Optional: true}, {Name: "request_title", Type: "Boolean", Optional: true}, {Name: "request_username", Type: "Boolean", Optional: true}, {Name: "user_administrator_rights", Type: "ChatAdministratorRights", Optional: true}}},
-	{Name: "KeyboardButtonRequestManagedBot", Fields: []FieldInfo{{Name: "request_id", Type: "Integer", Optional: false}, {Name: "suggested_name", Type: "String", Optional: true}, {Name: "suggested_username", Type: "String", Optional: true}}},
-	{Name: "KeyboardButtonRequestUsers", Fields: []FieldInfo{{Name: "max_quantity", Type: "Integer", Optional: true}, {Name: "request_id", Type: "Integer", Optional: false}, {Name: "request_name", Type: "Boolean", Optional: true}, {Name: "request_photo", Type: "Boolean", Optional: true}, {Name: "request_username", Type: "Boolean", Optional: true}, {Name: "user_is_bot", Type: "Boolean", Optional: true}, {Name: "user_is_premium", Type: "Boolean", Optional: true}}},
-	{Name: "LabeledPrice", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: false}, {Name: "label", Type: "String", Optional: false}}},
-	{Name: "Link", Fields: []FieldInfo{{Name: "url", Type: "String", Optional: false}}},
-	{Name: "LinkPreviewOptions", Fields: []FieldInfo{{Name: "is_disabled", Type: "Boolean", Optional: true}, {Name: "prefer_large_media", Type: "Boolean", Optional: true}, {Name: "prefer_small_media", Type: "Boolean", Optional: true}, {Name: "show_above_text", Type: "Boolean", Optional: true}, {Name: "url", Type: "String", Optional: true}}},
-	{Name: "LivePhoto", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "width", Type: "Integer", Optional: false}}},
-	{Name: "Location", Fields: []FieldInfo{{Name: "heading", Type: "Integer", Optional: true}, {Name: "horizontal_accuracy", Type: "Float", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "live_period", Type: "Integer", Optional: true}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "proximity_alert_radius", Type: "Integer", Optional: true}}},
-	{Name: "LocationAddress", Fields: []FieldInfo{{Name: "city", Type: "String", Optional: true}, {Name: "country_code", Type: "String", Optional: false}, {Name: "state", Type: "String", Optional: true}, {Name: "street", Type: "String", Optional: true}}},
-	{Name: "LoginUrl", Fields: []FieldInfo{{Name: "bot_username", Type: "String", Optional: true}, {Name: "forward_text", Type: "String", Optional: true}, {Name: "request_write_access", Type: "Boolean", Optional: true}, {Name: "url", Type: "String", Optional: false}}},
-	{Name: "ManagedBotCreated", Fields: []FieldInfo{{Name: "bot", Type: "User", Optional: false}}},
-	{Name: "ManagedBotUpdated", Fields: []FieldInfo{{Name: "bot", Type: "User", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "MaskPosition", Fields: []FieldInfo{{Name: "point", Type: "String", Optional: false}, {Name: "scale", Type: "Float", Optional: false}, {Name: "x_shift", Type: "Float", Optional: false}, {Name: "y_shift", Type: "Float", Optional: false}}},
-	{Name: "MenuButtonCommands", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "MenuButtonDefault", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "MenuButtonWebApp", Fields: []FieldInfo{{Name: "text", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "web_app", Type: "WebAppInfo", Optional: false}}},
-	{Name: "Message", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: true}, {Name: "audio", Type: "Audio", Optional: true}, {Name: "author_signature", Type: "String", Optional: true}, {Name: "boost_added", Type: "ChatBoostAdded", Optional: true}, {Name: "business_connection_id", Type: "String", Optional: true}, {Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "channel_chat_created", Type: "True", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "chat_background_set", Type: "ChatBackground", Optional: true}, {Name: "chat_owner_changed", Type: "ChatOwnerChanged", Optional: true}, {Name: "chat_owner_left", Type: "ChatOwnerLeft", Optional: true}, {Name: "chat_shared", Type: "ChatShared", Optional: true}, {Name: "checklist", Type: "Checklist", Optional: true}, {Name: "checklist_tasks_added", Type: "ChecklistTasksAdded", Optional: true}, {Name: "checklist_tasks_done", Type: "ChecklistTasksDone", Optional: true}, {Name: "community_chat_added", Type: "CommunityChatAdded", Optional: true}, {Name: "community_chat_joined", Type: "CommunityChatJoined", Optional: true}, {Name: "community_chat_removed", Type: "CommunityChatRemoved", Optional: true}, {Name: "connected_website", Type: "String", Optional: true}, {Name: "contact", Type: "Contact", Optional: true}, {Name: "date", Type: "Integer", Optional: false}, {Name: "delete_chat_photo", Type: "True", Optional: true}, {Name: "dice", Type: "Dice", Optional: true}, {Name: "direct_message_price_changed", Type: "DirectMessagePriceChanged", Optional: true}, {Name: "direct_messages_topic", Type: "DirectMessagesTopic", Optional: true}, {Name: "document", Type: "Document", Optional: true}, {Name: "edit_date", Type: "Integer", Optional: true}, {Name: "effect_id", Type: "String", Optional: true}, {Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "ephemeral_message_id", Type: "Integer", Optional: true}, {Name: "external_reply", Type: "ExternalReplyInfo", Optional: true}, {Name: "forum_topic_closed", Type: "ForumTopicClosed", Optional: true}, {Name: "forum_topic_created", Type: "ForumTopicCreated", Optional: true}, {Name: "forum_topic_edited", Type: "ForumTopicEdited", Optional: true}, {Name: "forum_topic_reopened", Type: "ForumTopicReopened", Optional: true}, {Name: "forward_origin", Type: "MessageOrigin", Optional: true}, {Name: "from", Type: "User", Optional: true}, {Name: "game", Type: "Game", Optional: true}, {Name: "general_forum_topic_hidden", Type: "GeneralForumTopicHidden", Optional: true}, {Name: "general_forum_topic_unhidden", Type: "GeneralForumTopicUnhidden", Optional: true}, {Name: "gift", Type: "GiftInfo", Optional: true}, {Name: "gift_upgrade_sent", Type: "GiftInfo", Optional: true}, {Name: "giveaway", Type: "Giveaway", Optional: true}, {Name: "giveaway_completed", Type: "GiveawayCompleted", Optional: true}, {Name: "giveaway_created", Type: "GiveawayCreated", Optional: true}, {Name: "giveaway_winners", Type: "GiveawayWinners", Optional: true}, {Name: "group_chat_created", Type: "True", Optional: true}, {Name: "guest_bot_caller_chat", Type: "Chat", Optional: true}, {Name: "guest_bot_caller_user", Type: "User", Optional: true}, {Name: "guest_query_id", Type: "String", Optional: true}, {Name: "has_media_spoiler", Type: "True", Optional: true}, {Name: "has_protected_content", Type: "True", Optional: true}, {Name: "invoice", Type: "Invoice", Optional: true}, {Name: "is_automatic_forward", Type: "True", Optional: true}, {Name: "is_from_offline", Type: "True", Optional: true}, {Name: "is_paid_post", Type: "True", Optional: true}, {Name: "is_topic_message", Type: "True", Optional: true}, {Name: "left_chat_member", Type: "User", Optional: true}, {Name: "link_preview_options", Type: "LinkPreviewOptions", Optional: true}, {Name: "live_photo", Type: "LivePhoto", Optional: true}, {Name: "location", Type: "Location", Optional: true}, {Name: "managed_bot_created", Type: "ManagedBotCreated", Optional: true}, {Name: "media_group_id", Type: "String", Optional: true}, {Name: "message_auto_delete_timer_changed", Type: "MessageAutoDeleteTimerChanged", Optional: true}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "message_thread_id", Type: "Integer", Optional: true}, {Name: "migrate_from_chat_id", Type: "Integer", Optional: true}, {Name: "migrate_to_chat_id", Type: "Integer", Optional: true}, {Name: "new_chat_members", Type: "Array of User", Optional: true}, {Name: "new_chat_photo", Type: "Array of PhotoSize", Optional: true}, {Name: "new_chat_title", Type: "String", Optional: true}, {Name: "paid_media", Type: "PaidMediaInfo", Optional: true}, {Name: "paid_message_price_changed", Type: "PaidMessagePriceChanged", Optional: true}, {Name: "paid_messages_waived", Type: "PaidMessagesWaived", Optional: true}, {Name: "paid_star_count", Type: "Integer", Optional: true}, {Name: "passport_data", Type: "PassportData", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "pinned_message", Type: "MaybeInaccessibleMessage", Optional: true}, {Name: "poll", Type: "Poll", Optional: true}, {Name: "poll_option_added", Type: "PollOptionAdded", Optional: true}, {Name: "poll_option_deleted", Type: "PollOptionDeleted", Optional: true}, {Name: "proximity_alert_triggered", Type: "ProximityAlertTriggered", Optional: true}, {Name: "quote", Type: "TextQuote", Optional: true}, {Name: "receiver_user", Type: "User", Optional: true}, {Name: "refunded_payment", Type: "RefundedPayment", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "reply_to_checklist_task_id", Type: "Integer", Optional: true}, {Name: "reply_to_message", Type: "Message", Optional: true}, {Name: "reply_to_poll_option_id", Type: "String", Optional: true}, {Name: "reply_to_story", Type: "Story", Optional: true}, {Name: "rich_message", Type: "RichMessage", Optional: true}, {Name: "sender_boost_count", Type: "Integer", Optional: true}, {Name: "sender_business_bot", Type: "User", Optional: true}, {Name: "sender_chat", Type: "Chat", Optional: true}, {Name: "sender_tag", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "True", Optional: true}, {Name: "sticker", Type: "Sticker", Optional: true}, {Name: "story", Type: "Story", Optional: true}, {Name: "successful_payment", Type: "SuccessfulPayment", Optional: true}, {Name: "suggested_post_approval_failed", Type: "SuggestedPostApprovalFailed", Optional: true}, {Name: "suggested_post_approved", Type: "SuggestedPostApproved", Optional: true}, {Name: "suggested_post_declined", Type: "SuggestedPostDeclined", Optional: true}, {Name: "suggested_post_info", Type: "SuggestedPostInfo", Optional: true}, {Name: "suggested_post_paid", Type: "SuggestedPostPaid", Optional: true}, {Name: "suggested_post_refunded", Type: "SuggestedPostRefunded", Optional: true}, {Name: "supergroup_chat_created", Type: "True", Optional: true}, {Name: "text", Type: "String", Optional: true}, {Name: "ton_wallet_transfer", Type: "TonWalletTransfer", Optional: true}, {Name: "unique_gift", Type: "UniqueGiftInfo", Optional: true}, {Name: "users_shared", Type: "UsersShared", Optional: true}, {Name: "venue", Type: "Venue", Optional: true}, {Name: "via_bot", Type: "User", Optional: true}, {Name: "video", Type: "Video", Optional: true}, {Name: "video_chat_ended", Type: "VideoChatEnded", Optional: true}, {Name: "video_chat_participants_invited", Type: "VideoChatParticipantsInvited", Optional: true}, {Name: "video_chat_scheduled", Type: "VideoChatScheduled", Optional: true}, {Name: "video_chat_started", Type: "VideoChatStarted", Optional: true}, {Name: "video_note", Type: "VideoNote", Optional: true}, {Name: "voice", Type: "Voice", Optional: true}, {Name: "web_app_data", Type: "WebAppData", Optional: true}, {Name: "widget", Type: "Widget", Optional: true}, {Name: "write_access_allowed", Type: "WriteAccessAllowed", Optional: true}}},
-	{Name: "MessageAutoDeleteTimerChanged", Fields: []FieldInfo{{Name: "message_auto_delete_time", Type: "Integer", Optional: false}}},
-	{Name: "MessageEntity", Fields: []FieldInfo{{Name: "custom_emoji_id", Type: "String", Optional: true}, {Name: "date_time_format", Type: "String", Optional: true}, {Name: "language", Type: "String", Optional: true}, {Name: "length", Type: "Integer", Optional: false}, {Name: "offset", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "unix_time", Type: "Integer", Optional: true}, {Name: "url", Type: "String", Optional: true}, {Name: "user", Type: "User", Optional: true}}},
-	{Name: "MessageGenerationStopped", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "draft_id", Type: "Integer", Optional: false}, {Name: "message_thread_id", Type: "Integer", Optional: true}}},
-	{Name: "MessageId", Fields: []FieldInfo{{Name: "message_id", Type: "Integer", Optional: false}}},
-	{Name: "MessageOriginChannel", Fields: []FieldInfo{{Name: "author_signature", Type: "String", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "MessageOriginChat", Fields: []FieldInfo{{Name: "author_signature", Type: "String", Optional: true}, {Name: "date", Type: "Integer", Optional: false}, {Name: "sender_chat", Type: "Chat", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "MessageOriginHiddenUser", Fields: []FieldInfo{{Name: "date", Type: "Integer", Optional: false}, {Name: "sender_user_name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "MessageOriginUser", Fields: []FieldInfo{{Name: "date", Type: "Integer", Optional: false}, {Name: "sender_user", Type: "User", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "MessageReactionCountUpdated", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "reactions", Type: "Array of ReactionCount", Optional: false}}},
-	{Name: "MessageReactionUpdated", Fields: []FieldInfo{{Name: "actor_chat", Type: "Chat", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "new_reaction", Type: "Array of ReactionType", Optional: false}, {Name: "old_reaction", Type: "Array of ReactionType", Optional: false}, {Name: "user", Type: "User", Optional: true}}},
-	{Name: "OrderInfo", Fields: []FieldInfo{{Name: "email", Type: "String", Optional: true}, {Name: "name", Type: "String", Optional: true}, {Name: "phone_number", Type: "String", Optional: true}, {Name: "shipping_address", Type: "ShippingAddress", Optional: true}}},
-	{Name: "OwnedGiftRegular", Fields: []FieldInfo{{Name: "can_be_upgraded", Type: "True", Optional: true}, {Name: "convert_star_count", Type: "Integer", Optional: true}, {Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gift", Type: "Gift", Optional: false}, {Name: "is_private", Type: "True", Optional: true}, {Name: "is_saved", Type: "True", Optional: true}, {Name: "is_upgrade_separate", Type: "True", Optional: true}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "prepaid_upgrade_star_count", Type: "Integer", Optional: true}, {Name: "send_date", Type: "Integer", Optional: false}, {Name: "sender_user", Type: "User", Optional: true}, {Name: "text", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "unique_gift_number", Type: "Integer", Optional: true}, {Name: "was_refunded", Type: "True", Optional: true}}},
-	{Name: "OwnedGiftUnique", Fields: []FieldInfo{{Name: "can_be_transferred", Type: "True", Optional: true}, {Name: "gift", Type: "UniqueGift", Optional: false}, {Name: "is_saved", Type: "True", Optional: true}, {Name: "next_transfer_date", Type: "Integer", Optional: true}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "send_date", Type: "Integer", Optional: false}, {Name: "sender_user", Type: "User", Optional: true}, {Name: "transfer_star_count", Type: "Integer", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "OwnedGifts", Fields: []FieldInfo{{Name: "gifts", Type: "Array of OwnedGift", Optional: false}, {Name: "next_offset", Type: "String", Optional: true}, {Name: "total_count", Type: "Integer", Optional: false}}},
-	{Name: "PaidMediaInfo", Fields: []FieldInfo{{Name: "paid_media", Type: "Array of PaidMedia", Optional: false}, {Name: "star_count", Type: "Integer", Optional: false}}},
-	{Name: "PaidMediaLivePhoto", Fields: []FieldInfo{{Name: "live_photo", Type: "LivePhoto", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PaidMediaPhoto", Fields: []FieldInfo{{Name: "photo", Type: "Array of PhotoSize", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PaidMediaPreview", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}},
-	{Name: "PaidMediaPurchased", Fields: []FieldInfo{{Name: "from", Type: "User", Optional: false}, {Name: "paid_media_payload", Type: "String", Optional: false}}},
-	{Name: "PaidMediaVideo", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "video", Type: "Video", Optional: false}}},
-	{Name: "PaidMessagePriceChanged", Fields: []FieldInfo{{Name: "paid_message_star_count", Type: "Integer", Optional: false}}},
-	{Name: "PassportData", Fields: []FieldInfo{{Name: "credentials", Type: "EncryptedCredentials", Optional: false}, {Name: "data", Type: "Array of EncryptedPassportElement", Optional: false}}},
-	{Name: "PassportElementErrorDataField", Fields: []FieldInfo{{Name: "data_hash", Type: "String", Optional: false}, {Name: "field_name", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PassportElementErrorFile", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PassportElementErrorFiles", Fields: []FieldInfo{{Name: "file_hashes", Type: "Array of String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PassportElementErrorFrontSide", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PassportElementErrorReverseSide", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PassportElementErrorSelfie", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PassportElementErrorTranslationFile", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PassportElementErrorTranslationFiles", Fields: []FieldInfo{{Name: "file_hashes", Type: "Array of String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PassportElementErrorUnspecified", Fields: []FieldInfo{{Name: "element_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PassportFile", Fields: []FieldInfo{{Name: "file_date", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: false}, {Name: "file_unique_id", Type: "String", Optional: false}}},
-	{Name: "PhotoSize", Fields: []FieldInfo{{Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "width", Type: "Integer", Optional: false}}},
-	{Name: "Poll", Fields: []FieldInfo{{Name: "allows_multiple_answers", Type: "Boolean", Optional: false}, {Name: "allows_revoting", Type: "Boolean", Optional: false}, {Name: "close_date", Type: "Integer", Optional: true}, {Name: "correct_option_ids", Type: "Array of Integer", Optional: true}, {Name: "country_codes", Type: "Array of String", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "description_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "explanation", Type: "String", Optional: true}, {Name: "explanation_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "explanation_media", Type: "PollMedia", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "is_anonymous", Type: "Boolean", Optional: false}, {Name: "is_closed", Type: "Boolean", Optional: false}, {Name: "media", Type: "PollMedia", Optional: true}, {Name: "members_only", Type: "Boolean", Optional: false}, {Name: "open_period", Type: "Integer", Optional: true}, {Name: "options", Type: "Array of PollOption", Optional: false}, {Name: "question", Type: "String", Optional: false}, {Name: "question_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "total_voter_count", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "PollAnswer", Fields: []FieldInfo{{Name: "option_ids", Type: "Array of Integer", Optional: false}, {Name: "option_persistent_ids", Type: "Array of String", Optional: false}, {Name: "poll_id", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: true}, {Name: "voter_chat", Type: "Chat", Optional: true}}},
-	{Name: "PollMedia", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: true}, {Name: "audio", Type: "Audio", Optional: true}, {Name: "document", Type: "Document", Optional: true}, {Name: "link", Type: "Link", Optional: true}, {Name: "live_photo", Type: "LivePhoto", Optional: true}, {Name: "location", Type: "Location", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "sticker", Type: "Sticker", Optional: true}, {Name: "venue", Type: "Venue", Optional: true}, {Name: "video", Type: "Video", Optional: true}}},
-	{Name: "PollOption", Fields: []FieldInfo{{Name: "added_by_chat", Type: "Chat", Optional: true}, {Name: "added_by_user", Type: "User", Optional: true}, {Name: "addition_date", Type: "Integer", Optional: true}, {Name: "media", Type: "PollMedia", Optional: true}, {Name: "persistent_id", Type: "String", Optional: false}, {Name: "text", Type: "String", Optional: false}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "voter_count", Type: "Integer", Optional: false}}},
-	{Name: "PollOptionAdded", Fields: []FieldInfo{{Name: "option_persistent_id", Type: "String", Optional: false}, {Name: "option_text", Type: "String", Optional: false}, {Name: "option_text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "poll_message", Type: "MaybeInaccessibleMessage", Optional: true}}},
-	{Name: "PollOptionDeleted", Fields: []FieldInfo{{Name: "option_persistent_id", Type: "String", Optional: false}, {Name: "option_text", Type: "String", Optional: false}, {Name: "option_text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "poll_message", Type: "MaybeInaccessibleMessage", Optional: true}}},
-	{Name: "PreCheckoutQuery", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "invoice_payload", Type: "String", Optional: false}, {Name: "order_info", Type: "OrderInfo", Optional: true}, {Name: "shipping_option_id", Type: "String", Optional: true}, {Name: "total_amount", Type: "Integer", Optional: false}}},
-	{Name: "PreparedInlineMessage", Fields: []FieldInfo{{Name: "expiration_date", Type: "Integer", Optional: false}, {Name: "id", Type: "String", Optional: false}}},
-	{Name: "PreparedKeyboardButton", Fields: []FieldInfo{{Name: "id", Type: "String", Optional: false}}},
-	{Name: "ProximityAlertTriggered", Fields: []FieldInfo{{Name: "distance", Type: "Integer", Optional: false}, {Name: "traveler", Type: "User", Optional: false}, {Name: "watcher", Type: "User", Optional: false}}},
-	{Name: "ReactionCount", Fields: []FieldInfo{{Name: "total_count", Type: "Integer", Optional: false}, {Name: "type", Type: "ReactionType", Optional: false}}},
-	{Name: "ReactionTypeCustomEmoji", Fields: []FieldInfo{{Name: "custom_emoji_id", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "ReactionTypeEmoji", Fields: []FieldInfo{{Name: "emoji", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "ReactionTypePaid", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "RefundedPayment", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "invoice_payload", Type: "String", Optional: false}, {Name: "provider_payment_charge_id", Type: "String", Optional: true}, {Name: "telegram_payment_charge_id", Type: "String", Optional: false}, {Name: "total_amount", Type: "Integer", Optional: false}}},
-	{Name: "ReplyKeyboardMarkup", Fields: []FieldInfo{{Name: "force_reply", Type: "Boolean", Optional: true}, {Name: "input_field_placeholder", Type: "String", Optional: true}, {Name: "is_persistent", Type: "Boolean", Optional: true}, {Name: "keyboard", Type: "Array of Array of KeyboardButton", Optional: false}, {Name: "one_time_keyboard", Type: "Boolean", Optional: true}, {Name: "resize_keyboard", Type: "Boolean", Optional: true}, {Name: "selective", Type: "Boolean", Optional: true}}},
-	{Name: "ReplyKeyboardRemove", Fields: []FieldInfo{{Name: "remove_keyboard", Type: "True", Optional: false}, {Name: "selective", Type: "Boolean", Optional: true}}},
-	{Name: "ReplyParameters", Fields: []FieldInfo{{Name: "allow_sending_without_reply", Type: "Boolean", Optional: true}, {Name: "chat_id", Type: "Integer or String", Optional: true}, {Name: "checklist_task_id", Type: "Integer", Optional: true}, {Name: "ephemeral_message_id", Type: "Integer", Optional: true}, {Name: "message_id", Type: "Integer", Optional: true}, {Name: "poll_option_id", Type: "String", Optional: true}, {Name: "quote", Type: "String", Optional: true}, {Name: "quote_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "quote_parse_mode", Type: "String", Optional: true}, {Name: "quote_position", Type: "Integer", Optional: true}, {Name: "quote_rich_texts", Type: "Array of RichText", Optional: true}}},
-	{Name: "ResponseParameters", Fields: []FieldInfo{{Name: "migrate_to_chat_id", Type: "Integer", Optional: true}, {Name: "retry_after", Type: "Integer", Optional: true}}},
-	{Name: "RevenueWithdrawalStateFailed", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "RevenueWithdrawalStatePending", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "RevenueWithdrawalStateSucceeded", Fields: []FieldInfo{{Name: "date", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}},
-	{Name: "RichBlockAnchor", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockAnimation", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "has_spoiler", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockAudio", Fields: []FieldInfo{{Name: "audio", Type: "Audio", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockBlockQuotation", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "credit", Type: "RichText", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockButtons", Fields: []FieldInfo{{Name: "align", Type: "String", Optional: true}, {Name: "buttons", Type: "Array of RichMessageButton", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockCaption", Fields: []FieldInfo{{Name: "credit", Type: "RichText", Optional: true}, {Name: "text", Type: "RichText", Optional: false}}},
-	{Name: "RichBlockCollage", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockDetails", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "is_open", Type: "True", Optional: true}, {Name: "summary", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockDivider", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockDocument", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "document", Type: "Document", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockExpandableBlockQuotation", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "credit", Type: "RichText", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockFooter", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockList", Fields: []FieldInfo{{Name: "items", Type: "Array of RichBlockListItem", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockListItem", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "has_checkbox", Type: "True", Optional: true}, {Name: "is_checked", Type: "True", Optional: true}, {Name: "label", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: true}, {Name: "value", Type: "Integer", Optional: true}}},
-	{Name: "RichBlockMap", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "height", Type: "Integer", Optional: false}, {Name: "location", Type: "Location", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: false}, {Name: "zoom", Type: "Integer", Optional: false}}},
-	{Name: "RichBlockMathematicalExpression", Fields: []FieldInfo{{Name: "expression", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockParagraph", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockPhoto", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "has_spoiler", Type: "True", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockPreformatted", Fields: []FieldInfo{{Name: "language", Type: "String", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockPullQuotation", Fields: []FieldInfo{{Name: "credit", Type: "RichText", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockSectionHeading", Fields: []FieldInfo{{Name: "size", Type: "Integer", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockSlideshow", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockTable", Fields: []FieldInfo{{Name: "caption", Type: "RichText", Optional: true}, {Name: "cells", Type: "Array of Array of RichBlockTableCell", Optional: false}, {Name: "is_bordered", Type: "True", Optional: true}, {Name: "is_compact", Type: "True", Optional: true}, {Name: "is_striped", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockTableCell", Fields: []FieldInfo{{Name: "align", Type: "String", Optional: false}, {Name: "colspan", Type: "Integer", Optional: true}, {Name: "is_header", Type: "True", Optional: true}, {Name: "rowspan", Type: "Integer", Optional: true}, {Name: "text", Type: "RichText", Optional: true}, {Name: "valign", Type: "String", Optional: false}}},
-	{Name: "RichBlockThinking", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichBlockVideo", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "has_spoiler", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "video", Type: "Video", Optional: false}}},
-	{Name: "RichBlockVoiceNote", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "voice_note", Type: "Voice", Optional: false}}},
-	{Name: "RichMessage", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "is_rtl", Type: "Boolean", Optional: true}}},
-	{Name: "RichMessageButton", Fields: []FieldInfo{{Name: "callback_data", Type: "String", Optional: true}, {Name: "copy_text", Type: "CopyTextButton", Optional: true}, {Name: "disabled", Type: "DisabledButton", Optional: true}, {Name: "login_url", Type: "LoginUrl", Optional: true}, {Name: "style", Type: "String", Optional: true}, {Name: "switch_inline_query", Type: "String", Optional: true}, {Name: "switch_inline_query_chosen_chat", Type: "SwitchInlineQueryChosenChat", Optional: true}, {Name: "switch_inline_query_current_chat", Type: "String", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "url", Type: "String", Optional: true}, {Name: "web_app", Type: "WebAppInfo", Optional: true}}},
-	{Name: "RichTextAnchor", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextAnchorLink", Fields: []FieldInfo{{Name: "anchor_name", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextBankCardNumber", Fields: []FieldInfo{{Name: "bank_card_number", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextBold", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextBotCommand", Fields: []FieldInfo{{Name: "bot_command", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextButton", Fields: []FieldInfo{{Name: "button", Type: "RichMessageButton", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextCashtag", Fields: []FieldInfo{{Name: "cashtag", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextCode", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextCustomEmoji", Fields: []FieldInfo{{Name: "alternative_text", Type: "String", Optional: false}, {Name: "custom_emoji_id", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextDateTime", Fields: []FieldInfo{{Name: "date_time_format", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "unix_time", Type: "Integer", Optional: false}}},
-	{Name: "RichTextEmailAddress", Fields: []FieldInfo{{Name: "email_address", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextHashtag", Fields: []FieldInfo{{Name: "hashtag", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextItalic", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextMarked", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextMathematicalExpression", Fields: []FieldInfo{{Name: "expression", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextMention", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "username", Type: "String", Optional: false}}},
-	{Name: "RichTextPhoneNumber", Fields: []FieldInfo{{Name: "phone_number", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextReference", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextReferenceLink", Fields: []FieldInfo{{Name: "reference_name", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextSpoiler", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextStrikethrough", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextSubscript", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextSuperscript", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextTextMention", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "RichTextTonAddress", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextUnderline", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "RichTextUrl", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}},
-	{Name: "SentGuestMessage", Fields: []FieldInfo{{Name: "inline_message_id", Type: "String", Optional: false}}},
-	{Name: "SentWebAppMessage", Fields: []FieldInfo{{Name: "inline_message_id", Type: "String", Optional: true}}},
-	{Name: "SharedUser", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "user_id", Type: "Integer", Optional: false}, {Name: "username", Type: "String", Optional: true}}},
-	{Name: "SharedWidgetQuery", Fields: []FieldInfo{{Name: "data", Type: "String", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "type", Type: "WidgetQueryType", Optional: false}, {Name: "widget_id", Type: "String", Optional: false}}},
-	{Name: "ShippingAddress", Fields: []FieldInfo{{Name: "city", Type: "String", Optional: false}, {Name: "country_code", Type: "String", Optional: false}, {Name: "post_code", Type: "String", Optional: false}, {Name: "state", Type: "String", Optional: false}, {Name: "street_line1", Type: "String", Optional: false}, {Name: "street_line2", Type: "String", Optional: false}}},
-	{Name: "ShippingOption", Fields: []FieldInfo{{Name: "id", Type: "String", Optional: false}, {Name: "prices", Type: "Array of LabeledPrice", Optional: false}, {Name: "title", Type: "String", Optional: false}}},
-	{Name: "ShippingQuery", Fields: []FieldInfo{{Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "invoice_payload", Type: "String", Optional: false}, {Name: "shipping_address", Type: "ShippingAddress", Optional: false}}},
-	{Name: "StarAmount", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: false}, {Name: "nanostar_amount", Type: "Integer", Optional: true}}},
-	{Name: "StarTransaction", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "nanostar_amount", Type: "Integer", Optional: true}, {Name: "receiver", Type: "TransactionPartner", Optional: true}, {Name: "source", Type: "TransactionPartner", Optional: true}}},
-	{Name: "StarTransactions", Fields: []FieldInfo{{Name: "transactions", Type: "Array of StarTransaction", Optional: false}}},
-	{Name: "Sticker", Fields: []FieldInfo{{Name: "custom_emoji_id", Type: "String", Optional: true}, {Name: "emoji", Type: "String", Optional: true}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "is_animated", Type: "Boolean", Optional: false}, {Name: "is_video", Type: "Boolean", Optional: false}, {Name: "mask_position", Type: "MaskPosition", Optional: true}, {Name: "needs_repainting", Type: "True", Optional: true}, {Name: "premium_animation", Type: "File", Optional: true}, {Name: "set_name", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: false}}},
-	{Name: "StickerSet", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "sticker_type", Type: "String", Optional: false}, {Name: "stickers", Type: "Array of Sticker", Optional: false}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "title", Type: "String", Optional: false}}},
-	{Name: "Story", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "id", Type: "Integer", Optional: false}}},
-	{Name: "StoryArea", Fields: []FieldInfo{{Name: "position", Type: "AreaPosition", Optional: false}, {Name: "type", Type: "StoryAreaType", Optional: false}}},
-	{Name: "StoryAreaTypeLink", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}},
-	{Name: "StoryAreaTypeLocation", Fields: []FieldInfo{{Name: "address", Type: "LocationAddress", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "StoryAreaTypeSuggestedReaction", Fields: []FieldInfo{{Name: "is_dark", Type: "Boolean", Optional: true}, {Name: "is_flipped", Type: "Boolean", Optional: true}, {Name: "reaction_type", Type: "ReactionType", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "StoryAreaTypeUniqueGift", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "StoryAreaTypeWeather", Fields: []FieldInfo{{Name: "background_color", Type: "Integer", Optional: false}, {Name: "emoji", Type: "String", Optional: false}, {Name: "temperature", Type: "Float", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "SuccessfulPayment", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "invoice_payload", Type: "String", Optional: false}, {Name: "is_first_recurring", Type: "True", Optional: true}, {Name: "is_recurring", Type: "True", Optional: true}, {Name: "order_info", Type: "OrderInfo", Optional: true}, {Name: "provider_payment_charge_id", Type: "String", Optional: false}, {Name: "shipping_option_id", Type: "String", Optional: true}, {Name: "subscription_expiration_date", Type: "Integer", Optional: true}, {Name: "telegram_payment_charge_id", Type: "String", Optional: false}, {Name: "total_amount", Type: "Integer", Optional: false}}},
-	{Name: "SuggestedPostApprovalFailed", Fields: []FieldInfo{{Name: "price", Type: "SuggestedPostPrice", Optional: false}, {Name: "suggested_post_message", Type: "Message", Optional: true}}},
-	{Name: "SuggestedPostApproved", Fields: []FieldInfo{{Name: "price", Type: "SuggestedPostPrice", Optional: true}, {Name: "send_date", Type: "Integer", Optional: false}, {Name: "suggested_post_message", Type: "Message", Optional: true}}},
-	{Name: "SuggestedPostDeclined", Fields: []FieldInfo{{Name: "comment", Type: "String", Optional: true}, {Name: "suggested_post_message", Type: "Message", Optional: true}}},
-	{Name: "SuggestedPostInfo", Fields: []FieldInfo{{Name: "price", Type: "SuggestedPostPrice", Optional: true}, {Name: "send_date", Type: "Integer", Optional: true}, {Name: "state", Type: "String", Optional: false}}},
-	{Name: "SuggestedPostPaid", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: true}, {Name: "currency", Type: "String", Optional: false}, {Name: "star_amount", Type: "StarAmount", Optional: true}, {Name: "suggested_post_message", Type: "Message", Optional: true}}},
-	{Name: "SuggestedPostParameters", Fields: []FieldInfo{{Name: "price", Type: "SuggestedPostPrice", Optional: true}, {Name: "send_date", Type: "Integer", Optional: true}}},
-	{Name: "SuggestedPostPrice", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: false}, {Name: "currency", Type: "String", Optional: false}}},
-	{Name: "SuggestedPostRefunded", Fields: []FieldInfo{{Name: "reason", Type: "String", Optional: false}, {Name: "suggested_post_message", Type: "Message", Optional: true}}},
-	{Name: "SwitchInlineQueryChosenChat", Fields: []FieldInfo{{Name: "allow_bot_chats", Type: "Boolean", Optional: true}, {Name: "allow_channel_chats", Type: "Boolean", Optional: true}, {Name: "allow_group_chats", Type: "Boolean", Optional: true}, {Name: "allow_user_chats", Type: "Boolean", Optional: true}, {Name: "query", Type: "String", Optional: true}}},
-	{Name: "TextQuote", Fields: []FieldInfo{{Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "is_manual", Type: "True", Optional: true}, {Name: "position", Type: "Integer", Optional: false}, {Name: "rich_texts", Type: "Array of RichText", Optional: true}, {Name: "text", Type: "String", Optional: false}}},
-	{Name: "TonNft", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "attributes", Type: "Array of TonNftAttribute", Optional: true}, {Name: "collection_address", Type: "String", Optional: true}, {Name: "description", Type: "String", Optional: false}, {Name: "gift", Type: "UniqueGift", Optional: true}, {Name: "index", Type: "String", Optional: false}, {Name: "name", Type: "String", Optional: false}}},
-	{Name: "TonNftAttribute", Fields: []FieldInfo{{Name: "trait_type", Type: "String", Optional: false}, {Name: "value", Type: "String", Optional: false}}},
-	{Name: "TonWalletCard", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "amount", Type: "String", Optional: false}, {Name: "background_nft_address", Type: "String", Optional: true}, {Name: "stickers", Type: "Array of TonWalletCardSticker", Optional: false}}},
-	{Name: "TonWalletCardSticker", Fields: []FieldInfo{{Name: "nft", Type: "TonNft", Optional: false}, {Name: "position", Type: "AreaPosition", Optional: false}}},
-	{Name: "TonWalletTransfer", Fields: []FieldInfo{{Name: "amount", Type: "String", Optional: false}, {Name: "comment", Type: "String", Optional: true}, {Name: "peer_address", Type: "String", Optional: false}, {Name: "transaction_id", Type: "String", Optional: false}}},
-	{Name: "TransactionPartnerAffiliateProgram", Fields: []FieldInfo{{Name: "commission_per_mille", Type: "Integer", Optional: false}, {Name: "sponsor_user", Type: "User", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "TransactionPartnerChat", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "gift", Type: "Gift", Optional: true}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "TransactionPartnerFragment", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "withdrawal_state", Type: "RevenueWithdrawalState", Optional: true}}},
-	{Name: "TransactionPartnerOther", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "TransactionPartnerTelegramAds", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}},
-	{Name: "TransactionPartnerTelegramApi", Fields: []FieldInfo{{Name: "request_count", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}},
-	{Name: "TransactionPartnerUser", Fields: []FieldInfo{{Name: "affiliate", Type: "AffiliateInfo", Optional: true}, {Name: "gift", Type: "Gift", Optional: true}, {Name: "invoice_payload", Type: "String", Optional: true}, {Name: "paid_media", Type: "Array of PaidMedia", Optional: true}, {Name: "paid_media_payload", Type: "String", Optional: true}, {Name: "premium_subscription_duration", Type: "Integer", Optional: true}, {Name: "subscription_period", Type: "Integer", Optional: true}, {Name: "transaction_type", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}},
-	{Name: "UniqueGift", Fields: []FieldInfo{{Name: "backdrop", Type: "UniqueGiftBackdrop", Optional: false}, {Name: "base_name", Type: "String", Optional: false}, {Name: "colors", Type: "UniqueGiftColors", Optional: true}, {Name: "gift_id", Type: "String", Optional: false}, {Name: "is_burned", Type: "True", Optional: true}, {Name: "is_from_blockchain", Type: "True", Optional: true}, {Name: "is_premium", Type: "True", Optional: true}, {Name: "model", Type: "UniqueGiftModel", Optional: false}, {Name: "name", Type: "String", Optional: false}, {Name: "number", Type: "Integer", Optional: false}, {Name: "publisher_chat", Type: "Chat", Optional: true}, {Name: "symbol", Type: "UniqueGiftSymbol", Optional: false}}},
-	{Name: "UniqueGiftBackdrop", Fields: []FieldInfo{{Name: "colors", Type: "UniqueGiftBackdropColors", Optional: false}, {Name: "name", Type: "String", Optional: false}, {Name: "rarity_per_mille", Type: "Integer", Optional: false}}},
-	{Name: "UniqueGiftBackdropColors", Fields: []FieldInfo{{Name: "center_color", Type: "Integer", Optional: false}, {Name: "edge_color", Type: "Integer", Optional: false}, {Name: "symbol_color", Type: "Integer", Optional: false}, {Name: "text_color", Type: "Integer", Optional: false}}},
-	{Name: "UniqueGiftColors", Fields: []FieldInfo{{Name: "dark_theme_main_color", Type: "Integer", Optional: false}, {Name: "dark_theme_other_colors", Type: "Array of Integer", Optional: false}, {Name: "light_theme_main_color", Type: "Integer", Optional: false}, {Name: "light_theme_other_colors", Type: "Array of Integer", Optional: false}, {Name: "model_custom_emoji_id", Type: "String", Optional: false}, {Name: "symbol_custom_emoji_id", Type: "String", Optional: false}}},
-	{Name: "UniqueGiftInfo", Fields: []FieldInfo{{Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gift", Type: "UniqueGift", Optional: false}, {Name: "is_private", Type: "True", Optional: true}, {Name: "last_resale_amount", Type: "Integer", Optional: true}, {Name: "last_resale_currency", Type: "String", Optional: true}, {Name: "next_transfer_date", Type: "Integer", Optional: true}, {Name: "origin", Type: "String", Optional: false}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: true}, {Name: "transfer_star_count", Type: "Integer", Optional: true}}},
-	{Name: "UniqueGiftModel", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "rarity", Type: "String", Optional: true}, {Name: "rarity_per_mille", Type: "Integer", Optional: false}, {Name: "sticker", Type: "Sticker", Optional: false}}},
-	{Name: "UniqueGiftSymbol", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "rarity_per_mille", Type: "Integer", Optional: false}, {Name: "sticker", Type: "Sticker", Optional: false}}},
-	{Name: "Update", Fields: []FieldInfo{{Name: "business_connection", Type: "BusinessConnection", Optional: true}, {Name: "business_message", Type: "Message", Optional: true}, {Name: "callback_query", Type: "CallbackQuery", Optional: true}, {Name: "channel_post", Type: "Message", Optional: true}, {Name: "chat_boost", Type: "ChatBoostUpdated", Optional: true}, {Name: "chat_join_request", Type: "ChatJoinRequest", Optional: true}, {Name: "chat_member", Type: "ChatMemberUpdated", Optional: true}, {Name: "chosen_inline_result", Type: "ChosenInlineResult", Optional: true}, {Name: "deleted_business_messages", Type: "BusinessMessagesDeleted", Optional: true}, {Name: "edited_business_message", Type: "Message", Optional: true}, {Name: "edited_channel_post", Type: "Message", Optional: true}, {Name: "edited_message", Type: "Message", Optional: true}, {Name: "guest_message", Type: "Message", Optional: true}, {Name: "inline_query", Type: "InlineQuery", Optional: true}, {Name: "managed_bot", Type: "ManagedBotUpdated", Optional: true}, {Name: "message", Type: "Message", Optional: true}, {Name: "message_reaction", Type: "MessageReactionUpdated", Optional: true}, {Name: "message_reaction_count", Type: "MessageReactionCountUpdated", Optional: true}, {Name: "my_chat_member", Type: "ChatMemberUpdated", Optional: true}, {Name: "poll", Type: "Poll", Optional: true}, {Name: "poll_answer", Type: "PollAnswer", Optional: true}, {Name: "pre_checkout_query", Type: "PreCheckoutQuery", Optional: true}, {Name: "purchased_paid_media", Type: "PaidMediaPurchased", Optional: true}, {Name: "removed_chat_boost", Type: "ChatBoostRemoved", Optional: true}, {Name: "shared_widget_query", Type: "SharedWidgetQuery", Optional: true}, {Name: "shipping_query", Type: "ShippingQuery", Optional: true}, {Name: "stopped_message_generation", Type: "MessageGenerationStopped", Optional: true}, {Name: "subscription", Type: "BotSubscriptionUpdated", Optional: true}, {Name: "update_id", Type: "Integer", Optional: false}, {Name: "widget_query", Type: "WidgetQuery", Optional: true}}},
-	{Name: "User", Fields: []FieldInfo{{Name: "added_to_attachment_menu", Type: "True", Optional: true}, {Name: "first_name", Type: "String", Optional: false}, {Name: "id", Type: "Integer", Optional: false}, {Name: "is_bot", Type: "Boolean", Optional: false}, {Name: "is_premium", Type: "True", Optional: true}, {Name: "language_code", Type: "String", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "username", Type: "String", Optional: true}}},
-	{Name: "UserChatBoosts", Fields: []FieldInfo{{Name: "boosts", Type: "Array of ChatBoost", Optional: false}}},
-	{Name: "UserProfileAudios", Fields: []FieldInfo{{Name: "audios", Type: "Array of Audio", Optional: false}, {Name: "total_count", Type: "Integer", Optional: false}}},
-	{Name: "UserProfilePhotos", Fields: []FieldInfo{{Name: "photos", Type: "Array of Array of PhotoSize", Optional: false}, {Name: "total_count", Type: "Integer", Optional: false}}},
-	{Name: "UserRating", Fields: []FieldInfo{{Name: "current_level_rating", Type: "Integer", Optional: false}, {Name: "level", Type: "Integer", Optional: false}, {Name: "next_level_rating", Type: "Integer", Optional: true}, {Name: "rating", Type: "Integer", Optional: false}}},
-	{Name: "UsersShared", Fields: []FieldInfo{{Name: "request_id", Type: "Integer", Optional: false}, {Name: "users", Type: "Array of SharedUser", Optional: false}}},
-	{Name: "Venue", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "foursquare_id", Type: "String", Optional: true}, {Name: "foursquare_type", Type: "String", Optional: true}, {Name: "google_place_id", Type: "String", Optional: true}, {Name: "google_place_type", Type: "String", Optional: true}, {Name: "location", Type: "Location", Optional: false}, {Name: "title", Type: "String", Optional: false}}},
-	{Name: "Video", Fields: []FieldInfo{{Name: "cover", Type: "Array of PhotoSize", Optional: true}, {Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "qualities", Type: "Array of VideoQuality", Optional: true}, {Name: "start_timestamp", Type: "Integer", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "width", Type: "Integer", Optional: false}}},
-	{Name: "VideoChatEnded", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}}},
-	{Name: "VideoChatParticipantsInvited", Fields: []FieldInfo{{Name: "users", Type: "Array of User", Optional: false}}},
-	{Name: "VideoChatScheduled", Fields: []FieldInfo{{Name: "start_date", Type: "Integer", Optional: false}}},
-	{Name: "VideoNote", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "length", Type: "Integer", Optional: false}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}}},
-	{Name: "VideoQuality", Fields: []FieldInfo{{Name: "codec", Type: "String", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "width", Type: "Integer", Optional: false}}},
-	{Name: "Voice", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}}},
-	{Name: "WebAppData", Fields: []FieldInfo{{Name: "button_text", Type: "String", Optional: false}, {Name: "data", Type: "String", Optional: false}}},
-	{Name: "WebAppInfo", Fields: []FieldInfo{{Name: "url", Type: "String", Optional: false}}},
-	{Name: "WebhookInfo", Fields: []FieldInfo{{Name: "allowed_updates", Type: "Array of String", Optional: true}, {Name: "has_custom_certificate", Type: "Boolean", Optional: false}, {Name: "ip_address", Type: "String", Optional: true}, {Name: "last_error_date", Type: "Integer", Optional: true}, {Name: "last_error_message", Type: "String", Optional: true}, {Name: "last_synchronization_error_date", Type: "Integer", Optional: true}, {Name: "max_connections", Type: "Integer", Optional: true}, {Name: "pending_update_count", Type: "Integer", Optional: false}, {Name: "url", Type: "String", Optional: false}}},
-	{Name: "Widget", Fields: []FieldInfo{{Name: "chat_data", Type: "String", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "html", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: true}, {Name: "public_data", Type: "String", Optional: true}, {Name: "width", Type: "Integer", Optional: true}}},
-	{Name: "WidgetQuery", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: true}, {Name: "chat_instance", Type: "String", Optional: false}, {Name: "chat_type", Type: "String", Optional: true}, {Name: "data", Type: "String", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "inline_message_id", Type: "String", Optional: true}, {Name: "message_id", Type: "Integer", Optional: true}, {Name: "type", Type: "WidgetQueryType", Optional: false}, {Name: "widget_id", Type: "String", Optional: true}}},
-	{Name: "WidgetQueryTypeData", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "wallet_card", Type: "TonWalletCard", Optional: true}}},
-	{Name: "WidgetQueryTypeSentTransaction", Fields: []FieldInfo{{Name: "msg_hash", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "wallet", Type: "WidgetQueryWallet", Optional: false}}},
-	{Name: "WidgetQueryTypeSignData", Fields: []FieldInfo{{Name: "sign_data", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "wallet", Type: "WidgetQueryWallet", Optional: false}}},
-	{Name: "WidgetQueryWallet", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "amount", Type: "String", Optional: false}, {Name: "public_key", Type: "String", Optional: true}, {Name: "state_init", Type: "String", Optional: true}}},
-	{Name: "WriteAccessAllowed", Fields: []FieldInfo{{Name: "from_attachment_menu", Type: "Boolean", Optional: true}, {Name: "from_request", Type: "Boolean", Optional: true}, {Name: "inviter", Type: "User", Optional: true}, {Name: "web_app_name", Type: "String", Optional: true}}},
+	{Name: "AcceptedGiftTypes", Fields: []FieldInfo{{Name: "gifts_from_channels", Type: "Boolean", Optional: false}, {Name: "limited_gifts", Type: "Boolean", Optional: false}, {Name: "premium_subscription", Type: "Boolean", Optional: false}, {Name: "unique_gifts", Type: "Boolean", Optional: false}, {Name: "unlimited_gifts", Type: "Boolean", Optional: false}}, Variants: []string{}},
+	{Name: "AffiliateInfo", Fields: []FieldInfo{{Name: "affiliate_chat", Type: "Chat", Optional: true}, {Name: "affiliate_user", Type: "User", Optional: true}, {Name: "amount", Type: "Integer", Optional: false}, {Name: "commission_per_mille", Type: "Integer", Optional: false}, {Name: "nanostar_amount", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "Animation", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "width", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "AreaPosition", Fields: []FieldInfo{{Name: "corner_radius_percentage", Type: "Float", Optional: false}, {Name: "height_percentage", Type: "Float", Optional: false}, {Name: "rotation_angle", Type: "Float", Optional: false}, {Name: "width_percentage", Type: "Float", Optional: false}, {Name: "x_percentage", Type: "Float", Optional: false}, {Name: "y_percentage", Type: "Float", Optional: false}}, Variants: []string{}},
+	{Name: "Audio", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "performer", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "title", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "BackgroundFillFreeformGradient", Fields: []FieldInfo{{Name: "colors", Type: "Array of Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BackgroundFillGradient", Fields: []FieldInfo{{Name: "bottom_color", Type: "Integer", Optional: false}, {Name: "rotation_angle", Type: "Integer", Optional: false}, {Name: "top_color", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BackgroundFillSolid", Fields: []FieldInfo{{Name: "color", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BackgroundTypeChatTheme", Fields: []FieldInfo{{Name: "theme_name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BackgroundTypeFill", Fields: []FieldInfo{{Name: "dark_theme_dimming", Type: "Integer", Optional: false}, {Name: "fill", Type: "BackgroundFill", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BackgroundTypePattern", Fields: []FieldInfo{{Name: "document", Type: "Document", Optional: false}, {Name: "fill", Type: "BackgroundFill", Optional: false}, {Name: "intensity", Type: "Integer", Optional: false}, {Name: "is_inverted", Type: "True", Optional: true}, {Name: "is_moving", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BackgroundTypeWallpaper", Fields: []FieldInfo{{Name: "dark_theme_dimming", Type: "Integer", Optional: false}, {Name: "document", Type: "Document", Optional: false}, {Name: "is_blurred", Type: "True", Optional: true}, {Name: "is_moving", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "Birthdate", Fields: []FieldInfo{{Name: "day", Type: "Integer", Optional: false}, {Name: "month", Type: "Integer", Optional: false}, {Name: "year", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "BotAccessSettings", Fields: []FieldInfo{{Name: "added_users", Type: "Array of User", Optional: true}, {Name: "is_access_restricted", Type: "Boolean", Optional: false}}, Variants: []string{}},
+	{Name: "BotCommand", Fields: []FieldInfo{{Name: "command", Type: "String", Optional: false}, {Name: "description", Type: "String", Optional: false}, {Name: "is_ephemeral", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "BotCommandScope", Fields: []FieldInfo{}, Variants: []string{"BotCommandScopeAllChatAdministrators", "BotCommandScopeAllGroupChats", "BotCommandScopeAllPrivateChats", "BotCommandScopeChat", "BotCommandScopeChatAdministrators", "BotCommandScopeChatMember", "BotCommandScopeDefault"}},
+	{Name: "BotCommandScopeAllChatAdministrators", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BotCommandScopeAllGroupChats", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BotCommandScopeAllPrivateChats", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BotCommandScopeChat", Fields: []FieldInfo{{Name: "chat_id", Type: "Integer or String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BotCommandScopeChatAdministrators", Fields: []FieldInfo{{Name: "chat_id", Type: "Integer or String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BotCommandScopeChatMember", Fields: []FieldInfo{{Name: "chat_id", Type: "Integer or String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "user_id", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "BotCommandScopeDefault", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BotDescription", Fields: []FieldInfo{{Name: "description", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BotFullInfo", Fields: []FieldInfo{{Name: "active_usernames", Type: "Array of String", Optional: true}, {Name: "allows_users_to_create_topics", Type: "Boolean", Optional: false}, {Name: "can_connect_to_business", Type: "Boolean", Optional: false}, {Name: "can_join_groups", Type: "Boolean", Optional: false}, {Name: "can_manage_bots", Type: "Boolean", Optional: false}, {Name: "can_read_all_group_messages", Type: "Boolean", Optional: false}, {Name: "first_name", Type: "String", Optional: false}, {Name: "has_main_web_app", Type: "Boolean", Optional: false}, {Name: "has_topic_sidebar", Type: "Boolean", Optional: false}, {Name: "has_topics_enabled", Type: "Boolean", Optional: false}, {Name: "id", Type: "Integer", Optional: false}, {Name: "inline_query_placeholder", Type: "String", Optional: true}, {Name: "is_bot", Type: "True", Optional: false}, {Name: "needs_inline_query_location", Type: "Boolean", Optional: false}, {Name: "supports_guest_queries", Type: "Boolean", Optional: false}, {Name: "supports_inline_queries", Type: "Boolean", Optional: false}, {Name: "supports_join_request_queries", Type: "Boolean", Optional: false}, {Name: "username", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "BotName", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BotShortDescription", Fields: []FieldInfo{{Name: "short_description", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BotSubscriptionUpdated", Fields: []FieldInfo{{Name: "invoice_payload", Type: "String", Optional: false}, {Name: "state", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "BusinessBotRights", Fields: []FieldInfo{{Name: "can_change_gift_settings", Type: "True", Optional: true}, {Name: "can_convert_gifts_to_stars", Type: "True", Optional: true}, {Name: "can_delete_all_messages", Type: "True", Optional: true}, {Name: "can_delete_sent_messages", Type: "True", Optional: true}, {Name: "can_edit_bio", Type: "True", Optional: true}, {Name: "can_edit_name", Type: "True", Optional: true}, {Name: "can_edit_profile_photo", Type: "True", Optional: true}, {Name: "can_edit_username", Type: "True", Optional: true}, {Name: "can_manage_stories", Type: "True", Optional: true}, {Name: "can_read_messages", Type: "True", Optional: true}, {Name: "can_reply", Type: "True", Optional: true}, {Name: "can_transfer_and_upgrade_gifts", Type: "True", Optional: true}, {Name: "can_transfer_stars", Type: "True", Optional: true}, {Name: "can_view_gifts_and_stars", Type: "True", Optional: true}}, Variants: []string{}},
+	{Name: "BusinessConnection", Fields: []FieldInfo{{Name: "date", Type: "Integer", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "is_enabled", Type: "Boolean", Optional: false}, {Name: "rights", Type: "BusinessBotRights", Optional: true}, {Name: "user", Type: "User", Optional: false}, {Name: "user_chat_id", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "BusinessIntro", Fields: []FieldInfo{{Name: "message", Type: "String", Optional: true}, {Name: "sticker", Type: "Sticker", Optional: true}, {Name: "title", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "BusinessLocation", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "location", Type: "Location", Optional: true}}, Variants: []string{}},
+	{Name: "BusinessMessagesDeleted", Fields: []FieldInfo{{Name: "business_connection_id", Type: "String", Optional: false}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "message_ids", Type: "Array of Integer", Optional: false}}, Variants: []string{}},
+	{Name: "BusinessOpeningHours", Fields: []FieldInfo{{Name: "opening_hours", Type: "Array of BusinessOpeningHoursInterval", Optional: false}, {Name: "time_zone_name", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BusinessOpeningHoursInterval", Fields: []FieldInfo{{Name: "closing_minute", Type: "Integer", Optional: false}, {Name: "opening_minute", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "CallbackQuery", Fields: []FieldInfo{{Name: "chat_instance", Type: "String", Optional: false}, {Name: "data", Type: "String", Optional: true}, {Name: "from", Type: "User", Optional: false}, {Name: "game_short_name", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "inline_message_id", Type: "String", Optional: true}, {Name: "message", Type: "MaybeInaccessibleMessage", Optional: true}}, Variants: []string{}},
+	{Name: "Chat", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: true}, {Name: "id", Type: "Integer", Optional: false}, {Name: "is_direct_messages", Type: "True", Optional: true}, {Name: "is_forum", Type: "True", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "username", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "ChatAdministratorRights", Fields: []FieldInfo{{Name: "can_change_info", Type: "Boolean", Optional: false}, {Name: "can_delete_messages", Type: "Boolean", Optional: false}, {Name: "can_delete_stories", Type: "Boolean", Optional: false}, {Name: "can_edit_messages", Type: "Boolean", Optional: true}, {Name: "can_edit_stories", Type: "Boolean", Optional: false}, {Name: "can_invite_users", Type: "Boolean", Optional: false}, {Name: "can_manage_chat", Type: "Boolean", Optional: false}, {Name: "can_manage_direct_messages", Type: "Boolean", Optional: true}, {Name: "can_manage_tags", Type: "Boolean", Optional: true}, {Name: "can_manage_topics", Type: "Boolean", Optional: true}, {Name: "can_manage_video_chats", Type: "Boolean", Optional: false}, {Name: "can_pin_messages", Type: "Boolean", Optional: true}, {Name: "can_post_messages", Type: "Boolean", Optional: true}, {Name: "can_post_stories", Type: "Boolean", Optional: false}, {Name: "can_promote_members", Type: "Boolean", Optional: false}, {Name: "can_restrict_members", Type: "Boolean", Optional: false}, {Name: "can_send_welcome_messages", Type: "Boolean", Optional: false}, {Name: "is_anonymous", Type: "Boolean", Optional: false}}, Variants: []string{}},
+	{Name: "ChatBackground", Fields: []FieldInfo{{Name: "type", Type: "BackgroundType", Optional: false}}, Variants: []string{}},
+	{Name: "ChatBoost", Fields: []FieldInfo{{Name: "add_date", Type: "Integer", Optional: false}, {Name: "boost_id", Type: "String", Optional: false}, {Name: "expiration_date", Type: "Integer", Optional: false}, {Name: "source", Type: "ChatBoostSource", Optional: false}}, Variants: []string{}},
+	{Name: "ChatBoostAdded", Fields: []FieldInfo{{Name: "boost_count", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "ChatBoostRemoved", Fields: []FieldInfo{{Name: "boost_id", Type: "String", Optional: false}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "remove_date", Type: "Integer", Optional: false}, {Name: "source", Type: "ChatBoostSource", Optional: false}}, Variants: []string{}},
+	{Name: "ChatBoostSource", Fields: []FieldInfo{}, Variants: []string{"ChatBoostSourceGiftCode", "ChatBoostSourceGiveaway", "ChatBoostSourcePremium"}},
+	{Name: "ChatBoostSourceGiftCode", Fields: []FieldInfo{{Name: "source", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ChatBoostSourceGiveaway", Fields: []FieldInfo{{Name: "giveaway_message_id", Type: "Integer", Optional: false}, {Name: "is_unclaimed", Type: "True", Optional: true}, {Name: "prize_star_count", Type: "Integer", Optional: true}, {Name: "source", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: true}}, Variants: []string{}},
+	{Name: "ChatBoostSourcePremium", Fields: []FieldInfo{{Name: "source", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ChatBoostUpdated", Fields: []FieldInfo{{Name: "boost", Type: "ChatBoost", Optional: false}, {Name: "chat", Type: "Chat", Optional: false}}, Variants: []string{}},
+	{Name: "ChatFullInfo", Fields: []FieldInfo{{Name: "accent_color_id", Type: "Integer", Optional: false}, {Name: "accepted_gift_types", Type: "AcceptedGiftTypes", Optional: false}, {Name: "active_usernames", Type: "Array of String", Optional: true}, {Name: "available_reactions", Type: "Array of ReactionType", Optional: true}, {Name: "background_custom_emoji_id", Type: "String", Optional: true}, {Name: "bio", Type: "String", Optional: true}, {Name: "birthdate", Type: "Birthdate", Optional: true}, {Name: "business_intro", Type: "BusinessIntro", Optional: true}, {Name: "business_location", Type: "BusinessLocation", Optional: true}, {Name: "business_opening_hours", Type: "BusinessOpeningHours", Optional: true}, {Name: "can_send_paid_media", Type: "True", Optional: true}, {Name: "can_set_sticker_set", Type: "True", Optional: true}, {Name: "community", Type: "Community", Optional: true}, {Name: "custom_emoji_sticker_set_name", Type: "String", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "emoji_status_custom_emoji_id", Type: "String", Optional: true}, {Name: "emoji_status_expiration_date", Type: "Integer", Optional: true}, {Name: "first_name", Type: "String", Optional: true}, {Name: "first_profile_audio", Type: "Audio", Optional: true}, {Name: "guard_bot", Type: "User", Optional: true}, {Name: "has_aggressive_anti_spam_enabled", Type: "True", Optional: true}, {Name: "has_hidden_members", Type: "True", Optional: true}, {Name: "has_private_forwards", Type: "True", Optional: true}, {Name: "has_protected_content", Type: "True", Optional: true}, {Name: "has_restricted_voice_and_video_messages", Type: "True", Optional: true}, {Name: "has_visible_history", Type: "True", Optional: true}, {Name: "id", Type: "Integer", Optional: false}, {Name: "invite_link", Type: "String", Optional: true}, {Name: "is_direct_messages", Type: "True", Optional: true}, {Name: "is_forum", Type: "True", Optional: true}, {Name: "join_by_request", Type: "True", Optional: true}, {Name: "join_to_send_messages", Type: "True", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "linked_chat_id", Type: "Integer", Optional: true}, {Name: "location", Type: "ChatLocation", Optional: true}, {Name: "max_reaction_count", Type: "Integer", Optional: false}, {Name: "message_auto_delete_time", Type: "Integer", Optional: true}, {Name: "paid_message_star_count", Type: "Integer", Optional: true}, {Name: "parent_chat", Type: "Chat", Optional: true}, {Name: "permissions", Type: "ChatPermissions", Optional: true}, {Name: "personal_chat", Type: "Chat", Optional: true}, {Name: "photo", Type: "ChatPhoto", Optional: true}, {Name: "pinned_message", Type: "Message", Optional: true}, {Name: "profile_accent_color_id", Type: "Integer", Optional: true}, {Name: "profile_background_custom_emoji_id", Type: "String", Optional: true}, {Name: "rating", Type: "UserRating", Optional: true}, {Name: "share_theme", Type: "ChatShareTheme", Optional: true}, {Name: "slow_mode_delay", Type: "Integer", Optional: true}, {Name: "sticker_set_name", Type: "String", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "ton_wallet_card", Type: "TonWalletCard", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "unique_gift_colors", Type: "UniqueGiftColors", Optional: true}, {Name: "unrestrict_boost_count", Type: "Integer", Optional: true}, {Name: "username", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "ChatInviteLink", Fields: []FieldInfo{{Name: "creates_join_request", Type: "Boolean", Optional: false}, {Name: "creator", Type: "User", Optional: false}, {Name: "expire_date", Type: "Integer", Optional: true}, {Name: "invite_link", Type: "String", Optional: false}, {Name: "is_primary", Type: "Boolean", Optional: false}, {Name: "is_revoked", Type: "Boolean", Optional: false}, {Name: "member_limit", Type: "Integer", Optional: true}, {Name: "name", Type: "String", Optional: true}, {Name: "pending_join_request_count", Type: "Integer", Optional: true}, {Name: "subscription_period", Type: "Integer", Optional: true}, {Name: "subscription_price", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "ChatJoinRequest", Fields: []FieldInfo{{Name: "bio", Type: "String", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "invite_link", Type: "ChatInviteLink", Optional: true}, {Name: "query_id", Type: "String", Optional: true}, {Name: "user_chat_id", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "ChatLocation", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "location", Type: "Location", Optional: false}}, Variants: []string{}},
+	{Name: "ChatMember", Fields: []FieldInfo{}, Variants: []string{"ChatMemberAdministrator", "ChatMemberBanned", "ChatMemberLeft", "ChatMemberMember", "ChatMemberOwner", "ChatMemberRestricted"}},
+	{Name: "ChatMemberAdministrator", Fields: []FieldInfo{{Name: "can_be_edited", Type: "Boolean", Optional: false}, {Name: "can_change_info", Type: "Boolean", Optional: false}, {Name: "can_delete_messages", Type: "Boolean", Optional: false}, {Name: "can_delete_stories", Type: "Boolean", Optional: false}, {Name: "can_edit_messages", Type: "Boolean", Optional: true}, {Name: "can_edit_stories", Type: "Boolean", Optional: false}, {Name: "can_invite_users", Type: "Boolean", Optional: false}, {Name: "can_manage_chat", Type: "Boolean", Optional: false}, {Name: "can_manage_direct_messages", Type: "Boolean", Optional: true}, {Name: "can_manage_tags", Type: "Boolean", Optional: true}, {Name: "can_manage_topics", Type: "Boolean", Optional: true}, {Name: "can_manage_video_chats", Type: "Boolean", Optional: false}, {Name: "can_pin_messages", Type: "Boolean", Optional: true}, {Name: "can_post_messages", Type: "Boolean", Optional: true}, {Name: "can_post_stories", Type: "Boolean", Optional: false}, {Name: "can_promote_members", Type: "Boolean", Optional: false}, {Name: "can_restrict_members", Type: "Boolean", Optional: false}, {Name: "can_send_welcome_messages", Type: "Boolean", Optional: false}, {Name: "custom_title", Type: "String", Optional: true}, {Name: "is_anonymous", Type: "Boolean", Optional: false}, {Name: "status", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ChatMemberBanned", Fields: []FieldInfo{{Name: "status", Type: "String", Optional: false}, {Name: "until_date", Type: "Integer", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ChatMemberLeft", Fields: []FieldInfo{{Name: "status", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ChatMemberMember", Fields: []FieldInfo{{Name: "status", Type: "String", Optional: false}, {Name: "tag", Type: "String", Optional: true}, {Name: "until_date", Type: "Integer", Optional: true}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ChatMemberOwner", Fields: []FieldInfo{{Name: "custom_title", Type: "String", Optional: true}, {Name: "is_anonymous", Type: "Boolean", Optional: false}, {Name: "status", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ChatMemberRestricted", Fields: []FieldInfo{{Name: "can_add_web_page_previews", Type: "Boolean", Optional: false}, {Name: "can_change_info", Type: "Boolean", Optional: false}, {Name: "can_edit_tag", Type: "Boolean", Optional: false}, {Name: "can_invite_users", Type: "Boolean", Optional: false}, {Name: "can_manage_topics", Type: "Boolean", Optional: false}, {Name: "can_pin_messages", Type: "Boolean", Optional: false}, {Name: "can_react_to_messages", Type: "Boolean", Optional: false}, {Name: "can_send_audios", Type: "Boolean", Optional: false}, {Name: "can_send_documents", Type: "Boolean", Optional: false}, {Name: "can_send_messages", Type: "Boolean", Optional: false}, {Name: "can_send_other_messages", Type: "Boolean", Optional: false}, {Name: "can_send_photos", Type: "Boolean", Optional: false}, {Name: "can_send_polls", Type: "Boolean", Optional: false}, {Name: "can_send_video_notes", Type: "Boolean", Optional: false}, {Name: "can_send_videos", Type: "Boolean", Optional: false}, {Name: "can_send_voice_notes", Type: "Boolean", Optional: false}, {Name: "is_member", Type: "Boolean", Optional: false}, {Name: "status", Type: "String", Optional: false}, {Name: "tag", Type: "String", Optional: true}, {Name: "until_date", Type: "Integer", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ChatMemberUpdated", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "invite_link", Type: "ChatInviteLink", Optional: true}, {Name: "new_chat_member", Type: "ChatMember", Optional: false}, {Name: "old_chat_member", Type: "ChatMember", Optional: false}, {Name: "via_chat_folder_invite_link", Type: "Boolean", Optional: true}, {Name: "via_join_request", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "ChatOwnerChanged", Fields: []FieldInfo{{Name: "new_owner", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ChatOwnerLeft", Fields: []FieldInfo{{Name: "new_owner", Type: "User", Optional: true}}, Variants: []string{}},
+	{Name: "ChatPermissions", Fields: []FieldInfo{{Name: "can_add_web_page_previews", Type: "Boolean", Optional: true}, {Name: "can_change_info", Type: "Boolean", Optional: true}, {Name: "can_edit_tag", Type: "Boolean", Optional: true}, {Name: "can_invite_users", Type: "Boolean", Optional: true}, {Name: "can_manage_topics", Type: "Boolean", Optional: true}, {Name: "can_pin_messages", Type: "Boolean", Optional: true}, {Name: "can_react_to_messages", Type: "Boolean", Optional: true}, {Name: "can_send_audios", Type: "Boolean", Optional: true}, {Name: "can_send_documents", Type: "Boolean", Optional: true}, {Name: "can_send_messages", Type: "Boolean", Optional: true}, {Name: "can_send_other_messages", Type: "Boolean", Optional: true}, {Name: "can_send_photos", Type: "Boolean", Optional: true}, {Name: "can_send_polls", Type: "Boolean", Optional: true}, {Name: "can_send_video_notes", Type: "Boolean", Optional: true}, {Name: "can_send_videos", Type: "Boolean", Optional: true}, {Name: "can_send_voice_notes", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "ChatPhoto", Fields: []FieldInfo{{Name: "big_file_id", Type: "String", Optional: false}, {Name: "big_file_unique_id", Type: "String", Optional: false}, {Name: "small_file_id", Type: "String", Optional: false}, {Name: "small_file_unique_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ChatShareThemeBackdrop", Fields: []FieldInfo{{Name: "colors", Type: "UniqueGiftBackdropColors", Optional: false}, {Name: "id", Type: "Integer", Optional: false}, {Name: "name", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ChatShareThemeBackdrops", Fields: []FieldInfo{{Name: "backdrops", Type: "Array of ChatShareThemeBackdrop", Optional: false}}, Variants: []string{}},
+	{Name: "ChatShareThemeEmoji", Fields: []FieldInfo{{Name: "background_backdrop_id", Type: "Integer", Optional: true}, {Name: "emojis", Type: "Array of EmojiType", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ChatShareThemeUniqueGift", Fields: []FieldInfo{{Name: "gift", Type: "UniqueGift", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ChatShared", Fields: []FieldInfo{{Name: "chat_id", Type: "Integer", Optional: false}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "request_id", Type: "Integer", Optional: false}, {Name: "title", Type: "String", Optional: true}, {Name: "username", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "Checklist", Fields: []FieldInfo{{Name: "others_can_add_tasks", Type: "True", Optional: true}, {Name: "others_can_mark_tasks_as_done", Type: "True", Optional: true}, {Name: "tasks", Type: "Array of ChecklistTask", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "title_entities", Type: "Array of MessageEntity", Optional: true}}, Variants: []string{}},
+	{Name: "ChecklistTask", Fields: []FieldInfo{{Name: "completed_by_chat", Type: "Chat", Optional: true}, {Name: "completed_by_user", Type: "User", Optional: true}, {Name: "completion_date", Type: "Integer", Optional: true}, {Name: "id", Type: "Integer", Optional: false}, {Name: "text", Type: "String", Optional: false}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}}, Variants: []string{}},
+	{Name: "ChecklistTasksAdded", Fields: []FieldInfo{{Name: "checklist_message", Type: "Message", Optional: true}, {Name: "tasks", Type: "Array of ChecklistTask", Optional: false}}, Variants: []string{}},
+	{Name: "ChecklistTasksDone", Fields: []FieldInfo{{Name: "checklist_message", Type: "Message", Optional: true}, {Name: "marked_as_done_task_ids", Type: "Array of Integer", Optional: true}, {Name: "marked_as_not_done_task_ids", Type: "Array of Integer", Optional: true}}, Variants: []string{}},
+	{Name: "ChosenInlineResult", Fields: []FieldInfo{{Name: "from", Type: "User", Optional: false}, {Name: "inline_message_id", Type: "String", Optional: true}, {Name: "location", Type: "Location", Optional: true}, {Name: "query", Type: "String", Optional: false}, {Name: "result_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "Community", Fields: []FieldInfo{{Name: "id", Type: "Integer", Optional: false}, {Name: "name", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "CommunityChatAdded", Fields: []FieldInfo{{Name: "community", Type: "Community", Optional: false}}, Variants: []string{}},
+	{Name: "CommunityChatJoined", Fields: []FieldInfo{{Name: "community", Type: "Community", Optional: false}}, Variants: []string{}},
+	{Name: "Contact", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: false}, {Name: "last_name", Type: "String", Optional: true}, {Name: "phone_number", Type: "String", Optional: false}, {Name: "user_id", Type: "Integer", Optional: true}, {Name: "vcard", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "CopyTextButton", Fields: []FieldInfo{{Name: "text", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "Dice", Fields: []FieldInfo{{Name: "emoji", Type: "String", Optional: false}, {Name: "value", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "DirectMessagePriceChanged", Fields: []FieldInfo{{Name: "are_direct_messages_enabled", Type: "Boolean", Optional: false}, {Name: "direct_message_star_count", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "DirectMessagesTopic", Fields: []FieldInfo{{Name: "topic_id", Type: "Integer", Optional: false}, {Name: "user", Type: "User", Optional: true}}, Variants: []string{}},
+	{Name: "Document", Fields: []FieldInfo{{Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}}, Variants: []string{}},
+	{Name: "EmojiTypeCustomEmoji", Fields: []FieldInfo{{Name: "custom_emoji_id", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "EmojiTypeEmoji", Fields: []FieldInfo{{Name: "emoji", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "EncryptedCredentials", Fields: []FieldInfo{{Name: "data", Type: "String", Optional: false}, {Name: "hash", Type: "String", Optional: false}, {Name: "secret", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "EncryptedPassportElement", Fields: []FieldInfo{{Name: "data", Type: "String", Optional: true}, {Name: "email", Type: "String", Optional: true}, {Name: "files", Type: "Array of PassportFile", Optional: true}, {Name: "front_side", Type: "PassportFile", Optional: true}, {Name: "hash", Type: "String", Optional: false}, {Name: "phone_number", Type: "String", Optional: true}, {Name: "reverse_side", Type: "PassportFile", Optional: true}, {Name: "selfie", Type: "PassportFile", Optional: true}, {Name: "translation", Type: "Array of PassportFile", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "EphemeralMessageParameters", Fields: []FieldInfo{{Name: "callback_query_id", Type: "String", Optional: true}, {Name: "receiver_user_id", Type: "Integer", Optional: true}, {Name: "replace_callback_query_message", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "ExternalReplyInfo", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: true}, {Name: "audio", Type: "Audio", Optional: true}, {Name: "chat", Type: "Chat", Optional: true}, {Name: "checklist", Type: "Checklist", Optional: true}, {Name: "contact", Type: "Contact", Optional: true}, {Name: "dice", Type: "Dice", Optional: true}, {Name: "document", Type: "Document", Optional: true}, {Name: "game", Type: "Game", Optional: true}, {Name: "giveaway", Type: "Giveaway", Optional: true}, {Name: "giveaway_winners", Type: "GiveawayWinners", Optional: true}, {Name: "has_media_spoiler", Type: "True", Optional: true}, {Name: "invoice", Type: "Invoice", Optional: true}, {Name: "link_preview_options", Type: "LinkPreviewOptions", Optional: true}, {Name: "live_photo", Type: "LivePhoto", Optional: true}, {Name: "location", Type: "Location", Optional: true}, {Name: "message_id", Type: "Integer", Optional: true}, {Name: "origin", Type: "MessageOrigin", Optional: false}, {Name: "paid_media", Type: "PaidMediaInfo", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "poll", Type: "Poll", Optional: true}, {Name: "sticker", Type: "Sticker", Optional: true}, {Name: "story", Type: "Story", Optional: true}, {Name: "venue", Type: "Venue", Optional: true}, {Name: "video", Type: "Video", Optional: true}, {Name: "video_note", Type: "VideoNote", Optional: true}, {Name: "voice", Type: "Voice", Optional: true}, {Name: "widget", Type: "Widget", Optional: true}}, Variants: []string{}},
+	{Name: "File", Fields: []FieldInfo{{Name: "file_id", Type: "String", Optional: false}, {Name: "file_path", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ForceReply", Fields: []FieldInfo{{Name: "force_reply", Type: "True", Optional: false}, {Name: "input_field_placeholder", Type: "String", Optional: true}, {Name: "selective", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "ForumTopic", Fields: []FieldInfo{{Name: "icon_color", Type: "Integer", Optional: false}, {Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "is_name_implicit", Type: "True", Optional: true}, {Name: "message_thread_id", Type: "Integer", Optional: false}, {Name: "name", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ForumTopicCreated", Fields: []FieldInfo{{Name: "icon_color", Type: "Integer", Optional: false}, {Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "is_name_implicit", Type: "True", Optional: true}, {Name: "name", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ForumTopicEdited", Fields: []FieldInfo{{Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "name", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "Game", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: true}, {Name: "description", Type: "String", Optional: false}, {Name: "photo", Type: "Array of PhotoSize", Optional: false}, {Name: "text", Type: "String", Optional: true}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "title", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "GameHighScore", Fields: []FieldInfo{{Name: "position", Type: "Integer", Optional: false}, {Name: "score", Type: "Integer", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "Gift", Fields: []FieldInfo{{Name: "background", Type: "GiftBackground", Optional: true}, {Name: "has_colors", Type: "True", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "is_premium", Type: "True", Optional: true}, {Name: "personal_remaining_count", Type: "Integer", Optional: true}, {Name: "personal_total_count", Type: "Integer", Optional: true}, {Name: "publisher_chat", Type: "Chat", Optional: true}, {Name: "remaining_count", Type: "Integer", Optional: true}, {Name: "star_count", Type: "Integer", Optional: false}, {Name: "sticker", Type: "Sticker", Optional: false}, {Name: "total_count", Type: "Integer", Optional: true}, {Name: "unique_gift_variant_count", Type: "Integer", Optional: true}, {Name: "upgrade_star_count", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "GiftBackground", Fields: []FieldInfo{{Name: "center_color", Type: "Integer", Optional: false}, {Name: "edge_color", Type: "Integer", Optional: false}, {Name: "text_color", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "GiftInfo", Fields: []FieldInfo{{Name: "can_be_upgraded", Type: "True", Optional: true}, {Name: "convert_star_count", Type: "Integer", Optional: true}, {Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gift", Type: "Gift", Optional: false}, {Name: "is_private", Type: "True", Optional: true}, {Name: "is_upgrade_separate", Type: "True", Optional: true}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "prepaid_upgrade_star_count", Type: "Integer", Optional: true}, {Name: "text", Type: "String", Optional: true}, {Name: "unique_gift_number", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "Gifts", Fields: []FieldInfo{{Name: "gifts", Type: "Array of Gift", Optional: false}}, Variants: []string{}},
+	{Name: "Giveaway", Fields: []FieldInfo{{Name: "chats", Type: "Array of Chat", Optional: false}, {Name: "country_codes", Type: "Array of String", Optional: true}, {Name: "has_public_winners", Type: "True", Optional: true}, {Name: "only_new_members", Type: "True", Optional: true}, {Name: "premium_subscription_month_count", Type: "Integer", Optional: true}, {Name: "prize_description", Type: "String", Optional: true}, {Name: "prize_star_count", Type: "Integer", Optional: true}, {Name: "winner_count", Type: "Integer", Optional: false}, {Name: "winners_selection_date", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "GiveawayCompleted", Fields: []FieldInfo{{Name: "giveaway_message", Type: "Message", Optional: true}, {Name: "is_star_giveaway", Type: "True", Optional: true}, {Name: "unclaimed_prize_count", Type: "Integer", Optional: true}, {Name: "winner_count", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "GiveawayCreated", Fields: []FieldInfo{{Name: "prize_star_count", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "GiveawayWinners", Fields: []FieldInfo{{Name: "additional_chat_count", Type: "Integer", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "giveaway_message_id", Type: "Integer", Optional: false}, {Name: "only_new_members", Type: "True", Optional: true}, {Name: "premium_subscription_month_count", Type: "Integer", Optional: true}, {Name: "prize_description", Type: "String", Optional: true}, {Name: "prize_star_count", Type: "Integer", Optional: true}, {Name: "unclaimed_prize_count", Type: "Integer", Optional: true}, {Name: "was_refunded", Type: "True", Optional: true}, {Name: "winner_count", Type: "Integer", Optional: false}, {Name: "winners", Type: "Array of User", Optional: false}, {Name: "winners_selection_date", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "InaccessibleMessage", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "InlineKeyboardButton", Fields: []FieldInfo{{Name: "callback_data", Type: "String", Optional: true}, {Name: "callback_game", Type: "CallbackGame", Optional: true}, {Name: "copy_text", Type: "CopyTextButton", Optional: true}, {Name: "disabled", Type: "DisabledButton", Optional: true}, {Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "login_url", Type: "LoginUrl", Optional: true}, {Name: "pay", Type: "Boolean", Optional: true}, {Name: "style", Type: "String", Optional: true}, {Name: "switch_inline_query", Type: "String", Optional: true}, {Name: "switch_inline_query_chosen_chat", Type: "SwitchInlineQueryChosenChat", Optional: true}, {Name: "switch_inline_query_current_chat", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: true}, {Name: "web_app", Type: "WebAppInfo", Optional: true}}, Variants: []string{}},
+	{Name: "InlineKeyboardMarkup", Fields: []FieldInfo{{Name: "force_reply", Type: "Boolean", Optional: true}, {Name: "inline_keyboard", Type: "Array of Array of InlineKeyboardButton", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQuery", Fields: []FieldInfo{{Name: "chat_type", Type: "String", Optional: true}, {Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "location", Type: "Location", Optional: true}, {Name: "offset", Type: "String", Optional: false}, {Name: "query", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResult", Fields: []FieldInfo{}, Variants: []string{"InlineQueryResultArticle", "InlineQueryResultAudio", "InlineQueryResultCachedAudio", "InlineQueryResultCachedDocument", "InlineQueryResultCachedGif", "InlineQueryResultCachedMpeg4Gif", "InlineQueryResultCachedPhoto", "InlineQueryResultCachedSticker", "InlineQueryResultCachedVideo", "InlineQueryResultCachedVoice", "InlineQueryResultContact", "InlineQueryResultDocument", "InlineQueryResultGame", "InlineQueryResultGif", "InlineQueryResultLocation", "InlineQueryResultMpeg4Gif", "InlineQueryResultPhoto", "InlineQueryResultVenue", "InlineQueryResultVideo", "InlineQueryResultVoice"}},
+	{Name: "InlineQueryResultArticle", Fields: []FieldInfo{{Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "InlineQueryResultAudio", Fields: []FieldInfo{{Name: "audio_duration", Type: "Integer", Optional: true}, {Name: "audio_url", Type: "String", Optional: false}, {Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "performer", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultCachedAudio", Fields: []FieldInfo{{Name: "audio_file_id", Type: "String", Optional: false}, {Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultCachedDocument", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "document_file_id", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultCachedGif", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gif_file_id", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultCachedMpeg4Gif", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "mpeg4_file_id", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultCachedPhoto", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "photo_file_id", Type: "String", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultCachedSticker", Fields: []FieldInfo{{Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "sticker_file_id", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultCachedVideo", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "video_file_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultCachedVoice", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "voice_file_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultContact", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "phone_number", Type: "String", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "vcard", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "InlineQueryResultDocument", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "document_url", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "mime_type", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultGame", Fields: []FieldInfo{{Name: "game_short_name", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultGif", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gif_duration", Type: "Integer", Optional: true}, {Name: "gif_height", Type: "Integer", Optional: true}, {Name: "gif_url", Type: "String", Optional: false}, {Name: "gif_width", Type: "Integer", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail_mime_type", Type: "String", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultLocation", Fields: []FieldInfo{{Name: "heading", Type: "Integer", Optional: true}, {Name: "horizontal_accuracy", Type: "Float", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "live_period", Type: "Integer", Optional: true}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "proximity_alert_radius", Type: "Integer", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultMpeg4Gif", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "mpeg4_duration", Type: "Integer", Optional: true}, {Name: "mpeg4_height", Type: "Integer", Optional: true}, {Name: "mpeg4_url", Type: "String", Optional: false}, {Name: "mpeg4_width", Type: "Integer", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail_mime_type", Type: "String", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultPhoto", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "photo_height", Type: "Integer", Optional: true}, {Name: "photo_url", Type: "String", Optional: false}, {Name: "photo_width", Type: "Integer", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultVenue", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "foursquare_id", Type: "String", Optional: true}, {Name: "foursquare_type", Type: "String", Optional: true}, {Name: "google_place_id", Type: "String", Optional: true}, {Name: "google_place_type", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "thumbnail_height", Type: "Integer", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: true}, {Name: "thumbnail_width", Type: "Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultVideo", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "mime_type", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail_url", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "video_duration", Type: "Integer", Optional: true}, {Name: "video_height", Type: "Integer", Optional: true}, {Name: "video_url", Type: "String", Optional: false}, {Name: "video_width", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "InlineQueryResultVoice", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "input_message_content", Type: "InputMessageContent", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "voice_duration", Type: "Integer", Optional: true}, {Name: "voice_url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InlineQueryResultsButton", Fields: []FieldInfo{{Name: "start_parameter", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "web_app", Type: "WebAppInfo", Optional: true}}, Variants: []string{}},
+	{Name: "InputChecklist", Fields: []FieldInfo{{Name: "others_can_add_tasks", Type: "Boolean", Optional: true}, {Name: "others_can_mark_tasks_as_done", Type: "Boolean", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "tasks", Type: "Array of InputChecklistTask", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "title_entities", Type: "Array of MessageEntity", Optional: true}}, Variants: []string{}},
+	{Name: "InputChecklistTask", Fields: []FieldInfo{{Name: "id", Type: "Integer", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}}, Variants: []string{}},
+	{Name: "InputContactMessageContent", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: false}, {Name: "last_name", Type: "String", Optional: true}, {Name: "phone_number", Type: "String", Optional: false}, {Name: "vcard", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "InputInvoiceMessageContent", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "description", Type: "String", Optional: false}, {Name: "is_flexible", Type: "Boolean", Optional: true}, {Name: "max_tip_amount", Type: "Integer", Optional: true}, {Name: "need_email", Type: "Boolean", Optional: true}, {Name: "need_name", Type: "Boolean", Optional: true}, {Name: "need_phone_number", Type: "Boolean", Optional: true}, {Name: "need_shipping_address", Type: "Boolean", Optional: true}, {Name: "payload", Type: "String", Optional: false}, {Name: "photo_height", Type: "Integer", Optional: true}, {Name: "photo_size", Type: "Integer", Optional: true}, {Name: "photo_url", Type: "String", Optional: true}, {Name: "photo_width", Type: "Integer", Optional: true}, {Name: "prices", Type: "Array of LabeledPrice", Optional: false}, {Name: "provider_data", Type: "String", Optional: true}, {Name: "provider_token", Type: "String", Optional: true}, {Name: "send_email_to_provider", Type: "Boolean", Optional: true}, {Name: "send_phone_number_to_provider", Type: "Boolean", Optional: true}, {Name: "suggested_tip_amounts", Type: "Array of Integer", Optional: true}, {Name: "title", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputLocationMessageContent", Fields: []FieldInfo{{Name: "heading", Type: "Integer", Optional: true}, {Name: "horizontal_accuracy", Type: "Float", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "live_period", Type: "Integer", Optional: true}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "proximity_alert_radius", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "InputMedia", Fields: []FieldInfo{}, Variants: []string{"InputMediaAnimation", "InputMediaAudio", "InputMediaDocument", "InputMediaLivePhoto", "InputMediaPhoto", "InputMediaVideo"}},
+	{Name: "InputMediaAnimation", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "has_spoiler", Type: "Boolean", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "InputMediaAudio", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "performer", Type: "String", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "title", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputMediaDocument", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "disable_content_type_detection", Type: "Boolean", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputMediaLink", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputMediaLivePhoto", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "has_spoiler", Type: "Boolean", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "photo", Type: "String", Optional: false}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputMediaLocation", Fields: []FieldInfo{{Name: "horizontal_accuracy", Type: "Float", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputMediaPhoto", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "has_spoiler", Type: "Boolean", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputMediaSticker", Fields: []FieldInfo{{Name: "emoji", Type: "String", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputMediaVenue", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "foursquare_id", Type: "String", Optional: true}, {Name: "foursquare_type", Type: "String", Optional: true}, {Name: "google_place_id", Type: "String", Optional: true}, {Name: "google_place_type", Type: "String", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputMediaVideo", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "cover", Type: "String", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "has_spoiler", Type: "Boolean", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "start_timestamp", Type: "Integer", Optional: true}, {Name: "supports_streaming", Type: "Boolean", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "InputMediaVoiceNote", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputMessageContent", Fields: []FieldInfo{}, Variants: []string{"InputContactMessageContent", "InputInvoiceMessageContent", "InputLocationMessageContent", "InputRichMessageContent", "InputSharedWidgetMessageContent", "InputTextMessageContent", "InputVenueMessageContent", "InputWidgetMessageContent"}},
+	{Name: "InputPaidMediaLivePhoto", Fields: []FieldInfo{{Name: "media", Type: "String", Optional: false}, {Name: "photo", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputPaidMediaPhoto", Fields: []FieldInfo{{Name: "media", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputPaidMediaVideo", Fields: []FieldInfo{{Name: "cover", Type: "String", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "start_timestamp", Type: "Integer", Optional: true}, {Name: "supports_streaming", Type: "Boolean", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "InputPollOption", Fields: []FieldInfo{{Name: "media", Type: "InputPollOptionMedia", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "text_parse_mode", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "InputProfilePhotoAnimated", Fields: []FieldInfo{{Name: "animation", Type: "String", Optional: false}, {Name: "main_frame_timestamp", Type: "Float", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputProfilePhotoStatic", Fields: []FieldInfo{{Name: "photo", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockAnchor", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockAnimation", Fields: []FieldInfo{{Name: "animation", Type: "InputMediaAnimation", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockAudio", Fields: []FieldInfo{{Name: "audio", Type: "InputMediaAudio", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockBlockQuotation", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "credit", Type: "RichText", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockButtons", Fields: []FieldInfo{{Name: "align", Type: "String", Optional: true}, {Name: "buttons", Type: "Array of RichMessageButton", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockCollage", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockDetails", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "is_open", Type: "True", Optional: true}, {Name: "summary", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockDivider", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockDocument", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "document", Type: "InputMediaDocument", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockExpandableBlockQuotation", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "credit", Type: "RichText", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockFooter", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockList", Fields: []FieldInfo{{Name: "items", Type: "Array of InputRichBlockListItem", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockListItem", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "has_checkbox", Type: "True", Optional: true}, {Name: "is_checked", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: true}, {Name: "value", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "InputRichBlockMap", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "location", Type: "Location", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}, {Name: "zoom", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "InputRichBlockMathematicalExpression", Fields: []FieldInfo{{Name: "expression", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockParagraph", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockPhoto", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "photo", Type: "InputMediaPhoto", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockPreformatted", Fields: []FieldInfo{{Name: "language", Type: "String", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockPullQuotation", Fields: []FieldInfo{{Name: "credit", Type: "RichText", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockSectionHeading", Fields: []FieldInfo{{Name: "size", Type: "Integer", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockSlideshow", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockTable", Fields: []FieldInfo{{Name: "caption", Type: "RichText", Optional: true}, {Name: "cells", Type: "Array of Array of RichBlockTableCell", Optional: false}, {Name: "is_bordered", Type: "True", Optional: true}, {Name: "is_compact", Type: "True", Optional: true}, {Name: "is_striped", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockThinking", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockVideo", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "video", Type: "InputMediaVideo", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlockVoiceNote", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "voice_note", Type: "InputMediaVoiceNote", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichMessage", Fields: []FieldInfo{{Name: "blocks", Type: "Array of InputRichBlock", Optional: true}, {Name: "html", Type: "String", Optional: true}, {Name: "is_rtl", Type: "Boolean", Optional: true}, {Name: "markdown", Type: "String", Optional: true}, {Name: "media", Type: "Array of InputRichMessageMedia", Optional: true}, {Name: "skip_entity_detection", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "InputRichMessageContent", Fields: []FieldInfo{{Name: "rich_message", Type: "InputRichMessage", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichMessageMedia", Fields: []FieldInfo{{Name: "id", Type: "String", Optional: false}, {Name: "media", Type: "InputMediaAnimation or InputMediaAudio or InputMediaDocument or InputMediaPhoto or InputMediaVideo or InputMediaVoiceNote", Optional: false}}, Variants: []string{}},
+	{Name: "InputSharedWidgetMessageContent", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "chat_data", Type: "String", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "widget_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputSticker", Fields: []FieldInfo{{Name: "emoji_list", Type: "Array of String", Optional: false}, {Name: "format", Type: "String", Optional: false}, {Name: "keywords", Type: "Array of String", Optional: true}, {Name: "mask_position", Type: "MaskPosition", Optional: true}, {Name: "sticker", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputStoryContentPhoto", Fields: []FieldInfo{{Name: "photo", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputStoryContentVideo", Fields: []FieldInfo{{Name: "cover_frame_timestamp", Type: "Float", Optional: true}, {Name: "duration", Type: "Float", Optional: true}, {Name: "is_animation", Type: "Boolean", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "video", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputTextMessageContent", Fields: []FieldInfo{{Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "link_preview_options", Type: "LinkPreviewOptions", Optional: true}, {Name: "message_text", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "InputVenueMessageContent", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "foursquare_id", Type: "String", Optional: true}, {Name: "foursquare_type", Type: "String", Optional: true}, {Name: "google_place_id", Type: "String", Optional: true}, {Name: "google_place_type", Type: "String", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "title", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputWidgetMessageContent", Fields: []FieldInfo{{Name: "allow_queries", Type: "Boolean", Optional: true}, {Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "chat_data", Type: "String", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "html", Type: "String", Optional: false}, {Name: "is_shared", Type: "Boolean", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "public_data", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "width", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "Invoice", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "description", Type: "String", Optional: false}, {Name: "start_parameter", Type: "String", Optional: false}, {Name: "title", Type: "String", Optional: false}, {Name: "total_amount", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "KeyboardButton", Fields: []FieldInfo{{Name: "icon_custom_emoji_id", Type: "String", Optional: true}, {Name: "request_chat", Type: "KeyboardButtonRequestChat", Optional: true}, {Name: "request_contact", Type: "Boolean", Optional: true}, {Name: "request_location", Type: "Boolean", Optional: true}, {Name: "request_managed_bot", Type: "KeyboardButtonRequestManagedBot", Optional: true}, {Name: "request_poll", Type: "KeyboardButtonPollType", Optional: true}, {Name: "request_users", Type: "KeyboardButtonRequestUsers", Optional: true}, {Name: "style", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "web_app", Type: "WebAppInfo", Optional: true}}, Variants: []string{}},
+	{Name: "KeyboardButtonPollType", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "KeyboardButtonRequestChat", Fields: []FieldInfo{{Name: "bot_administrator_rights", Type: "ChatAdministratorRights", Optional: true}, {Name: "bot_is_member", Type: "Boolean", Optional: true}, {Name: "chat_has_username", Type: "Boolean", Optional: true}, {Name: "chat_is_channel", Type: "Boolean", Optional: false}, {Name: "chat_is_created", Type: "Boolean", Optional: true}, {Name: "chat_is_forum", Type: "Boolean", Optional: true}, {Name: "request_id", Type: "Integer", Optional: false}, {Name: "request_photo", Type: "Boolean", Optional: true}, {Name: "request_title", Type: "Boolean", Optional: true}, {Name: "request_username", Type: "Boolean", Optional: true}, {Name: "user_administrator_rights", Type: "ChatAdministratorRights", Optional: true}}, Variants: []string{}},
+	{Name: "KeyboardButtonRequestManagedBot", Fields: []FieldInfo{{Name: "request_id", Type: "Integer", Optional: false}, {Name: "suggested_name", Type: "String", Optional: true}, {Name: "suggested_username", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "KeyboardButtonRequestUsers", Fields: []FieldInfo{{Name: "max_quantity", Type: "Integer", Optional: true}, {Name: "request_id", Type: "Integer", Optional: false}, {Name: "request_name", Type: "Boolean", Optional: true}, {Name: "request_photo", Type: "Boolean", Optional: true}, {Name: "request_username", Type: "Boolean", Optional: true}, {Name: "user_is_bot", Type: "Boolean", Optional: true}, {Name: "user_is_premium", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "LabeledPrice", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: false}, {Name: "label", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "Link", Fields: []FieldInfo{{Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "LinkPreviewOptions", Fields: []FieldInfo{{Name: "is_disabled", Type: "Boolean", Optional: true}, {Name: "prefer_large_media", Type: "Boolean", Optional: true}, {Name: "prefer_small_media", Type: "Boolean", Optional: true}, {Name: "show_above_text", Type: "Boolean", Optional: true}, {Name: "url", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "LivePhoto", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "width", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "Location", Fields: []FieldInfo{{Name: "heading", Type: "Integer", Optional: true}, {Name: "horizontal_accuracy", Type: "Float", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "live_period", Type: "Integer", Optional: true}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "proximity_alert_radius", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "LocationAddress", Fields: []FieldInfo{{Name: "city", Type: "String", Optional: true}, {Name: "country_code", Type: "String", Optional: false}, {Name: "state", Type: "String", Optional: true}, {Name: "street", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "LoginUrl", Fields: []FieldInfo{{Name: "bot_username", Type: "String", Optional: true}, {Name: "forward_text", Type: "String", Optional: true}, {Name: "request_write_access", Type: "Boolean", Optional: true}, {Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ManagedBotCreated", Fields: []FieldInfo{{Name: "bot", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ManagedBotUpdated", Fields: []FieldInfo{{Name: "bot", Type: "User", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "MaskPosition", Fields: []FieldInfo{{Name: "point", Type: "String", Optional: false}, {Name: "scale", Type: "Float", Optional: false}, {Name: "x_shift", Type: "Float", Optional: false}, {Name: "y_shift", Type: "Float", Optional: false}}, Variants: []string{}},
+	{Name: "MenuButton", Fields: []FieldInfo{}, Variants: []string{"MenuButtonCommands", "MenuButtonDefault", "MenuButtonWebApp"}},
+	{Name: "MenuButtonCommands", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "MenuButtonDefault", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "MenuButtonWebApp", Fields: []FieldInfo{{Name: "text", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "web_app", Type: "WebAppInfo", Optional: false}}, Variants: []string{}},
+	{Name: "Message", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: true}, {Name: "audio", Type: "Audio", Optional: true}, {Name: "author_signature", Type: "String", Optional: true}, {Name: "boost_added", Type: "ChatBoostAdded", Optional: true}, {Name: "business_connection_id", Type: "String", Optional: true}, {Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "channel_chat_created", Type: "True", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "chat_background_set", Type: "ChatBackground", Optional: true}, {Name: "chat_owner_changed", Type: "ChatOwnerChanged", Optional: true}, {Name: "chat_owner_left", Type: "ChatOwnerLeft", Optional: true}, {Name: "chat_shared", Type: "ChatShared", Optional: true}, {Name: "checklist", Type: "Checklist", Optional: true}, {Name: "checklist_tasks_added", Type: "ChecklistTasksAdded", Optional: true}, {Name: "checklist_tasks_done", Type: "ChecklistTasksDone", Optional: true}, {Name: "community_chat_added", Type: "CommunityChatAdded", Optional: true}, {Name: "community_chat_joined", Type: "CommunityChatJoined", Optional: true}, {Name: "community_chat_removed", Type: "CommunityChatRemoved", Optional: true}, {Name: "connected_website", Type: "String", Optional: true}, {Name: "contact", Type: "Contact", Optional: true}, {Name: "date", Type: "Integer", Optional: false}, {Name: "delete_chat_photo", Type: "True", Optional: true}, {Name: "dice", Type: "Dice", Optional: true}, {Name: "direct_message_price_changed", Type: "DirectMessagePriceChanged", Optional: true}, {Name: "direct_messages_topic", Type: "DirectMessagesTopic", Optional: true}, {Name: "document", Type: "Document", Optional: true}, {Name: "edit_date", Type: "Integer", Optional: true}, {Name: "effect_id", Type: "String", Optional: true}, {Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "ephemeral_message_id", Type: "Integer", Optional: true}, {Name: "external_reply", Type: "ExternalReplyInfo", Optional: true}, {Name: "forum_topic_closed", Type: "ForumTopicClosed", Optional: true}, {Name: "forum_topic_created", Type: "ForumTopicCreated", Optional: true}, {Name: "forum_topic_edited", Type: "ForumTopicEdited", Optional: true}, {Name: "forum_topic_reopened", Type: "ForumTopicReopened", Optional: true}, {Name: "forward_origin", Type: "MessageOrigin", Optional: true}, {Name: "from", Type: "User", Optional: true}, {Name: "game", Type: "Game", Optional: true}, {Name: "general_forum_topic_hidden", Type: "GeneralForumTopicHidden", Optional: true}, {Name: "general_forum_topic_unhidden", Type: "GeneralForumTopicUnhidden", Optional: true}, {Name: "gift", Type: "GiftInfo", Optional: true}, {Name: "gift_upgrade_sent", Type: "GiftInfo", Optional: true}, {Name: "giveaway", Type: "Giveaway", Optional: true}, {Name: "giveaway_completed", Type: "GiveawayCompleted", Optional: true}, {Name: "giveaway_created", Type: "GiveawayCreated", Optional: true}, {Name: "giveaway_winners", Type: "GiveawayWinners", Optional: true}, {Name: "group_chat_created", Type: "True", Optional: true}, {Name: "guest_bot_caller_chat", Type: "Chat", Optional: true}, {Name: "guest_bot_caller_user", Type: "User", Optional: true}, {Name: "guest_query_id", Type: "String", Optional: true}, {Name: "has_media_spoiler", Type: "True", Optional: true}, {Name: "has_protected_content", Type: "True", Optional: true}, {Name: "invoice", Type: "Invoice", Optional: true}, {Name: "is_automatic_forward", Type: "True", Optional: true}, {Name: "is_from_offline", Type: "True", Optional: true}, {Name: "is_paid_post", Type: "True", Optional: true}, {Name: "is_topic_message", Type: "True", Optional: true}, {Name: "left_chat_member", Type: "User", Optional: true}, {Name: "link_preview_options", Type: "LinkPreviewOptions", Optional: true}, {Name: "live_photo", Type: "LivePhoto", Optional: true}, {Name: "location", Type: "Location", Optional: true}, {Name: "managed_bot_created", Type: "ManagedBotCreated", Optional: true}, {Name: "media_group_id", Type: "String", Optional: true}, {Name: "message_auto_delete_timer_changed", Type: "MessageAutoDeleteTimerChanged", Optional: true}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "message_thread_id", Type: "Integer", Optional: true}, {Name: "migrate_from_chat_id", Type: "Integer", Optional: true}, {Name: "migrate_to_chat_id", Type: "Integer", Optional: true}, {Name: "new_chat_members", Type: "Array of User", Optional: true}, {Name: "new_chat_photo", Type: "Array of PhotoSize", Optional: true}, {Name: "new_chat_title", Type: "String", Optional: true}, {Name: "paid_media", Type: "PaidMediaInfo", Optional: true}, {Name: "paid_message_price_changed", Type: "PaidMessagePriceChanged", Optional: true}, {Name: "paid_messages_waived", Type: "PaidMessagesWaived", Optional: true}, {Name: "paid_star_count", Type: "Integer", Optional: true}, {Name: "passport_data", Type: "PassportData", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "pinned_message", Type: "MaybeInaccessibleMessage", Optional: true}, {Name: "poll", Type: "Poll", Optional: true}, {Name: "poll_option_added", Type: "PollOptionAdded", Optional: true}, {Name: "poll_option_deleted", Type: "PollOptionDeleted", Optional: true}, {Name: "proximity_alert_triggered", Type: "ProximityAlertTriggered", Optional: true}, {Name: "quote", Type: "TextQuote", Optional: true}, {Name: "receiver_user", Type: "User", Optional: true}, {Name: "refunded_payment", Type: "RefundedPayment", Optional: true}, {Name: "reply_markup", Type: "InlineKeyboardMarkup", Optional: true}, {Name: "reply_to_checklist_task_id", Type: "Integer", Optional: true}, {Name: "reply_to_message", Type: "Message", Optional: true}, {Name: "reply_to_poll_option_id", Type: "String", Optional: true}, {Name: "reply_to_story", Type: "Story", Optional: true}, {Name: "rich_message", Type: "RichMessage", Optional: true}, {Name: "sender_boost_count", Type: "Integer", Optional: true}, {Name: "sender_business_bot", Type: "User", Optional: true}, {Name: "sender_chat", Type: "Chat", Optional: true}, {Name: "sender_tag", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "True", Optional: true}, {Name: "sticker", Type: "Sticker", Optional: true}, {Name: "story", Type: "Story", Optional: true}, {Name: "successful_payment", Type: "SuccessfulPayment", Optional: true}, {Name: "suggested_post_approval_failed", Type: "SuggestedPostApprovalFailed", Optional: true}, {Name: "suggested_post_approved", Type: "SuggestedPostApproved", Optional: true}, {Name: "suggested_post_declined", Type: "SuggestedPostDeclined", Optional: true}, {Name: "suggested_post_info", Type: "SuggestedPostInfo", Optional: true}, {Name: "suggested_post_paid", Type: "SuggestedPostPaid", Optional: true}, {Name: "suggested_post_refunded", Type: "SuggestedPostRefunded", Optional: true}, {Name: "supergroup_chat_created", Type: "True", Optional: true}, {Name: "text", Type: "String", Optional: true}, {Name: "ton_wallet_transfer", Type: "TonWalletTransfer", Optional: true}, {Name: "unique_gift", Type: "UniqueGiftInfo", Optional: true}, {Name: "users_shared", Type: "UsersShared", Optional: true}, {Name: "venue", Type: "Venue", Optional: true}, {Name: "via_bot", Type: "User", Optional: true}, {Name: "video", Type: "Video", Optional: true}, {Name: "video_chat_ended", Type: "VideoChatEnded", Optional: true}, {Name: "video_chat_participants_invited", Type: "VideoChatParticipantsInvited", Optional: true}, {Name: "video_chat_scheduled", Type: "VideoChatScheduled", Optional: true}, {Name: "video_chat_started", Type: "VideoChatStarted", Optional: true}, {Name: "video_note", Type: "VideoNote", Optional: true}, {Name: "voice", Type: "Voice", Optional: true}, {Name: "web_app_data", Type: "WebAppData", Optional: true}, {Name: "widget", Type: "Widget", Optional: true}, {Name: "write_access_allowed", Type: "WriteAccessAllowed", Optional: true}}, Variants: []string{}},
+	{Name: "MessageAutoDeleteTimerChanged", Fields: []FieldInfo{{Name: "message_auto_delete_time", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "MessageEntity", Fields: []FieldInfo{{Name: "custom_emoji_id", Type: "String", Optional: true}, {Name: "date_time_format", Type: "String", Optional: true}, {Name: "language", Type: "String", Optional: true}, {Name: "length", Type: "Integer", Optional: false}, {Name: "offset", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "unix_time", Type: "Integer", Optional: true}, {Name: "url", Type: "String", Optional: true}, {Name: "user", Type: "User", Optional: true}}, Variants: []string{}},
+	{Name: "MessageGenerationStopped", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "draft_id", Type: "Integer", Optional: false}, {Name: "message_thread_id", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "MessageId", Fields: []FieldInfo{{Name: "message_id", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "MessageOrigin", Fields: []FieldInfo{}, Variants: []string{"MessageOriginChannel", "MessageOriginChat", "MessageOriginHiddenUser", "MessageOriginUser"}},
+	{Name: "MessageOriginChannel", Fields: []FieldInfo{{Name: "author_signature", Type: "String", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "MessageOriginChat", Fields: []FieldInfo{{Name: "author_signature", Type: "String", Optional: true}, {Name: "date", Type: "Integer", Optional: false}, {Name: "sender_chat", Type: "Chat", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "MessageOriginHiddenUser", Fields: []FieldInfo{{Name: "date", Type: "Integer", Optional: false}, {Name: "sender_user_name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "MessageOriginUser", Fields: []FieldInfo{{Name: "date", Type: "Integer", Optional: false}, {Name: "sender_user", Type: "User", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "MessageReactionCountUpdated", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "reactions", Type: "Array of ReactionCount", Optional: false}}, Variants: []string{}},
+	{Name: "MessageReactionUpdated", Fields: []FieldInfo{{Name: "actor_chat", Type: "Chat", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "new_reaction", Type: "Array of ReactionType", Optional: false}, {Name: "old_reaction", Type: "Array of ReactionType", Optional: false}, {Name: "user", Type: "User", Optional: true}}, Variants: []string{}},
+	{Name: "OrderInfo", Fields: []FieldInfo{{Name: "email", Type: "String", Optional: true}, {Name: "name", Type: "String", Optional: true}, {Name: "phone_number", Type: "String", Optional: true}, {Name: "shipping_address", Type: "ShippingAddress", Optional: true}}, Variants: []string{}},
+	{Name: "OwnedGiftRegular", Fields: []FieldInfo{{Name: "can_be_upgraded", Type: "True", Optional: true}, {Name: "convert_star_count", Type: "Integer", Optional: true}, {Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gift", Type: "Gift", Optional: false}, {Name: "is_private", Type: "True", Optional: true}, {Name: "is_saved", Type: "True", Optional: true}, {Name: "is_upgrade_separate", Type: "True", Optional: true}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "prepaid_upgrade_star_count", Type: "Integer", Optional: true}, {Name: "send_date", Type: "Integer", Optional: false}, {Name: "sender_user", Type: "User", Optional: true}, {Name: "text", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "unique_gift_number", Type: "Integer", Optional: true}, {Name: "was_refunded", Type: "True", Optional: true}}, Variants: []string{}},
+	{Name: "OwnedGiftUnique", Fields: []FieldInfo{{Name: "can_be_transferred", Type: "True", Optional: true}, {Name: "gift", Type: "UniqueGift", Optional: false}, {Name: "is_saved", Type: "True", Optional: true}, {Name: "next_transfer_date", Type: "Integer", Optional: true}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "send_date", Type: "Integer", Optional: false}, {Name: "sender_user", Type: "User", Optional: true}, {Name: "transfer_star_count", Type: "Integer", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "OwnedGifts", Fields: []FieldInfo{{Name: "gifts", Type: "Array of OwnedGift", Optional: false}, {Name: "next_offset", Type: "String", Optional: true}, {Name: "total_count", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "PaidMediaInfo", Fields: []FieldInfo{{Name: "paid_media", Type: "Array of PaidMedia", Optional: false}, {Name: "star_count", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "PaidMediaLivePhoto", Fields: []FieldInfo{{Name: "live_photo", Type: "LivePhoto", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PaidMediaPhoto", Fields: []FieldInfo{{Name: "photo", Type: "Array of PhotoSize", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PaidMediaPreview", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "PaidMediaPurchased", Fields: []FieldInfo{{Name: "from", Type: "User", Optional: false}, {Name: "paid_media_payload", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PaidMediaVideo", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "video", Type: "Video", Optional: false}}, Variants: []string{}},
+	{Name: "PaidMessagePriceChanged", Fields: []FieldInfo{{Name: "paid_message_star_count", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "PassportData", Fields: []FieldInfo{{Name: "credentials", Type: "EncryptedCredentials", Optional: false}, {Name: "data", Type: "Array of EncryptedPassportElement", Optional: false}}, Variants: []string{}},
+	{Name: "PassportElementError", Fields: []FieldInfo{}, Variants: []string{"PassportElementErrorDataField", "PassportElementErrorFile", "PassportElementErrorFiles", "PassportElementErrorFrontSide", "PassportElementErrorReverseSide", "PassportElementErrorSelfie", "PassportElementErrorTranslationFile", "PassportElementErrorTranslationFiles", "PassportElementErrorUnspecified"}},
+	{Name: "PassportElementErrorDataField", Fields: []FieldInfo{{Name: "data_hash", Type: "String", Optional: false}, {Name: "field_name", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PassportElementErrorFile", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PassportElementErrorFiles", Fields: []FieldInfo{{Name: "file_hashes", Type: "Array of String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PassportElementErrorFrontSide", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PassportElementErrorReverseSide", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PassportElementErrorSelfie", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PassportElementErrorTranslationFile", Fields: []FieldInfo{{Name: "file_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PassportElementErrorTranslationFiles", Fields: []FieldInfo{{Name: "file_hashes", Type: "Array of String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PassportElementErrorUnspecified", Fields: []FieldInfo{{Name: "element_hash", Type: "String", Optional: false}, {Name: "message", Type: "String", Optional: false}, {Name: "source", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PassportFile", Fields: []FieldInfo{{Name: "file_date", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: false}, {Name: "file_unique_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PhotoSize", Fields: []FieldInfo{{Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "width", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "Poll", Fields: []FieldInfo{{Name: "allows_multiple_answers", Type: "Boolean", Optional: false}, {Name: "allows_revoting", Type: "Boolean", Optional: false}, {Name: "close_date", Type: "Integer", Optional: true}, {Name: "correct_option_ids", Type: "Array of Integer", Optional: true}, {Name: "country_codes", Type: "Array of String", Optional: true}, {Name: "description", Type: "String", Optional: true}, {Name: "description_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "explanation", Type: "String", Optional: true}, {Name: "explanation_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "explanation_media", Type: "PollMedia", Optional: true}, {Name: "id", Type: "String", Optional: false}, {Name: "is_anonymous", Type: "Boolean", Optional: false}, {Name: "is_closed", Type: "Boolean", Optional: false}, {Name: "media", Type: "PollMedia", Optional: true}, {Name: "members_only", Type: "Boolean", Optional: false}, {Name: "open_period", Type: "Integer", Optional: true}, {Name: "options", Type: "Array of PollOption", Optional: false}, {Name: "question", Type: "String", Optional: false}, {Name: "question_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "total_voter_count", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PollAnswer", Fields: []FieldInfo{{Name: "option_ids", Type: "Array of Integer", Optional: false}, {Name: "option_persistent_ids", Type: "Array of String", Optional: false}, {Name: "poll_id", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: true}, {Name: "voter_chat", Type: "Chat", Optional: true}}, Variants: []string{}},
+	{Name: "PollMedia", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: true}, {Name: "audio", Type: "Audio", Optional: true}, {Name: "document", Type: "Document", Optional: true}, {Name: "link", Type: "Link", Optional: true}, {Name: "live_photo", Type: "LivePhoto", Optional: true}, {Name: "location", Type: "Location", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "sticker", Type: "Sticker", Optional: true}, {Name: "venue", Type: "Venue", Optional: true}, {Name: "video", Type: "Video", Optional: true}}, Variants: []string{}},
+	{Name: "PollOption", Fields: []FieldInfo{{Name: "added_by_chat", Type: "Chat", Optional: true}, {Name: "added_by_user", Type: "User", Optional: true}, {Name: "addition_date", Type: "Integer", Optional: true}, {Name: "media", Type: "PollMedia", Optional: true}, {Name: "persistent_id", Type: "String", Optional: false}, {Name: "text", Type: "String", Optional: false}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "voter_count", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "PollOptionAdded", Fields: []FieldInfo{{Name: "option_persistent_id", Type: "String", Optional: false}, {Name: "option_text", Type: "String", Optional: false}, {Name: "option_text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "poll_message", Type: "MaybeInaccessibleMessage", Optional: true}}, Variants: []string{}},
+	{Name: "PollOptionDeleted", Fields: []FieldInfo{{Name: "option_persistent_id", Type: "String", Optional: false}, {Name: "option_text", Type: "String", Optional: false}, {Name: "option_text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "poll_message", Type: "MaybeInaccessibleMessage", Optional: true}}, Variants: []string{}},
+	{Name: "PreCheckoutQuery", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "invoice_payload", Type: "String", Optional: false}, {Name: "order_info", Type: "OrderInfo", Optional: true}, {Name: "shipping_option_id", Type: "String", Optional: true}, {Name: "total_amount", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "PreparedInlineMessage", Fields: []FieldInfo{{Name: "expiration_date", Type: "Integer", Optional: false}, {Name: "id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "PreparedKeyboardButton", Fields: []FieldInfo{{Name: "id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ProximityAlertTriggered", Fields: []FieldInfo{{Name: "distance", Type: "Integer", Optional: false}, {Name: "traveler", Type: "User", Optional: false}, {Name: "watcher", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "ReactionCount", Fields: []FieldInfo{{Name: "total_count", Type: "Integer", Optional: false}, {Name: "type", Type: "ReactionType", Optional: false}}, Variants: []string{}},
+	{Name: "ReactionType", Fields: []FieldInfo{}, Variants: []string{"ReactionTypeCustomEmoji", "ReactionTypeEmoji", "ReactionTypePaid"}},
+	{Name: "ReactionTypeCustomEmoji", Fields: []FieldInfo{{Name: "custom_emoji_id", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ReactionTypeEmoji", Fields: []FieldInfo{{Name: "emoji", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ReactionTypePaid", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RefundedPayment", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "invoice_payload", Type: "String", Optional: false}, {Name: "provider_payment_charge_id", Type: "String", Optional: true}, {Name: "telegram_payment_charge_id", Type: "String", Optional: false}, {Name: "total_amount", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "ReplyKeyboardMarkup", Fields: []FieldInfo{{Name: "force_reply", Type: "Boolean", Optional: true}, {Name: "input_field_placeholder", Type: "String", Optional: true}, {Name: "is_persistent", Type: "Boolean", Optional: true}, {Name: "keyboard", Type: "Array of Array of KeyboardButton", Optional: false}, {Name: "one_time_keyboard", Type: "Boolean", Optional: true}, {Name: "resize_keyboard", Type: "Boolean", Optional: true}, {Name: "selective", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "ReplyKeyboardRemove", Fields: []FieldInfo{{Name: "remove_keyboard", Type: "True", Optional: false}, {Name: "selective", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "ReplyMarkup", Fields: []FieldInfo{}, Variants: []string{"ForceReply", "InlineKeyboardMarkup", "ReplyKeyboardMarkup", "ReplyKeyboardRemove"}},
+	{Name: "ReplyParameters", Fields: []FieldInfo{{Name: "allow_sending_without_reply", Type: "Boolean", Optional: true}, {Name: "chat_id", Type: "Integer or String", Optional: true}, {Name: "checklist_task_id", Type: "Integer", Optional: true}, {Name: "ephemeral_message_id", Type: "Integer", Optional: true}, {Name: "message_id", Type: "Integer", Optional: true}, {Name: "poll_option_id", Type: "String", Optional: true}, {Name: "quote", Type: "String", Optional: true}, {Name: "quote_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "quote_parse_mode", Type: "String", Optional: true}, {Name: "quote_position", Type: "Integer", Optional: true}, {Name: "quote_rich_texts", Type: "Array of RichText", Optional: true}}, Variants: []string{}},
+	{Name: "ResponseParameters", Fields: []FieldInfo{{Name: "migrate_to_chat_id", Type: "Integer", Optional: true}, {Name: "retry_after", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "RevenueWithdrawalStateFailed", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RevenueWithdrawalStatePending", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RevenueWithdrawalStateSucceeded", Fields: []FieldInfo{{Name: "date", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockAnchor", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockAnimation", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "has_spoiler", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockAudio", Fields: []FieldInfo{{Name: "audio", Type: "Audio", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockBlockQuotation", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "credit", Type: "RichText", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockButtons", Fields: []FieldInfo{{Name: "align", Type: "String", Optional: true}, {Name: "buttons", Type: "Array of RichMessageButton", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockCaption", Fields: []FieldInfo{{Name: "credit", Type: "RichText", Optional: true}, {Name: "text", Type: "RichText", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockCollage", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockDetails", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "is_open", Type: "True", Optional: true}, {Name: "summary", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockDivider", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockDocument", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "document", Type: "Document", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockExpandableBlockQuotation", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "credit", Type: "RichText", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockFooter", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockList", Fields: []FieldInfo{{Name: "items", Type: "Array of RichBlockListItem", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockListItem", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "has_checkbox", Type: "True", Optional: true}, {Name: "is_checked", Type: "True", Optional: true}, {Name: "label", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: true}, {Name: "value", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "RichBlockMap", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "height", Type: "Integer", Optional: false}, {Name: "location", Type: "Location", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: false}, {Name: "zoom", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockMathematicalExpression", Fields: []FieldInfo{{Name: "expression", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockParagraph", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockPhoto", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "has_spoiler", Type: "True", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockPreformatted", Fields: []FieldInfo{{Name: "language", Type: "String", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockPullQuotation", Fields: []FieldInfo{{Name: "credit", Type: "RichText", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockSectionHeading", Fields: []FieldInfo{{Name: "size", Type: "Integer", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockSlideshow", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockTable", Fields: []FieldInfo{{Name: "caption", Type: "RichText", Optional: true}, {Name: "cells", Type: "Array of Array of RichBlockTableCell", Optional: false}, {Name: "is_bordered", Type: "True", Optional: true}, {Name: "is_compact", Type: "True", Optional: true}, {Name: "is_striped", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockTableCell", Fields: []FieldInfo{{Name: "align", Type: "String", Optional: false}, {Name: "colspan", Type: "Integer", Optional: true}, {Name: "is_header", Type: "True", Optional: true}, {Name: "rowspan", Type: "Integer", Optional: true}, {Name: "text", Type: "RichText", Optional: true}, {Name: "valign", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockThinking", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockVideo", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "has_spoiler", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "video", Type: "Video", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlockVoiceNote", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "voice_note", Type: "Voice", Optional: false}}, Variants: []string{}},
+	{Name: "RichMessage", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "is_rtl", Type: "Boolean", Optional: true}}, Variants: []string{}},
+	{Name: "RichMessageButton", Fields: []FieldInfo{{Name: "callback_data", Type: "String", Optional: true}, {Name: "copy_text", Type: "CopyTextButton", Optional: true}, {Name: "disabled", Type: "DisabledButton", Optional: true}, {Name: "login_url", Type: "LoginUrl", Optional: true}, {Name: "style", Type: "String", Optional: true}, {Name: "switch_inline_query", Type: "String", Optional: true}, {Name: "switch_inline_query_chosen_chat", Type: "SwitchInlineQueryChosenChat", Optional: true}, {Name: "switch_inline_query_current_chat", Type: "String", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "url", Type: "String", Optional: true}, {Name: "web_app", Type: "WebAppInfo", Optional: true}}, Variants: []string{}},
+	{Name: "RichTextAnchor", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextAnchorLink", Fields: []FieldInfo{{Name: "anchor_name", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextBankCardNumber", Fields: []FieldInfo{{Name: "bank_card_number", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextBold", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextBotCommand", Fields: []FieldInfo{{Name: "bot_command", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextButton", Fields: []FieldInfo{{Name: "button", Type: "RichMessageButton", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextCashtag", Fields: []FieldInfo{{Name: "cashtag", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextCode", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextCustomEmoji", Fields: []FieldInfo{{Name: "alternative_text", Type: "String", Optional: false}, {Name: "custom_emoji_id", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextDateTime", Fields: []FieldInfo{{Name: "date_time_format", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "unix_time", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextEmailAddress", Fields: []FieldInfo{{Name: "email_address", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextHashtag", Fields: []FieldInfo{{Name: "hashtag", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextItalic", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextMarked", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextMathematicalExpression", Fields: []FieldInfo{{Name: "expression", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextMention", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "username", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextPhoneNumber", Fields: []FieldInfo{{Name: "phone_number", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextReference", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextReferenceLink", Fields: []FieldInfo{{Name: "reference_name", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextSpoiler", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextStrikethrough", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextSubscript", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextSuperscript", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextTextMention", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextTonAddress", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextUnderline", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichTextUrl", Fields: []FieldInfo{{Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "SentGuestMessage", Fields: []FieldInfo{{Name: "inline_message_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "SentWebAppMessage", Fields: []FieldInfo{{Name: "inline_message_id", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "SharedUser", Fields: []FieldInfo{{Name: "first_name", Type: "String", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "photo", Type: "Array of PhotoSize", Optional: true}, {Name: "user_id", Type: "Integer", Optional: false}, {Name: "username", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "SharedWidgetQuery", Fields: []FieldInfo{{Name: "data", Type: "String", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "type", Type: "WidgetQueryType", Optional: false}, {Name: "widget_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ShippingAddress", Fields: []FieldInfo{{Name: "city", Type: "String", Optional: false}, {Name: "country_code", Type: "String", Optional: false}, {Name: "post_code", Type: "String", Optional: false}, {Name: "state", Type: "String", Optional: false}, {Name: "street_line1", Type: "String", Optional: false}, {Name: "street_line2", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ShippingOption", Fields: []FieldInfo{{Name: "id", Type: "String", Optional: false}, {Name: "prices", Type: "Array of LabeledPrice", Optional: false}, {Name: "title", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ShippingQuery", Fields: []FieldInfo{{Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "invoice_payload", Type: "String", Optional: false}, {Name: "shipping_address", Type: "ShippingAddress", Optional: false}}, Variants: []string{}},
+	{Name: "StarAmount", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: false}, {Name: "nanostar_amount", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "StarTransaction", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "nanostar_amount", Type: "Integer", Optional: true}, {Name: "receiver", Type: "TransactionPartner", Optional: true}, {Name: "source", Type: "TransactionPartner", Optional: true}}, Variants: []string{}},
+	{Name: "StarTransactions", Fields: []FieldInfo{{Name: "transactions", Type: "Array of StarTransaction", Optional: false}}, Variants: []string{}},
+	{Name: "Sticker", Fields: []FieldInfo{{Name: "custom_emoji_id", Type: "String", Optional: true}, {Name: "emoji", Type: "String", Optional: true}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "is_animated", Type: "Boolean", Optional: false}, {Name: "is_video", Type: "Boolean", Optional: false}, {Name: "mask_position", Type: "MaskPosition", Optional: true}, {Name: "needs_repainting", Type: "True", Optional: true}, {Name: "premium_animation", Type: "File", Optional: true}, {Name: "set_name", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "StickerSet", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "sticker_type", Type: "String", Optional: false}, {Name: "stickers", Type: "Array of Sticker", Optional: false}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "title", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "Story", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "id", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "StoryArea", Fields: []FieldInfo{{Name: "position", Type: "AreaPosition", Optional: false}, {Name: "type", Type: "StoryAreaType", Optional: false}}, Variants: []string{}},
+	{Name: "StoryAreaTypeLink", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "StoryAreaTypeLocation", Fields: []FieldInfo{{Name: "address", Type: "LocationAddress", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "StoryAreaTypeSuggestedReaction", Fields: []FieldInfo{{Name: "is_dark", Type: "Boolean", Optional: true}, {Name: "is_flipped", Type: "Boolean", Optional: true}, {Name: "reaction_type", Type: "ReactionType", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "StoryAreaTypeUniqueGift", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "StoryAreaTypeWeather", Fields: []FieldInfo{{Name: "background_color", Type: "Integer", Optional: false}, {Name: "emoji", Type: "String", Optional: false}, {Name: "temperature", Type: "Float", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "SuccessfulPayment", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "invoice_payload", Type: "String", Optional: false}, {Name: "is_first_recurring", Type: "True", Optional: true}, {Name: "is_recurring", Type: "True", Optional: true}, {Name: "order_info", Type: "OrderInfo", Optional: true}, {Name: "provider_payment_charge_id", Type: "String", Optional: false}, {Name: "shipping_option_id", Type: "String", Optional: true}, {Name: "subscription_expiration_date", Type: "Integer", Optional: true}, {Name: "telegram_payment_charge_id", Type: "String", Optional: false}, {Name: "total_amount", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "SuggestedPostApprovalFailed", Fields: []FieldInfo{{Name: "price", Type: "SuggestedPostPrice", Optional: false}, {Name: "suggested_post_message", Type: "Message", Optional: true}}, Variants: []string{}},
+	{Name: "SuggestedPostApproved", Fields: []FieldInfo{{Name: "price", Type: "SuggestedPostPrice", Optional: true}, {Name: "send_date", Type: "Integer", Optional: false}, {Name: "suggested_post_message", Type: "Message", Optional: true}}, Variants: []string{}},
+	{Name: "SuggestedPostDeclined", Fields: []FieldInfo{{Name: "comment", Type: "String", Optional: true}, {Name: "suggested_post_message", Type: "Message", Optional: true}}, Variants: []string{}},
+	{Name: "SuggestedPostInfo", Fields: []FieldInfo{{Name: "price", Type: "SuggestedPostPrice", Optional: true}, {Name: "send_date", Type: "Integer", Optional: true}, {Name: "state", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "SuggestedPostPaid", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: true}, {Name: "currency", Type: "String", Optional: false}, {Name: "star_amount", Type: "StarAmount", Optional: true}, {Name: "suggested_post_message", Type: "Message", Optional: true}}, Variants: []string{}},
+	{Name: "SuggestedPostParameters", Fields: []FieldInfo{{Name: "price", Type: "SuggestedPostPrice", Optional: true}, {Name: "send_date", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "SuggestedPostPrice", Fields: []FieldInfo{{Name: "amount", Type: "Integer", Optional: false}, {Name: "currency", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "SuggestedPostRefunded", Fields: []FieldInfo{{Name: "reason", Type: "String", Optional: false}, {Name: "suggested_post_message", Type: "Message", Optional: true}}, Variants: []string{}},
+	{Name: "SwitchInlineQueryChosenChat", Fields: []FieldInfo{{Name: "allow_bot_chats", Type: "Boolean", Optional: true}, {Name: "allow_channel_chats", Type: "Boolean", Optional: true}, {Name: "allow_group_chats", Type: "Boolean", Optional: true}, {Name: "allow_user_chats", Type: "Boolean", Optional: true}, {Name: "query", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "TextQuote", Fields: []FieldInfo{{Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "is_manual", Type: "True", Optional: true}, {Name: "position", Type: "Integer", Optional: false}, {Name: "rich_texts", Type: "Array of RichText", Optional: true}, {Name: "text", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TonNft", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "attributes", Type: "Array of TonNftAttribute", Optional: true}, {Name: "collection_address", Type: "String", Optional: true}, {Name: "description", Type: "String", Optional: false}, {Name: "gift", Type: "UniqueGift", Optional: true}, {Name: "index", Type: "String", Optional: false}, {Name: "name", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TonNftAttribute", Fields: []FieldInfo{{Name: "trait_type", Type: "String", Optional: false}, {Name: "value", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TonWalletCard", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "amount", Type: "String", Optional: false}, {Name: "background_nft_address", Type: "String", Optional: true}, {Name: "stickers", Type: "Array of TonWalletCardSticker", Optional: false}}, Variants: []string{}},
+	{Name: "TonWalletCardSticker", Fields: []FieldInfo{{Name: "nft", Type: "TonNft", Optional: false}, {Name: "position", Type: "AreaPosition", Optional: false}}, Variants: []string{}},
+	{Name: "TonWalletTransfer", Fields: []FieldInfo{{Name: "amount", Type: "String", Optional: false}, {Name: "comment", Type: "String", Optional: true}, {Name: "peer_address", Type: "String", Optional: false}, {Name: "transaction_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TransactionPartnerAffiliateProgram", Fields: []FieldInfo{{Name: "commission_per_mille", Type: "Integer", Optional: false}, {Name: "sponsor_user", Type: "User", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TransactionPartnerChat", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "gift", Type: "Gift", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TransactionPartnerFragment", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "withdrawal_state", Type: "RevenueWithdrawalState", Optional: true}}, Variants: []string{}},
+	{Name: "TransactionPartnerOther", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TransactionPartnerTelegramAds", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TransactionPartnerTelegramApi", Fields: []FieldInfo{{Name: "request_count", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TransactionPartnerUser", Fields: []FieldInfo{{Name: "affiliate", Type: "AffiliateInfo", Optional: true}, {Name: "gift", Type: "Gift", Optional: true}, {Name: "invoice_payload", Type: "String", Optional: true}, {Name: "paid_media", Type: "Array of PaidMedia", Optional: true}, {Name: "paid_media_payload", Type: "String", Optional: true}, {Name: "premium_subscription_duration", Type: "Integer", Optional: true}, {Name: "subscription_period", Type: "Integer", Optional: true}, {Name: "transaction_type", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
+	{Name: "UniqueGift", Fields: []FieldInfo{{Name: "backdrop", Type: "UniqueGiftBackdrop", Optional: false}, {Name: "base_name", Type: "String", Optional: false}, {Name: "colors", Type: "UniqueGiftColors", Optional: true}, {Name: "gift_id", Type: "String", Optional: false}, {Name: "is_burned", Type: "True", Optional: true}, {Name: "is_from_blockchain", Type: "True", Optional: true}, {Name: "is_premium", Type: "True", Optional: true}, {Name: "model", Type: "UniqueGiftModel", Optional: false}, {Name: "name", Type: "String", Optional: false}, {Name: "number", Type: "Integer", Optional: false}, {Name: "publisher_chat", Type: "Chat", Optional: true}, {Name: "symbol", Type: "UniqueGiftSymbol", Optional: false}}, Variants: []string{}},
+	{Name: "UniqueGiftBackdrop", Fields: []FieldInfo{{Name: "colors", Type: "UniqueGiftBackdropColors", Optional: false}, {Name: "name", Type: "String", Optional: false}, {Name: "rarity_per_mille", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "UniqueGiftBackdropColors", Fields: []FieldInfo{{Name: "center_color", Type: "Integer", Optional: false}, {Name: "edge_color", Type: "Integer", Optional: false}, {Name: "symbol_color", Type: "Integer", Optional: false}, {Name: "text_color", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "UniqueGiftColors", Fields: []FieldInfo{{Name: "dark_theme_main_color", Type: "Integer", Optional: false}, {Name: "dark_theme_other_colors", Type: "Array of Integer", Optional: false}, {Name: "light_theme_main_color", Type: "Integer", Optional: false}, {Name: "light_theme_other_colors", Type: "Array of Integer", Optional: false}, {Name: "model_custom_emoji_id", Type: "String", Optional: false}, {Name: "symbol_custom_emoji_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "UniqueGiftInfo", Fields: []FieldInfo{{Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gift", Type: "UniqueGift", Optional: false}, {Name: "is_private", Type: "True", Optional: true}, {Name: "last_resale_amount", Type: "Integer", Optional: true}, {Name: "last_resale_currency", Type: "String", Optional: true}, {Name: "next_transfer_date", Type: "Integer", Optional: true}, {Name: "origin", Type: "String", Optional: false}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "text", Type: "String", Optional: true}, {Name: "transfer_star_count", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "UniqueGiftModel", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "rarity", Type: "String", Optional: true}, {Name: "rarity_per_mille", Type: "Integer", Optional: false}, {Name: "sticker", Type: "Sticker", Optional: false}}, Variants: []string{}},
+	{Name: "UniqueGiftSymbol", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "rarity_per_mille", Type: "Integer", Optional: false}, {Name: "sticker", Type: "Sticker", Optional: false}}, Variants: []string{}},
+	{Name: "Update", Fields: []FieldInfo{{Name: "business_connection", Type: "BusinessConnection", Optional: true}, {Name: "business_message", Type: "Message", Optional: true}, {Name: "callback_query", Type: "CallbackQuery", Optional: true}, {Name: "channel_post", Type: "Message", Optional: true}, {Name: "chat_boost", Type: "ChatBoostUpdated", Optional: true}, {Name: "chat_join_request", Type: "ChatJoinRequest", Optional: true}, {Name: "chat_member", Type: "ChatMemberUpdated", Optional: true}, {Name: "chosen_inline_result", Type: "ChosenInlineResult", Optional: true}, {Name: "deleted_business_messages", Type: "BusinessMessagesDeleted", Optional: true}, {Name: "edited_business_message", Type: "Message", Optional: true}, {Name: "edited_channel_post", Type: "Message", Optional: true}, {Name: "edited_message", Type: "Message", Optional: true}, {Name: "guest_message", Type: "Message", Optional: true}, {Name: "inline_query", Type: "InlineQuery", Optional: true}, {Name: "managed_bot", Type: "ManagedBotUpdated", Optional: true}, {Name: "message", Type: "Message", Optional: true}, {Name: "message_reaction", Type: "MessageReactionUpdated", Optional: true}, {Name: "message_reaction_count", Type: "MessageReactionCountUpdated", Optional: true}, {Name: "my_chat_member", Type: "ChatMemberUpdated", Optional: true}, {Name: "poll", Type: "Poll", Optional: true}, {Name: "poll_answer", Type: "PollAnswer", Optional: true}, {Name: "pre_checkout_query", Type: "PreCheckoutQuery", Optional: true}, {Name: "purchased_paid_media", Type: "PaidMediaPurchased", Optional: true}, {Name: "removed_chat_boost", Type: "ChatBoostRemoved", Optional: true}, {Name: "shared_widget_query", Type: "SharedWidgetQuery", Optional: true}, {Name: "shipping_query", Type: "ShippingQuery", Optional: true}, {Name: "stopped_message_generation", Type: "MessageGenerationStopped", Optional: true}, {Name: "subscription", Type: "BotSubscriptionUpdated", Optional: true}, {Name: "update_id", Type: "Integer", Optional: false}, {Name: "widget_query", Type: "WidgetQuery", Optional: true}}, Variants: []string{}},
+	{Name: "User", Fields: []FieldInfo{{Name: "added_to_attachment_menu", Type: "True", Optional: true}, {Name: "first_name", Type: "String", Optional: false}, {Name: "id", Type: "Integer", Optional: false}, {Name: "is_bot", Type: "Boolean", Optional: false}, {Name: "is_premium", Type: "True", Optional: true}, {Name: "language_code", Type: "String", Optional: true}, {Name: "last_name", Type: "String", Optional: true}, {Name: "username", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "UserChatBoosts", Fields: []FieldInfo{{Name: "boosts", Type: "Array of ChatBoost", Optional: false}}, Variants: []string{}},
+	{Name: "UserProfileAudios", Fields: []FieldInfo{{Name: "audios", Type: "Array of Audio", Optional: false}, {Name: "total_count", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "UserProfilePhotos", Fields: []FieldInfo{{Name: "photos", Type: "Array of Array of PhotoSize", Optional: false}, {Name: "total_count", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "UserRating", Fields: []FieldInfo{{Name: "current_level_rating", Type: "Integer", Optional: false}, {Name: "level", Type: "Integer", Optional: false}, {Name: "next_level_rating", Type: "Integer", Optional: true}, {Name: "rating", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "UsersShared", Fields: []FieldInfo{{Name: "request_id", Type: "Integer", Optional: false}, {Name: "users", Type: "Array of SharedUser", Optional: false}}, Variants: []string{}},
+	{Name: "Venue", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "foursquare_id", Type: "String", Optional: true}, {Name: "foursquare_type", Type: "String", Optional: true}, {Name: "google_place_id", Type: "String", Optional: true}, {Name: "google_place_type", Type: "String", Optional: true}, {Name: "location", Type: "Location", Optional: false}, {Name: "title", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "Video", Fields: []FieldInfo{{Name: "cover", Type: "Array of PhotoSize", Optional: true}, {Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "qualities", Type: "Array of VideoQuality", Optional: true}, {Name: "start_timestamp", Type: "Integer", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "width", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "VideoChatEnded", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "VideoChatParticipantsInvited", Fields: []FieldInfo{{Name: "users", Type: "Array of User", Optional: false}}, Variants: []string{}},
+	{Name: "VideoChatScheduled", Fields: []FieldInfo{{Name: "start_date", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "VideoNote", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "length", Type: "Integer", Optional: false}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}}, Variants: []string{}},
+	{Name: "VideoQuality", Fields: []FieldInfo{{Name: "codec", Type: "String", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "width", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "Voice", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "WebAppData", Fields: []FieldInfo{{Name: "button_text", Type: "String", Optional: false}, {Name: "data", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "WebAppInfo", Fields: []FieldInfo{{Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "WebhookInfo", Fields: []FieldInfo{{Name: "allowed_updates", Type: "Array of String", Optional: true}, {Name: "has_custom_certificate", Type: "Boolean", Optional: false}, {Name: "ip_address", Type: "String", Optional: true}, {Name: "last_error_date", Type: "Integer", Optional: true}, {Name: "last_error_message", Type: "String", Optional: true}, {Name: "last_synchronization_error_date", Type: "Integer", Optional: true}, {Name: "max_connections", Type: "Integer", Optional: true}, {Name: "pending_update_count", Type: "Integer", Optional: false}, {Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "Widget", Fields: []FieldInfo{{Name: "chat_data", Type: "String", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "html", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: true}, {Name: "public_data", Type: "String", Optional: true}, {Name: "width", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "WidgetQuery", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: true}, {Name: "chat_instance", Type: "String", Optional: false}, {Name: "chat_type", Type: "String", Optional: true}, {Name: "data", Type: "String", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "inline_message_id", Type: "String", Optional: true}, {Name: "message_id", Type: "Integer", Optional: true}, {Name: "type", Type: "WidgetQueryType", Optional: false}, {Name: "widget_id", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "WidgetQueryTypeData", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "wallet_card", Type: "TonWalletCard", Optional: true}}, Variants: []string{}},
+	{Name: "WidgetQueryTypeSentTransaction", Fields: []FieldInfo{{Name: "msg_hash", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "wallet", Type: "WidgetQueryWallet", Optional: false}}, Variants: []string{}},
+	{Name: "WidgetQueryTypeSignData", Fields: []FieldInfo{{Name: "sign_data", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "wallet", Type: "WidgetQueryWallet", Optional: false}}, Variants: []string{}},
+	{Name: "WidgetQueryWallet", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "amount", Type: "String", Optional: false}, {Name: "public_key", Type: "String", Optional: true}, {Name: "state_init", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "WriteAccessAllowed", Fields: []FieldInfo{{Name: "from_attachment_menu", Type: "Boolean", Optional: true}, {Name: "from_request", Type: "Boolean", Optional: true}, {Name: "inviter", Type: "User", Optional: true}, {Name: "web_app_name", Type: "String", Optional: true}}, Variants: []string{}},
 }
 
 var generatedMethods = []MethodInfo{
@@ -3837,6 +5010,12 @@ func DecodeGeneratedBotCommand(value Object) GeneratedBotCommand {
 	return GeneratedBotCommand{Object: value.Clone()}
 }
 
+type GeneratedBotCommandScope struct{ Object }
+
+func DecodeGeneratedBotCommandScope(value Object) GeneratedBotCommandScope {
+	return GeneratedBotCommandScope{Object: value.Clone()}
+}
+
 type GeneratedBotCommandScopeAllChatAdministrators struct{ Object }
 
 func DecodeGeneratedBotCommandScopeAllChatAdministrators(value Object) GeneratedBotCommandScopeAllChatAdministrators {
@@ -3991,6 +5170,12 @@ func DecodeGeneratedChatBoostRemoved(value Object) GeneratedChatBoostRemoved {
 	return GeneratedChatBoostRemoved{Object: value.Clone()}
 }
 
+type GeneratedChatBoostSource struct{ Object }
+
+func DecodeGeneratedChatBoostSource(value Object) GeneratedChatBoostSource {
+	return GeneratedChatBoostSource{Object: value.Clone()}
+}
+
 type GeneratedChatBoostSourceGiftCode struct{ Object }
 
 func DecodeGeneratedChatBoostSourceGiftCode(value Object) GeneratedChatBoostSourceGiftCode {
@@ -4037,6 +5222,12 @@ type GeneratedChatLocation struct{ Object }
 
 func DecodeGeneratedChatLocation(value Object) GeneratedChatLocation {
 	return GeneratedChatLocation{Object: value.Clone()}
+}
+
+type GeneratedChatMember struct{ Object }
+
+func DecodeGeneratedChatMember(value Object) GeneratedChatMember {
+	return GeneratedChatMember{Object: value.Clone()}
 }
 
 type GeneratedChatMemberAdministrator struct{ Object }
@@ -4359,6 +5550,12 @@ func DecodeGeneratedInlineQuery(value Object) GeneratedInlineQuery {
 	return GeneratedInlineQuery{Object: value.Clone()}
 }
 
+type GeneratedInlineQueryResult struct{ Object }
+
+func DecodeGeneratedInlineQueryResult(value Object) GeneratedInlineQueryResult {
+	return GeneratedInlineQueryResult{Object: value.Clone()}
+}
+
 type GeneratedInlineQueryResultArticle struct{ Object }
 
 func DecodeGeneratedInlineQueryResultArticle(value Object) GeneratedInlineQueryResultArticle {
@@ -4515,6 +5712,12 @@ func DecodeGeneratedInputLocationMessageContent(value Object) GeneratedInputLoca
 	return GeneratedInputLocationMessageContent{Object: value.Clone()}
 }
 
+type GeneratedInputMedia struct{ Object }
+
+func DecodeGeneratedInputMedia(value Object) GeneratedInputMedia {
+	return GeneratedInputMedia{Object: value.Clone()}
+}
+
 type GeneratedInputMediaAnimation struct{ Object }
 
 func DecodeGeneratedInputMediaAnimation(value Object) GeneratedInputMediaAnimation {
@@ -4579,6 +5782,12 @@ type GeneratedInputMediaVoiceNote struct{ Object }
 
 func DecodeGeneratedInputMediaVoiceNote(value Object) GeneratedInputMediaVoiceNote {
 	return GeneratedInputMediaVoiceNote{Object: value.Clone()}
+}
+
+type GeneratedInputMessageContent struct{ Object }
+
+func DecodeGeneratedInputMessageContent(value Object) GeneratedInputMessageContent {
+	return GeneratedInputMessageContent{Object: value.Clone()}
 }
 
 type GeneratedInputPaidMediaLivePhoto struct{ Object }
@@ -4921,6 +6130,12 @@ func DecodeGeneratedMaskPosition(value Object) GeneratedMaskPosition {
 	return GeneratedMaskPosition{Object: value.Clone()}
 }
 
+type GeneratedMenuButton struct{ Object }
+
+func DecodeGeneratedMenuButton(value Object) GeneratedMenuButton {
+	return GeneratedMenuButton{Object: value.Clone()}
+}
+
 type GeneratedMenuButtonCommands struct{ Object }
 
 func DecodeGeneratedMenuButtonCommands(value Object) GeneratedMenuButtonCommands {
@@ -4967,6 +6182,12 @@ type GeneratedMessageId struct{ Object }
 
 func DecodeGeneratedMessageId(value Object) GeneratedMessageId {
 	return GeneratedMessageId{Object: value.Clone()}
+}
+
+type GeneratedMessageOrigin struct{ Object }
+
+func DecodeGeneratedMessageOrigin(value Object) GeneratedMessageOrigin {
+	return GeneratedMessageOrigin{Object: value.Clone()}
 }
 
 type GeneratedMessageOriginChannel struct{ Object }
@@ -5075,6 +6296,12 @@ type GeneratedPassportData struct{ Object }
 
 func DecodeGeneratedPassportData(value Object) GeneratedPassportData {
 	return GeneratedPassportData{Object: value.Clone()}
+}
+
+type GeneratedPassportElementError struct{ Object }
+
+func DecodeGeneratedPassportElementError(value Object) GeneratedPassportElementError {
+	return GeneratedPassportElementError{Object: value.Clone()}
 }
 
 type GeneratedPassportElementErrorDataField struct{ Object }
@@ -5207,6 +6434,12 @@ func DecodeGeneratedReactionCount(value Object) GeneratedReactionCount {
 	return GeneratedReactionCount{Object: value.Clone()}
 }
 
+type GeneratedReactionType struct{ Object }
+
+func DecodeGeneratedReactionType(value Object) GeneratedReactionType {
+	return GeneratedReactionType{Object: value.Clone()}
+}
+
 type GeneratedReactionTypeCustomEmoji struct{ Object }
 
 func DecodeGeneratedReactionTypeCustomEmoji(value Object) GeneratedReactionTypeCustomEmoji {
@@ -5241,6 +6474,12 @@ type GeneratedReplyKeyboardRemove struct{ Object }
 
 func DecodeGeneratedReplyKeyboardRemove(value Object) GeneratedReplyKeyboardRemove {
 	return GeneratedReplyKeyboardRemove{Object: value.Clone()}
+}
+
+type GeneratedReplyMarkup struct{ Object }
+
+func DecodeGeneratedReplyMarkup(value Object) GeneratedReplyMarkup {
+	return GeneratedReplyMarkup{Object: value.Clone()}
 }
 
 type GeneratedReplyParameters struct{ Object }
@@ -6105,8 +7344,8 @@ func (x GeneratedClient) AnswerChatJoinRequestQuery(ctx context.Context, params 
 }
 
 type AnswerGuestQueryParams struct {
-	GuestQueryID string `json:"guest_query_id"`
-	Result       any    `json:"result"`
+	GuestQueryID string            `json:"guest_query_id"`
+	Result       InlineQueryResult `json:"result"`
 }
 
 func (x AnswerGuestQueryParams) Params() Params {
@@ -6120,12 +7359,12 @@ func (x GeneratedClient) AnswerGuestQuery(ctx context.Context, params AnswerGues
 }
 
 type AnswerInlineQueryParams struct {
-	Button        any     `json:"button,omitempty"`
-	CacheTime     *int64  `json:"cache_time,omitempty"`
-	InlineQueryID string  `json:"inline_query_id"`
-	IsPersonal    *bool   `json:"is_personal,omitempty"`
-	NextOffset    *string `json:"next_offset,omitempty"`
-	Results       []any   `json:"results"`
+	Button        any                 `json:"button,omitempty"`
+	CacheTime     *int64              `json:"cache_time,omitempty"`
+	InlineQueryID string              `json:"inline_query_id"`
+	IsPersonal    *bool               `json:"is_personal,omitempty"`
+	NextOffset    *string             `json:"next_offset,omitempty"`
+	Results       []InlineQueryResult `json:"results"`
 }
 
 func (x AnswerInlineQueryParams) Params() Params {
@@ -6193,8 +7432,8 @@ func (x GeneratedClient) AnswerShippingQuery(ctx context.Context, params AnswerS
 }
 
 type AnswerWebAppQueryParams struct {
-	Result        any    `json:"result"`
-	WebAppQueryID string `json:"web_app_query_id"`
+	Result        InlineQueryResult `json:"result"`
+	WebAppQueryID string            `json:"web_app_query_id"`
 }
 
 func (x AnswerWebAppQueryParams) Params() Params {
@@ -6340,23 +7579,23 @@ func (x GeneratedClient) ConvertGiftToStars(ctx context.Context, params ConvertG
 }
 
 type CopyMessageParams struct {
-	AllowPaidBroadcast      *bool   `json:"allow_paid_broadcast,omitempty"`
-	Caption                 *string `json:"caption,omitempty"`
-	CaptionEntities         *[]any  `json:"caption_entities,omitempty"`
-	ChatID                  any     `json:"chat_id"`
-	DirectMessagesTopicID   *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification     *bool   `json:"disable_notification,omitempty"`
-	FromChatID              any     `json:"from_chat_id"`
-	MessageEffectID         *string `json:"message_effect_id,omitempty"`
-	MessageID               int64   `json:"message_id"`
-	MessageThreadID         *int64  `json:"message_thread_id,omitempty"`
-	ParseMode               *string `json:"parse_mode,omitempty"`
-	ProtectContent          *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup             any     `json:"reply_markup,omitempty"`
-	ReplyParameters         any     `json:"reply_parameters,omitempty"`
-	ShowCaptionAboveMedia   *bool   `json:"show_caption_above_media,omitempty"`
-	SuggestedPostParameters any     `json:"suggested_post_parameters,omitempty"`
-	VideoStartTimestamp     *int64  `json:"video_start_timestamp,omitempty"`
+	AllowPaidBroadcast      *bool       `json:"allow_paid_broadcast,omitempty"`
+	Caption                 *string     `json:"caption,omitempty"`
+	CaptionEntities         *[]any      `json:"caption_entities,omitempty"`
+	ChatID                  any         `json:"chat_id"`
+	DirectMessagesTopicID   *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification     *bool       `json:"disable_notification,omitempty"`
+	FromChatID              any         `json:"from_chat_id"`
+	MessageEffectID         *string     `json:"message_effect_id,omitempty"`
+	MessageID               int64       `json:"message_id"`
+	MessageThreadID         *int64      `json:"message_thread_id,omitempty"`
+	ParseMode               *string     `json:"parse_mode,omitempty"`
+	ProtectContent          *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup             ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters         any         `json:"reply_parameters,omitempty"`
+	ShowCaptionAboveMedia   *bool       `json:"show_caption_above_media,omitempty"`
+	SuggestedPostParameters any         `json:"suggested_post_parameters,omitempty"`
+	VideoStartTimestamp     *int64      `json:"video_start_timestamp,omitempty"`
 }
 
 func (x CopyMessageParams) Params() Params {
@@ -6835,8 +8074,8 @@ func (x GeneratedClient) DeleteMessages(ctx context.Context, params DeleteMessag
 }
 
 type DeleteMyCommandsParams struct {
-	LanguageCode *string `json:"language_code,omitempty"`
-	Scope        any     `json:"scope,omitempty"`
+	LanguageCode *string         `json:"language_code,omitempty"`
+	Scope        BotCommandScope `json:"scope,omitempty"`
 }
 
 func (x DeleteMyCommandsParams) Params() Params {
@@ -6997,11 +8236,11 @@ func (x GeneratedClient) EditEphemeralMessageCaption(ctx context.Context, params
 }
 
 type EditEphemeralMessageMediaParams struct {
-	ChatID             any   `json:"chat_id"`
-	EphemeralMessageID int64 `json:"ephemeral_message_id"`
-	Media              any   `json:"media"`
-	ReceiverUserID     int64 `json:"receiver_user_id"`
-	ReplyMarkup        any   `json:"reply_markup,omitempty"`
+	ChatID             any        `json:"chat_id"`
+	EphemeralMessageID int64      `json:"ephemeral_message_id"`
+	Media              InputMedia `json:"media"`
+	ReceiverUserID     int64      `json:"receiver_user_id"`
+	ReplyMarkup        any        `json:"reply_markup,omitempty"`
 }
 
 func (x EditEphemeralMessageMediaParams) Params() Params {
@@ -7241,12 +8480,12 @@ func (x GeneratedClient) EditMessageLiveLocation(ctx context.Context, params Edi
 }
 
 type EditMessageMediaParams struct {
-	BusinessConnectionID *string `json:"business_connection_id,omitempty"`
-	ChatID               any     `json:"chat_id,omitempty"`
-	InlineMessageID      *string `json:"inline_message_id,omitempty"`
-	Media                any     `json:"media"`
-	MessageID            *int64  `json:"message_id,omitempty"`
-	ReplyMarkup          any     `json:"reply_markup,omitempty"`
+	BusinessConnectionID *string    `json:"business_connection_id,omitempty"`
+	ChatID               any        `json:"chat_id,omitempty"`
+	InlineMessageID      *string    `json:"inline_message_id,omitempty"`
+	Media                InputMedia `json:"media"`
+	MessageID            *int64     `json:"message_id,omitempty"`
+	ReplyMarkup          any        `json:"reply_markup,omitempty"`
 }
 
 func (x EditMessageMediaParams) Params() Params {
@@ -7829,8 +9068,8 @@ func (x GeneratedClient) GetManagedBotToken(ctx context.Context, params GetManag
 }
 
 type GetMyCommandsParams struct {
-	LanguageCode *string `json:"language_code,omitempty"`
-	Scope        any     `json:"scope,omitempty"`
+	LanguageCode *string         `json:"language_code,omitempty"`
+	Scope        BotCommandScope `json:"scope,omitempty"`
 }
 
 func (x GetMyCommandsParams) Params() Params {
@@ -8505,12 +9744,12 @@ func (x GeneratedClient) RevokeChatInviteLink(ctx context.Context, params Revoke
 }
 
 type SavePreparedInlineMessageParams struct {
-	AllowBotChats     *bool `json:"allow_bot_chats,omitempty"`
-	AllowChannelChats *bool `json:"allow_channel_chats,omitempty"`
-	AllowGroupChats   *bool `json:"allow_group_chats,omitempty"`
-	AllowUserChats    *bool `json:"allow_user_chats,omitempty"`
-	Result            any   `json:"result"`
-	UserID            int64 `json:"user_id"`
+	AllowBotChats     *bool             `json:"allow_bot_chats,omitempty"`
+	AllowChannelChats *bool             `json:"allow_channel_chats,omitempty"`
+	AllowGroupChats   *bool             `json:"allow_group_chats,omitempty"`
+	AllowUserChats    *bool             `json:"allow_user_chats,omitempty"`
+	Result            InlineQueryResult `json:"result"`
+	UserID            int64             `json:"user_id"`
 }
 
 func (x SavePreparedInlineMessageParams) Params() Params {
@@ -8551,28 +9790,28 @@ func (x GeneratedClient) SavePreparedKeyboardButton(ctx context.Context, params 
 }
 
 type SendAnimationParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	Animation                  any     `json:"animation"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	Caption                    *string `json:"caption,omitempty"`
-	CaptionEntities            *[]any  `json:"caption_entities,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	Duration                   *int64  `json:"duration,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	HasSpoiler                 *bool   `json:"has_spoiler,omitempty"`
-	Height                     *int64  `json:"height,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ParseMode                  *string `json:"parse_mode,omitempty"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	ShowCaptionAboveMedia      *bool   `json:"show_caption_above_media,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
-	Thumbnail                  any     `json:"thumbnail,omitempty"`
-	Width                      *int64  `json:"width,omitempty"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	Animation                  any         `json:"animation"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	Caption                    *string     `json:"caption,omitempty"`
+	CaptionEntities            *[]any      `json:"caption_entities,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	Duration                   *int64      `json:"duration,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	HasSpoiler                 *bool       `json:"has_spoiler,omitempty"`
+	Height                     *int64      `json:"height,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ParseMode                  *string     `json:"parse_mode,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	ShowCaptionAboveMedia      *bool       `json:"show_caption_above_media,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
+	Thumbnail                  any         `json:"thumbnail,omitempty"`
+	Width                      *int64      `json:"width,omitempty"`
 }
 
 func (x SendAnimationParams) Params() Params {
@@ -8648,26 +9887,26 @@ func (x GeneratedClient) SendAnimation(ctx context.Context, params SendAnimation
 }
 
 type SendAudioParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	Audio                      any     `json:"audio"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	Caption                    *string `json:"caption,omitempty"`
-	CaptionEntities            *[]any  `json:"caption_entities,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	Duration                   *int64  `json:"duration,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ParseMode                  *string `json:"parse_mode,omitempty"`
-	Performer                  *string `json:"performer,omitempty"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
-	Thumbnail                  any     `json:"thumbnail,omitempty"`
-	Title                      *string `json:"title,omitempty"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	Audio                      any         `json:"audio"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	Caption                    *string     `json:"caption,omitempty"`
+	CaptionEntities            *[]any      `json:"caption_entities,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	Duration                   *int64      `json:"duration,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ParseMode                  *string     `json:"parse_mode,omitempty"`
+	Performer                  *string     `json:"performer,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
+	Thumbnail                  any         `json:"thumbnail,omitempty"`
+	Title                      *string     `json:"title,omitempty"`
 }
 
 func (x SendAudioParams) Params() Params {
@@ -8812,22 +10051,22 @@ func (x GeneratedClient) SendChecklist(ctx context.Context, params SendChecklist
 }
 
 type SendContactParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	FirstName                  string  `json:"first_name"`
-	LastName                   *string `json:"last_name,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	PhoneNumber                string  `json:"phone_number"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
-	Vcard                      *string `json:"vcard,omitempty"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	FirstName                  string      `json:"first_name"`
+	LastName                   *string     `json:"last_name,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	PhoneNumber                string      `json:"phone_number"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
+	Vcard                      *string     `json:"vcard,omitempty"`
 }
 
 func (x SendContactParams) Params() Params {
@@ -8883,18 +10122,18 @@ func (x GeneratedClient) SendContact(ctx context.Context, params SendContactPara
 }
 
 type SendDiceParams struct {
-	AllowPaidBroadcast      *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID    *string `json:"business_connection_id,omitempty"`
-	ChatID                  any     `json:"chat_id"`
-	DirectMessagesTopicID   *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification     *bool   `json:"disable_notification,omitempty"`
-	Emoji                   *string `json:"emoji,omitempty"`
-	MessageEffectID         *string `json:"message_effect_id,omitempty"`
-	MessageThreadID         *int64  `json:"message_thread_id,omitempty"`
-	ProtectContent          *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup             any     `json:"reply_markup,omitempty"`
-	ReplyParameters         any     `json:"reply_parameters,omitempty"`
-	SuggestedPostParameters any     `json:"suggested_post_parameters,omitempty"`
+	AllowPaidBroadcast      *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID    *string     `json:"business_connection_id,omitempty"`
+	ChatID                  any         `json:"chat_id"`
+	DirectMessagesTopicID   *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification     *bool       `json:"disable_notification,omitempty"`
+	Emoji                   *string     `json:"emoji,omitempty"`
+	MessageEffectID         *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID         *int64      `json:"message_thread_id,omitempty"`
+	ProtectContent          *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup             ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters         any         `json:"reply_parameters,omitempty"`
+	SuggestedPostParameters any         `json:"suggested_post_parameters,omitempty"`
 }
 
 func (x SendDiceParams) Params() Params {
@@ -8940,24 +10179,24 @@ func (x GeneratedClient) SendDice(ctx context.Context, params SendDiceParams) (R
 }
 
 type SendDocumentParams struct {
-	AllowPaidBroadcast          *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID        *string `json:"business_connection_id,omitempty"`
-	Caption                     *string `json:"caption,omitempty"`
-	CaptionEntities             *[]any  `json:"caption_entities,omitempty"`
-	ChatID                      any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID       *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableContentTypeDetection *bool   `json:"disable_content_type_detection,omitempty"`
-	DisableNotification         *bool   `json:"disable_notification,omitempty"`
-	Document                    any     `json:"document"`
-	EphemeralMessageParameters  any     `json:"ephemeral_message_parameters,omitempty"`
-	MessageEffectID             *string `json:"message_effect_id,omitempty"`
-	MessageThreadID             *int64  `json:"message_thread_id,omitempty"`
-	ParseMode                   *string `json:"parse_mode,omitempty"`
-	ProtectContent              *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                 any     `json:"reply_markup,omitempty"`
-	ReplyParameters             any     `json:"reply_parameters,omitempty"`
-	SuggestedPostParameters     any     `json:"suggested_post_parameters,omitempty"`
-	Thumbnail                   any     `json:"thumbnail,omitempty"`
+	AllowPaidBroadcast          *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID        *string     `json:"business_connection_id,omitempty"`
+	Caption                     *string     `json:"caption,omitempty"`
+	CaptionEntities             *[]any      `json:"caption_entities,omitempty"`
+	ChatID                      any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID       *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableContentTypeDetection *bool       `json:"disable_content_type_detection,omitempty"`
+	DisableNotification         *bool       `json:"disable_notification,omitempty"`
+	Document                    any         `json:"document"`
+	EphemeralMessageParameters  any         `json:"ephemeral_message_parameters,omitempty"`
+	MessageEffectID             *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID             *int64      `json:"message_thread_id,omitempty"`
+	ParseMode                   *string     `json:"parse_mode,omitempty"`
+	ProtectContent              *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                 ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters             any         `json:"reply_parameters,omitempty"`
+	SuggestedPostParameters     any         `json:"suggested_post_parameters,omitempty"`
+	Thumbnail                   any         `json:"thumbnail,omitempty"`
 }
 
 func (x SendDocumentParams) Params() Params {
@@ -9228,25 +10467,25 @@ func (x GeneratedClient) SendInvoice(ctx context.Context, params SendInvoicePara
 }
 
 type SendLivePhotoParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	Caption                    *string `json:"caption,omitempty"`
-	CaptionEntities            *[]any  `json:"caption_entities,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	HasSpoiler                 *bool   `json:"has_spoiler,omitempty"`
-	LivePhoto                  any     `json:"live_photo"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ParseMode                  *string `json:"parse_mode,omitempty"`
-	Photo                      any     `json:"photo"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	ShowCaptionAboveMedia      *bool   `json:"show_caption_above_media,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	Caption                    *string     `json:"caption,omitempty"`
+	CaptionEntities            *[]any      `json:"caption_entities,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	HasSpoiler                 *bool       `json:"has_spoiler,omitempty"`
+	LivePhoto                  any         `json:"live_photo"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ParseMode                  *string     `json:"parse_mode,omitempty"`
+	Photo                      any         `json:"photo"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	ShowCaptionAboveMedia      *bool       `json:"show_caption_above_media,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
 }
 
 func (x SendLivePhotoParams) Params() Params {
@@ -9311,24 +10550,24 @@ func (x GeneratedClient) SendLivePhoto(ctx context.Context, params SendLivePhoto
 }
 
 type SendLocationParams struct {
-	AllowPaidBroadcast         *bool    `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string  `json:"business_connection_id,omitempty"`
-	ChatID                     any      `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64   `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool    `json:"disable_notification,omitempty"`
-	EphemeralMessageParameters any      `json:"ephemeral_message_parameters,omitempty"`
-	Heading                    *int64   `json:"heading,omitempty"`
-	HorizontalAccuracy         *float64 `json:"horizontal_accuracy,omitempty"`
-	Latitude                   float64  `json:"latitude"`
-	LivePeriod                 *int64   `json:"live_period,omitempty"`
-	Longitude                  float64  `json:"longitude"`
-	MessageEffectID            *string  `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64   `json:"message_thread_id,omitempty"`
-	ProtectContent             *bool    `json:"protect_content,omitempty"`
-	ProximityAlertRadius       *int64   `json:"proximity_alert_radius,omitempty"`
-	ReplyMarkup                any      `json:"reply_markup,omitempty"`
-	ReplyParameters            any      `json:"reply_parameters,omitempty"`
-	SuggestedPostParameters    any      `json:"suggested_post_parameters,omitempty"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	Heading                    *int64      `json:"heading,omitempty"`
+	HorizontalAccuracy         *float64    `json:"horizontal_accuracy,omitempty"`
+	Latitude                   float64     `json:"latitude"`
+	LivePeriod                 *int64      `json:"live_period,omitempty"`
+	Longitude                  float64     `json:"longitude"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ProximityAlertRadius       *int64      `json:"proximity_alert_radius,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
 }
 
 func (x SendLocationParams) Params() Params {
@@ -9390,16 +10629,16 @@ func (x GeneratedClient) SendLocation(ctx context.Context, params SendLocationPa
 }
 
 type SendMediaGroupParams struct {
-	AllowPaidBroadcast    *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID  *string `json:"business_connection_id,omitempty"`
-	ChatID                any     `json:"chat_id"`
-	DirectMessagesTopicID *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification   *bool   `json:"disable_notification,omitempty"`
-	Media                 []any   `json:"media"`
-	MessageEffectID       *string `json:"message_effect_id,omitempty"`
-	MessageThreadID       *int64  `json:"message_thread_id,omitempty"`
-	ProtectContent        *bool   `json:"protect_content,omitempty"`
-	ReplyParameters       any     `json:"reply_parameters,omitempty"`
+	AllowPaidBroadcast    *bool        `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID  *string      `json:"business_connection_id,omitempty"`
+	ChatID                any          `json:"chat_id"`
+	DirectMessagesTopicID *int64       `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification   *bool        `json:"disable_notification,omitempty"`
+	Media                 []InputMedia `json:"media"`
+	MessageEffectID       *string      `json:"message_effect_id,omitempty"`
+	MessageThreadID       *int64       `json:"message_thread_id,omitempty"`
+	ProtectContent        *bool        `json:"protect_content,omitempty"`
+	ReplyParameters       any          `json:"reply_parameters,omitempty"`
 }
 
 func (x SendMediaGroupParams) Params() Params {
@@ -9437,22 +10676,22 @@ func (x GeneratedClient) SendMediaGroup(ctx context.Context, params SendMediaGro
 }
 
 type SendMessageParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	Entities                   *[]any  `json:"entities,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	LinkPreviewOptions         any     `json:"link_preview_options,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ParseMode                  *string `json:"parse_mode,omitempty"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
-	Text                       string  `json:"text"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	Entities                   *[]any      `json:"entities,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	LinkPreviewOptions         any         `json:"link_preview_options,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ParseMode                  *string     `json:"parse_mode,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
+	Text                       string      `json:"text"`
 }
 
 func (x SendMessageParams) Params() Params {
@@ -9549,23 +10788,23 @@ func (x GeneratedClient) SendMessageDraft(ctx context.Context, params SendMessag
 }
 
 type SendPaidMediaParams struct {
-	AllowPaidBroadcast      *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID    *string `json:"business_connection_id,omitempty"`
-	Caption                 *string `json:"caption,omitempty"`
-	CaptionEntities         *[]any  `json:"caption_entities,omitempty"`
-	ChatID                  any     `json:"chat_id"`
-	DirectMessagesTopicID   *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification     *bool   `json:"disable_notification,omitempty"`
-	Media                   []any   `json:"media"`
-	MessageThreadID         *int64  `json:"message_thread_id,omitempty"`
-	ParseMode               *string `json:"parse_mode,omitempty"`
-	Payload                 *string `json:"payload,omitempty"`
-	ProtectContent          *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup             any     `json:"reply_markup,omitempty"`
-	ReplyParameters         any     `json:"reply_parameters,omitempty"`
-	ShowCaptionAboveMedia   *bool   `json:"show_caption_above_media,omitempty"`
-	StarCount               int64   `json:"star_count"`
-	SuggestedPostParameters any     `json:"suggested_post_parameters,omitempty"`
+	AllowPaidBroadcast      *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID    *string     `json:"business_connection_id,omitempty"`
+	Caption                 *string     `json:"caption,omitempty"`
+	CaptionEntities         *[]any      `json:"caption_entities,omitempty"`
+	ChatID                  any         `json:"chat_id"`
+	DirectMessagesTopicID   *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification     *bool       `json:"disable_notification,omitempty"`
+	Media                   []any       `json:"media"`
+	MessageThreadID         *int64      `json:"message_thread_id,omitempty"`
+	ParseMode               *string     `json:"parse_mode,omitempty"`
+	Payload                 *string     `json:"payload,omitempty"`
+	ProtectContent          *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup             ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters         any         `json:"reply_parameters,omitempty"`
+	ShowCaptionAboveMedia   *bool       `json:"show_caption_above_media,omitempty"`
+	StarCount               int64       `json:"star_count"`
+	SuggestedPostParameters any         `json:"suggested_post_parameters,omitempty"`
 }
 
 func (x SendPaidMediaParams) Params() Params {
@@ -9622,24 +10861,24 @@ func (x GeneratedClient) SendPaidMedia(ctx context.Context, params SendPaidMedia
 }
 
 type SendPhotoParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	Caption                    *string `json:"caption,omitempty"`
-	CaptionEntities            *[]any  `json:"caption_entities,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	HasSpoiler                 *bool   `json:"has_spoiler,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ParseMode                  *string `json:"parse_mode,omitempty"`
-	Photo                      any     `json:"photo"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	ShowCaptionAboveMedia      *bool   `json:"show_caption_above_media,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	Caption                    *string     `json:"caption,omitempty"`
+	CaptionEntities            *[]any      `json:"caption_entities,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	HasSpoiler                 *bool       `json:"has_spoiler,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ParseMode                  *string     `json:"parse_mode,omitempty"`
+	Photo                      any         `json:"photo"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	ShowCaptionAboveMedia      *bool       `json:"show_caption_above_media,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
 }
 
 func (x SendPhotoParams) Params() Params {
@@ -9703,40 +10942,40 @@ func (x GeneratedClient) SendPhoto(ctx context.Context, params SendPhotoParams) 
 }
 
 type SendPollParams struct {
-	AllowAddingOptions     *bool     `json:"allow_adding_options,omitempty"`
-	AllowPaidBroadcast     *bool     `json:"allow_paid_broadcast,omitempty"`
-	AllowsMultipleAnswers  *bool     `json:"allows_multiple_answers,omitempty"`
-	AllowsRevoting         *bool     `json:"allows_revoting,omitempty"`
-	BusinessConnectionID   *string   `json:"business_connection_id,omitempty"`
-	ChatID                 any       `json:"chat_id"`
-	CloseDate              *int64    `json:"close_date,omitempty"`
-	CorrectOptionIds       *[]int64  `json:"correct_option_ids,omitempty"`
-	CountryCodes           *[]string `json:"country_codes,omitempty"`
-	Description            *string   `json:"description,omitempty"`
-	DescriptionEntities    *[]any    `json:"description_entities,omitempty"`
-	DescriptionParseMode   *string   `json:"description_parse_mode,omitempty"`
-	DisableNotification    *bool     `json:"disable_notification,omitempty"`
-	Explanation            *string   `json:"explanation,omitempty"`
-	ExplanationEntities    *[]any    `json:"explanation_entities,omitempty"`
-	ExplanationMedia       any       `json:"explanation_media,omitempty"`
-	ExplanationParseMode   *string   `json:"explanation_parse_mode,omitempty"`
-	HideResultsUntilCloses *bool     `json:"hide_results_until_closes,omitempty"`
-	IsAnonymous            *bool     `json:"is_anonymous,omitempty"`
-	IsClosed               *bool     `json:"is_closed,omitempty"`
-	Media                  any       `json:"media,omitempty"`
-	MembersOnly            *bool     `json:"members_only,omitempty"`
-	MessageEffectID        *string   `json:"message_effect_id,omitempty"`
-	MessageThreadID        *int64    `json:"message_thread_id,omitempty"`
-	OpenPeriod             *int64    `json:"open_period,omitempty"`
-	Options                []any     `json:"options"`
-	ProtectContent         *bool     `json:"protect_content,omitempty"`
-	Question               string    `json:"question"`
-	QuestionEntities       *[]any    `json:"question_entities,omitempty"`
-	QuestionParseMode      *string   `json:"question_parse_mode,omitempty"`
-	ReplyMarkup            any       `json:"reply_markup,omitempty"`
-	ReplyParameters        any       `json:"reply_parameters,omitempty"`
-	ShuffleOptions         *bool     `json:"shuffle_options,omitempty"`
-	Type                   *string   `json:"type,omitempty"`
+	AllowAddingOptions     *bool       `json:"allow_adding_options,omitempty"`
+	AllowPaidBroadcast     *bool       `json:"allow_paid_broadcast,omitempty"`
+	AllowsMultipleAnswers  *bool       `json:"allows_multiple_answers,omitempty"`
+	AllowsRevoting         *bool       `json:"allows_revoting,omitempty"`
+	BusinessConnectionID   *string     `json:"business_connection_id,omitempty"`
+	ChatID                 any         `json:"chat_id"`
+	CloseDate              *int64      `json:"close_date,omitempty"`
+	CorrectOptionIds       *[]int64    `json:"correct_option_ids,omitempty"`
+	CountryCodes           *[]string   `json:"country_codes,omitempty"`
+	Description            *string     `json:"description,omitempty"`
+	DescriptionEntities    *[]any      `json:"description_entities,omitempty"`
+	DescriptionParseMode   *string     `json:"description_parse_mode,omitempty"`
+	DisableNotification    *bool       `json:"disable_notification,omitempty"`
+	Explanation            *string     `json:"explanation,omitempty"`
+	ExplanationEntities    *[]any      `json:"explanation_entities,omitempty"`
+	ExplanationMedia       any         `json:"explanation_media,omitempty"`
+	ExplanationParseMode   *string     `json:"explanation_parse_mode,omitempty"`
+	HideResultsUntilCloses *bool       `json:"hide_results_until_closes,omitempty"`
+	IsAnonymous            *bool       `json:"is_anonymous,omitempty"`
+	IsClosed               *bool       `json:"is_closed,omitempty"`
+	Media                  any         `json:"media,omitempty"`
+	MembersOnly            *bool       `json:"members_only,omitempty"`
+	MessageEffectID        *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID        *int64      `json:"message_thread_id,omitempty"`
+	OpenPeriod             *int64      `json:"open_period,omitempty"`
+	Options                []any       `json:"options"`
+	ProtectContent         *bool       `json:"protect_content,omitempty"`
+	Question               string      `json:"question"`
+	QuestionEntities       *[]any      `json:"question_entities,omitempty"`
+	QuestionParseMode      *string     `json:"question_parse_mode,omitempty"`
+	ReplyMarkup            ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters        any         `json:"reply_parameters,omitempty"`
+	ShuffleOptions         *bool       `json:"shuffle_options,omitempty"`
+	Type                   *string     `json:"type,omitempty"`
 }
 
 func (x SendPollParams) Params() Params {
@@ -9844,19 +11083,19 @@ func (x GeneratedClient) SendPoll(ctx context.Context, params SendPollParams) (R
 }
 
 type SendRichMessageParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	RichMessage                any     `json:"rich_message"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	RichMessage                any         `json:"rich_message"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
 }
 
 func (x SendRichMessageParams) Params() Params {
@@ -9934,20 +11173,20 @@ func (x GeneratedClient) SendRichMessageDraft(ctx context.Context, params SendRi
 }
 
 type SendSharedWidgetParams struct {
-	AllowPaidBroadcast    *bool   `json:"allow_paid_broadcast,omitempty"`
-	Caption               *string `json:"caption,omitempty"`
-	CaptionEntities       *[]any  `json:"caption_entities,omitempty"`
-	ChatData              *string `json:"chat_data,omitempty"`
-	ChatID                any     `json:"chat_id"`
-	DisableNotification   *bool   `json:"disable_notification,omitempty"`
-	MessageEffectID       *string `json:"message_effect_id,omitempty"`
-	MessageThreadID       *int64  `json:"message_thread_id,omitempty"`
-	ParseMode             *string `json:"parse_mode,omitempty"`
-	ProtectContent        *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup           any     `json:"reply_markup,omitempty"`
-	ReplyParameters       any     `json:"reply_parameters,omitempty"`
-	ShowCaptionAboveMedia *bool   `json:"show_caption_above_media,omitempty"`
-	WidgetID              string  `json:"widget_id"`
+	AllowPaidBroadcast    *bool       `json:"allow_paid_broadcast,omitempty"`
+	Caption               *string     `json:"caption,omitempty"`
+	CaptionEntities       *[]any      `json:"caption_entities,omitempty"`
+	ChatData              *string     `json:"chat_data,omitempty"`
+	ChatID                any         `json:"chat_id"`
+	DisableNotification   *bool       `json:"disable_notification,omitempty"`
+	MessageEffectID       *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID       *int64      `json:"message_thread_id,omitempty"`
+	ParseMode             *string     `json:"parse_mode,omitempty"`
+	ProtectContent        *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup           ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters       any         `json:"reply_parameters,omitempty"`
+	ShowCaptionAboveMedia *bool       `json:"show_caption_above_media,omitempty"`
+	WidgetID              string      `json:"widget_id"`
 }
 
 func (x SendSharedWidgetParams) Params() Params {
@@ -9997,20 +11236,20 @@ func (x GeneratedClient) SendSharedWidget(ctx context.Context, params SendShared
 }
 
 type SendStickerParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	Emoji                      *string `json:"emoji,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	Sticker                    any     `json:"sticker"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	Emoji                      *string     `json:"emoji,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	Sticker                    any         `json:"sticker"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
 }
 
 func (x SendStickerParams) Params() Params {
@@ -10062,26 +11301,26 @@ func (x GeneratedClient) SendSticker(ctx context.Context, params SendStickerPara
 }
 
 type SendVenueParams struct {
-	Address                    string  `json:"address"`
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	FoursquareID               *string `json:"foursquare_id,omitempty"`
-	FoursquareType             *string `json:"foursquare_type,omitempty"`
-	GooglePlaceID              *string `json:"google_place_id,omitempty"`
-	GooglePlaceType            *string `json:"google_place_type,omitempty"`
-	Latitude                   float64 `json:"latitude"`
-	Longitude                  float64 `json:"longitude"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
-	Title                      string  `json:"title"`
+	Address                    string      `json:"address"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	FoursquareID               *string     `json:"foursquare_id,omitempty"`
+	FoursquareType             *string     `json:"foursquare_type,omitempty"`
+	GooglePlaceID              *string     `json:"google_place_id,omitempty"`
+	GooglePlaceType            *string     `json:"google_place_type,omitempty"`
+	Latitude                   float64     `json:"latitude"`
+	Longitude                  float64     `json:"longitude"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
+	Title                      string      `json:"title"`
 }
 
 func (x SendVenueParams) Params() Params {
@@ -10145,31 +11384,31 @@ func (x GeneratedClient) SendVenue(ctx context.Context, params SendVenueParams) 
 }
 
 type SendVideoParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	Caption                    *string `json:"caption,omitempty"`
-	CaptionEntities            *[]any  `json:"caption_entities,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	Cover                      any     `json:"cover,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	Duration                   *int64  `json:"duration,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	HasSpoiler                 *bool   `json:"has_spoiler,omitempty"`
-	Height                     *int64  `json:"height,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ParseMode                  *string `json:"parse_mode,omitempty"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	ShowCaptionAboveMedia      *bool   `json:"show_caption_above_media,omitempty"`
-	StartTimestamp             *int64  `json:"start_timestamp,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
-	SupportsStreaming          *bool   `json:"supports_streaming,omitempty"`
-	Thumbnail                  any     `json:"thumbnail,omitempty"`
-	Video                      any     `json:"video"`
-	Width                      *int64  `json:"width,omitempty"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	Caption                    *string     `json:"caption,omitempty"`
+	CaptionEntities            *[]any      `json:"caption_entities,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	Cover                      any         `json:"cover,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	Duration                   *int64      `json:"duration,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	HasSpoiler                 *bool       `json:"has_spoiler,omitempty"`
+	Height                     *int64      `json:"height,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ParseMode                  *string     `json:"parse_mode,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	ShowCaptionAboveMedia      *bool       `json:"show_caption_above_media,omitempty"`
+	StartTimestamp             *int64      `json:"start_timestamp,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
+	SupportsStreaming          *bool       `json:"supports_streaming,omitempty"`
+	Thumbnail                  any         `json:"thumbnail,omitempty"`
+	Video                      any         `json:"video"`
+	Width                      *int64      `json:"width,omitempty"`
 }
 
 func (x SendVideoParams) Params() Params {
@@ -10254,22 +11493,22 @@ func (x GeneratedClient) SendVideo(ctx context.Context, params SendVideoParams) 
 }
 
 type SendVideoNoteParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	Duration                   *int64  `json:"duration,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	Length                     *int64  `json:"length,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
-	Thumbnail                  any     `json:"thumbnail,omitempty"`
-	VideoNote                  any     `json:"video_note"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	Duration                   *int64      `json:"duration,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	Length                     *int64      `json:"length,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
+	Thumbnail                  any         `json:"thumbnail,omitempty"`
+	VideoNote                  any         `json:"video_note"`
 }
 
 func (x SendVideoNoteParams) Params() Params {
@@ -10327,23 +11566,23 @@ func (x GeneratedClient) SendVideoNote(ctx context.Context, params SendVideoNote
 }
 
 type SendVoiceParams struct {
-	AllowPaidBroadcast         *bool   `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID       *string `json:"business_connection_id,omitempty"`
-	Caption                    *string `json:"caption,omitempty"`
-	CaptionEntities            *[]any  `json:"caption_entities,omitempty"`
-	ChatID                     any     `json:"chat_id,omitempty"`
-	DirectMessagesTopicID      *int64  `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification        *bool   `json:"disable_notification,omitempty"`
-	Duration                   *int64  `json:"duration,omitempty"`
-	EphemeralMessageParameters any     `json:"ephemeral_message_parameters,omitempty"`
-	MessageEffectID            *string `json:"message_effect_id,omitempty"`
-	MessageThreadID            *int64  `json:"message_thread_id,omitempty"`
-	ParseMode                  *string `json:"parse_mode,omitempty"`
-	ProtectContent             *bool   `json:"protect_content,omitempty"`
-	ReplyMarkup                any     `json:"reply_markup,omitempty"`
-	ReplyParameters            any     `json:"reply_parameters,omitempty"`
-	SuggestedPostParameters    any     `json:"suggested_post_parameters,omitempty"`
-	Voice                      any     `json:"voice"`
+	AllowPaidBroadcast         *bool       `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID       *string     `json:"business_connection_id,omitempty"`
+	Caption                    *string     `json:"caption,omitempty"`
+	CaptionEntities            *[]any      `json:"caption_entities,omitempty"`
+	ChatID                     any         `json:"chat_id,omitempty"`
+	DirectMessagesTopicID      *int64      `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification        *bool       `json:"disable_notification,omitempty"`
+	Duration                   *int64      `json:"duration,omitempty"`
+	EphemeralMessageParameters any         `json:"ephemeral_message_parameters,omitempty"`
+	MessageEffectID            *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID            *int64      `json:"message_thread_id,omitempty"`
+	ParseMode                  *string     `json:"parse_mode,omitempty"`
+	ProtectContent             *bool       `json:"protect_content,omitempty"`
+	ReplyMarkup                ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters            any         `json:"reply_parameters,omitempty"`
+	SuggestedPostParameters    any         `json:"suggested_post_parameters,omitempty"`
+	Voice                      any         `json:"voice"`
 }
 
 func (x SendVoiceParams) Params() Params {
@@ -10404,25 +11643,25 @@ func (x GeneratedClient) SendVoice(ctx context.Context, params SendVoiceParams) 
 }
 
 type SendWidgetParams struct {
-	AllowPaidBroadcast    *bool   `json:"allow_paid_broadcast,omitempty"`
-	AllowQueries          *bool   `json:"allow_queries,omitempty"`
-	Caption               *string `json:"caption,omitempty"`
-	CaptionEntities       *[]any  `json:"caption_entities,omitempty"`
-	ChatData              *string `json:"chat_data,omitempty"`
-	ChatID                any     `json:"chat_id"`
-	DisableNotification   *bool   `json:"disable_notification,omitempty"`
-	Height                *int64  `json:"height,omitempty"`
-	Html                  string  `json:"html"`
-	IsShared              *bool   `json:"is_shared,omitempty"`
-	MessageEffectID       *string `json:"message_effect_id,omitempty"`
-	MessageThreadID       *int64  `json:"message_thread_id,omitempty"`
-	ParseMode             *string `json:"parse_mode,omitempty"`
-	ProtectContent        *bool   `json:"protect_content,omitempty"`
-	PublicData            *string `json:"public_data,omitempty"`
-	ReplyMarkup           any     `json:"reply_markup,omitempty"`
-	ReplyParameters       any     `json:"reply_parameters,omitempty"`
-	ShowCaptionAboveMedia *bool   `json:"show_caption_above_media,omitempty"`
-	Width                 *int64  `json:"width,omitempty"`
+	AllowPaidBroadcast    *bool       `json:"allow_paid_broadcast,omitempty"`
+	AllowQueries          *bool       `json:"allow_queries,omitempty"`
+	Caption               *string     `json:"caption,omitempty"`
+	CaptionEntities       *[]any      `json:"caption_entities,omitempty"`
+	ChatData              *string     `json:"chat_data,omitempty"`
+	ChatID                any         `json:"chat_id"`
+	DisableNotification   *bool       `json:"disable_notification,omitempty"`
+	Height                *int64      `json:"height,omitempty"`
+	Html                  string      `json:"html"`
+	IsShared              *bool       `json:"is_shared,omitempty"`
+	MessageEffectID       *string     `json:"message_effect_id,omitempty"`
+	MessageThreadID       *int64      `json:"message_thread_id,omitempty"`
+	ParseMode             *string     `json:"parse_mode,omitempty"`
+	ProtectContent        *bool       `json:"protect_content,omitempty"`
+	PublicData            *string     `json:"public_data,omitempty"`
+	ReplyMarkup           ReplyMarkup `json:"reply_markup,omitempty"`
+	ReplyParameters       any         `json:"reply_parameters,omitempty"`
+	ShowCaptionAboveMedia *bool       `json:"show_caption_above_media,omitempty"`
+	Width                 *int64      `json:"width,omitempty"`
 }
 
 func (x SendWidgetParams) Params() Params {
@@ -10629,8 +11868,8 @@ func (x GeneratedClient) SetChatMemberTag(ctx context.Context, params SetChatMem
 }
 
 type SetChatMenuButtonParams struct {
-	ChatID     *int64 `json:"chat_id,omitempty"`
-	MenuButton any    `json:"menu_button,omitempty"`
+	ChatID     *int64     `json:"chat_id,omitempty"`
+	MenuButton MenuButton `json:"menu_button,omitempty"`
 }
 
 func (x SetChatMenuButtonParams) Params() Params {
@@ -10783,10 +12022,10 @@ func (x GeneratedClient) SetManagedBotAccessSettings(ctx context.Context, params
 }
 
 type SetMessageReactionParams struct {
-	ChatID    any    `json:"chat_id"`
-	IsBig     *bool  `json:"is_big,omitempty"`
-	MessageID int64  `json:"message_id"`
-	Reaction  *[]any `json:"reaction,omitempty"`
+	ChatID    any            `json:"chat_id"`
+	IsBig     *bool          `json:"is_big,omitempty"`
+	MessageID int64          `json:"message_id"`
+	Reaction  []ReactionType `json:"reaction,omitempty"`
 }
 
 func (x SetMessageReactionParams) Params() Params {
@@ -10797,7 +12036,7 @@ func (x SetMessageReactionParams) Params() Params {
 	}
 	result["message_id"] = x.MessageID
 	if x.Reaction != nil {
-		result["reaction"] = *x.Reaction
+		result["reaction"] = x.Reaction
 	}
 	return result
 }
@@ -10806,9 +12045,9 @@ func (x GeneratedClient) SetMessageReaction(ctx context.Context, params SetMessa
 }
 
 type SetMyCommandsParams struct {
-	Commands     []any   `json:"commands"`
-	LanguageCode *string `json:"language_code,omitempty"`
-	Scope        any     `json:"scope,omitempty"`
+	Commands     []any           `json:"commands"`
+	LanguageCode *string         `json:"language_code,omitempty"`
+	Scope        BotCommandScope `json:"scope,omitempty"`
 }
 
 func (x SetMyCommandsParams) Params() Params {
@@ -10987,8 +12226,8 @@ func (x GeneratedClient) SetMyShortDescription(ctx context.Context, params SetMy
 }
 
 type SetPassportDataErrorsParams struct {
-	Errors []any `json:"errors"`
-	UserID int64 `json:"user_id"`
+	Errors []PassportElementError `json:"errors"`
+	UserID int64                  `json:"user_id"`
 }
 
 func (x SetPassportDataErrorsParams) Params() Params {

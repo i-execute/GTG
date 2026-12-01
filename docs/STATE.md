@@ -1,5 +1,12 @@
 # Project state
 
+## Bot API union checkpoint 2.0
+
+- The Part 1 Bot API specification remains pinned to source digest `b967f6fb4d95a5598600361edac304b205c28b5e8d7cf2f0b8fc8cf51456cf30`; it was not refreshed to the separately reviewed newer official page.
+- The normalized catalog now adds only eleven reviewed common union pseudo-types. `ReplyMarkup`, `InputMedia`, `ChatMember`, `ReactionType`, `BotCommandScope`, `MenuButton`, `MessageOrigin`, `ChatBoostSource`, `PassportElementError`, `InlineQueryResult`, and `InputMessageContent` decode through generated tagged interfaces and lossless unknown alternatives.
+- Parser tests use a compressed frozen official HTML fixture and reject missing/invalid recognized table structures before a fetch can replace `spec.json`. No live variables were present; Bot API `getMe` is an opt-in integration scenario guarded by `GTG_LIVE=1`.
+
+
 ## Release preparation checkpoint
 
 - API stability, security review, unreleased v0.2.0 checklist/changelog, executable local-only example proof, and Linux/Windows/race/fuzz CI configuration are prepared.

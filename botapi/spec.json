@@ -409,6 +409,19 @@
       ]
     },
     {
+      "name": "BotCommandScope",
+      "fields": [],
+      "variants": [
+        "BotCommandScopeAllChatAdministrators",
+        "BotCommandScopeAllGroupChats",
+        "BotCommandScopeAllPrivateChats",
+        "BotCommandScopeChat",
+        "BotCommandScopeChatAdministrators",
+        "BotCommandScopeChatMember",
+        "BotCommandScopeDefault"
+      ]
+    },
+    {
       "name": "BotCommandScopeAllChatAdministrators",
       "fields": [
         {
@@ -1089,6 +1102,15 @@
       ]
     },
     {
+      "name": "ChatBoostSource",
+      "fields": [],
+      "variants": [
+        "ChatBoostSourceGiftCode",
+        "ChatBoostSourceGiveaway",
+        "ChatBoostSourcePremium"
+      ]
+    },
+    {
       "name": "ChatBoostSourceGiftCode",
       "fields": [
         {
@@ -1556,6 +1578,18 @@
           "type": "Location",
           "optional": false
         }
+      ]
+    },
+    {
+      "name": "ChatMember",
+      "fields": [],
+      "variants": [
+        "ChatMemberAdministrator",
+        "ChatMemberBanned",
+        "ChatMemberLeft",
+        "ChatMemberMember",
+        "ChatMemberOwner",
+        "ChatMemberRestricted"
       ]
     },
     {
@@ -3309,6 +3343,32 @@
       ]
     },
     {
+      "name": "InlineQueryResult",
+      "fields": [],
+      "variants": [
+        "InlineQueryResultArticle",
+        "InlineQueryResultAudio",
+        "InlineQueryResultCachedAudio",
+        "InlineQueryResultCachedDocument",
+        "InlineQueryResultCachedGif",
+        "InlineQueryResultCachedMpeg4Gif",
+        "InlineQueryResultCachedPhoto",
+        "InlineQueryResultCachedSticker",
+        "InlineQueryResultCachedVideo",
+        "InlineQueryResultCachedVoice",
+        "InlineQueryResultContact",
+        "InlineQueryResultDocument",
+        "InlineQueryResultGame",
+        "InlineQueryResultGif",
+        "InlineQueryResultLocation",
+        "InlineQueryResultMpeg4Gif",
+        "InlineQueryResultPhoto",
+        "InlineQueryResultVenue",
+        "InlineQueryResultVideo",
+        "InlineQueryResultVoice"
+      ]
+    },
+    {
       "name": "InlineQueryResultArticle",
       "fields": [
         {
@@ -4769,6 +4829,18 @@
       ]
     },
     {
+      "name": "InputMedia",
+      "fields": [],
+      "variants": [
+        "InputMediaAnimation",
+        "InputMediaAudio",
+        "InputMediaDocument",
+        "InputMediaLivePhoto",
+        "InputMediaPhoto",
+        "InputMediaVideo"
+      ]
+    },
+    {
       "name": "InputMediaAnimation",
       "fields": [
         {
@@ -5221,6 +5293,20 @@
           "type": "String",
           "optional": false
         }
+      ]
+    },
+    {
+      "name": "InputMessageContent",
+      "fields": [],
+      "variants": [
+        "InputContactMessageContent",
+        "InputInvoiceMessageContent",
+        "InputLocationMessageContent",
+        "InputRichMessageContent",
+        "InputSharedWidgetMessageContent",
+        "InputTextMessageContent",
+        "InputVenueMessageContent",
+        "InputWidgetMessageContent"
       ]
     },
     {
@@ -6624,6 +6710,15 @@
       ]
     },
     {
+      "name": "MenuButton",
+      "fields": [],
+      "variants": [
+        "MenuButtonCommands",
+        "MenuButtonDefault",
+        "MenuButtonWebApp"
+      ]
+    },
+    {
       "name": "MenuButtonCommands",
       "fields": [
         {
@@ -7374,6 +7469,16 @@
       ]
     },
     {
+      "name": "MessageOrigin",
+      "fields": [],
+      "variants": [
+        "MessageOriginChannel",
+        "MessageOriginChat",
+        "MessageOriginHiddenUser",
+        "MessageOriginUser"
+      ]
+    },
+    {
       "name": "MessageOriginChannel",
       "fields": [
         {
@@ -7831,6 +7936,21 @@
           "type": "Array of EncryptedPassportElement",
           "optional": false
         }
+      ]
+    },
+    {
+      "name": "PassportElementError",
+      "fields": [],
+      "variants": [
+        "PassportElementErrorDataField",
+        "PassportElementErrorFile",
+        "PassportElementErrorFiles",
+        "PassportElementErrorFrontSide",
+        "PassportElementErrorReverseSide",
+        "PassportElementErrorSelfie",
+        "PassportElementErrorTranslationFile",
+        "PassportElementErrorTranslationFiles",
+        "PassportElementErrorUnspecified"
       ]
     },
     {
@@ -8509,6 +8629,15 @@
       ]
     },
     {
+      "name": "ReactionType",
+      "fields": [],
+      "variants": [
+        "ReactionTypeCustomEmoji",
+        "ReactionTypeEmoji",
+        "ReactionTypePaid"
+      ]
+    },
+    {
       "name": "ReactionTypeCustomEmoji",
       "fields": [
         {
@@ -8631,6 +8760,16 @@
           "type": "Boolean",
           "optional": true
         }
+      ]
+    },
+    {
+      "name": "ReplyMarkup",
+      "fields": [],
+      "variants": [
+        "ForceReply",
+        "InlineKeyboardMarkup",
+        "ReplyKeyboardMarkup",
+        "ReplyKeyboardRemove"
       ]
     },
     {
