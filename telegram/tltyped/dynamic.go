@@ -94,6 +94,12 @@ func (x *Registry) fromDynamic(source any, target reflect.Type) (reflect.Value, 
 			return reflect.Value{}, ErrCodec
 		}
 		return reflect.ValueOf(value), nil
+	case reflect.TypeOf(false):
+		value, ok := source.(bool)
+		if !ok {
+			return reflect.Value{}, ErrCodec
+		}
+		return reflect.ValueOf(value), nil
 	case reflect.TypeOf(String{}):
 		value, ok := source.(string)
 		if !ok {
