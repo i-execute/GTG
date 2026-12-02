@@ -37,21 +37,22 @@ func main() {
 	output := flag.String("out", "internal/tlgen/registry_generated.go", "")
 	typesOutput := flag.String("types-out", "", "")
 	publicOutput := flag.String("public-out", "telegram/types_generated.go", "")
+	typedOutput := flag.String("typed-out", "telegram/typed", "")
 	flag.Parse()
 	if *layerFlag != "" {
-		if err := runLayerUpdate(*layerFlag, *lockPath, *output, *typesOutput, *publicOutput); err != nil {
+		if err := runLayerUpdate(*layerFlag, *lockPath, *output, *typesOutput, *publicOutput, *typedOutput); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
 		return
 	}
-	if err := generateWithPublic(*lockPath, *input, *output, *typesOutput, *publicOutput); err != nil {
+	if err := generateAll(*lockPath, *input, *output, *typesOutput, *publicOutput, *typedOutput); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 }
 
-func runLayerUpdate(target, lockPath, output, typesOutput, publicOutput string) error {
+func runLayerUpdate(target, lockPath, output, typesOutput, publicOutput, typedOutput string) error {
 	manifest, err := readLock(lockPath)
 	if err != nil {
 		return err
@@ -85,7 +86,21 @@ func runLayerUpdate(target, lockPath, output, typesOutput, publicOutput string) 
 	if err := writeUpdatedLock(lockPath, commit, layer, digests, names); err != nil {
 		return err
 	}
-	return generateWithPublic(lockPath, strings.Join(inputPaths, ","), output, typesOutput, publicOutput)
+	return generateAll(lockPath, strings.Join(inputPaths, ","), output, typesOutput, publicOutput, typedOutput)
+}
+
+func generateAll(lockPath, input, output, typesOutput, publicOutput, typedOutput string) error {
+	if err := generateWithPublic(lockPath, input, output, typesOutput, publicOutput); err != nil {
+		return err
+	}
+	if typedOutput == "" {
+		return nil
+	}
+	declarations, err := lockedDeclarations(lockPath, input)
+	if err != nil {
+		return err
+	}
+	return generateTypedPackages(declarations, typedOutput)
 }
 
 func generate(lockPath, input, output, typesOutput string) error {
@@ -171,6 +186,39 @@ func generateWithPublic(lockPath, input, output, typesOutput, publicOutput strin
 		return err
 	}
 	return os.WriteFile(publicOutput, formattedPublic, 0o644)
+}
+
+func lockedDeclarations(lockPath, input string) ([]tl.Declaration, error) {
+	manifest, err := readLock(lockPath)
+	if err != nil {
+		return nil, err
+	}
+	inputs, err := splitInputs(input, len(manifest.Schemas))
+	if err != nil {
+		return nil, err
+	}
+	result := make([]tl.Declaration, 0, 2048)
+	for index, item := range manifest.Schemas {
+		source, err := readSource(item.Source, inputs[index])
+		if err != nil {
+			return nil, err
+		}
+		digest := sha256.Sum256(source)
+		if hex.EncodeToString(digest[:]) != item.SHA256 {
+			clear(source)
+			return nil, fmt.Errorf("gtg: schema digest mismatch for %s", item.Name)
+		}
+		parsed, err := tlparse.Parse(source)
+		clear(source)
+		if err != nil {
+			return nil, err
+		}
+		result = append(result, parsed...)
+	}
+	if _, err := tl.Build(result); err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 func generatedTypesPath(output string) string {

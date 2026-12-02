@@ -75,6 +75,39 @@ func TestGenerateDeterministically(t *testing.T) {
 	}
 }
 
+func TestGenerateTypedPackagesDeterministically(t *testing.T) {
+	declarations := []tl.Declaration{
+		{Name: "node", Constructor: 0x01020304, Result: "Node", Fields: []tl.Field{{Name: "flags", Type: "#", Flag: -1}, {Name: "name", Type: "flags.0?string", Flag: 0}, {Name: "items", Type: "Vector<int>", Flag: -1}}},
+		{Name: "messages.getHistory", Constructor: 0x05060708, Result: "messages.Messages", Function: true, Fields: []tl.Field{{Name: "peer", Type: "InputPeer", Flag: -1}}},
+	}
+	first := filepath.Join(t.TempDir(), "typed")
+	second := filepath.Join(t.TempDir(), "typed")
+	if err := generateTypedPackages(declarations, first); err != nil {
+		t.Fatal(err)
+	}
+	if err := generateTypedPackages(declarations, second); err != nil {
+		t.Fatal(err)
+	}
+	left, err := os.ReadFile(filepath.Join(first, "registry_generated.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	right, err := os.ReadFile(filepath.Join(second, "registry_generated.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(left, right) || !bytes.Contains(left, []byte("func NewRegistry")) {
+		t.Fatal("non-deterministic typed registry")
+	}
+	group, err := os.ReadFile(filepath.Join(first, "base00", "types_generated.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(group, []byte("type ConstructorNode_01020304 struct")) || !bytes.Contains(group, []byte("core.String")) {
+		t.Fatal("typed declaration missing")
+	}
+}
+
 func TestGenerateRejectsModifiedInput(t *testing.T) {
 	directory := t.TempDir()
 	input := filepath.Join(directory, "schema.tl")
