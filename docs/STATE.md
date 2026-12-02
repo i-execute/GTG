@@ -1,5 +1,10 @@
 # Project state
 
+## Unified runtime checkpoint 2c
+
+- Added the context-first Bot API runtime client with explicit transport selection, functional options, sequential long polling, webhook handler/server lifecycle, owned offsets, command/callback/inline helpers, and no global state.
+- Added HTML and Markdown entity formatting for Bot API send calls. Local HTTP fakes cover polling, callback and inline answers, sending entities, and webhook shutdown.
+
 ## Unified runtime checkpoint 2b
 
 - Added a context-first router with deterministic group/priority dispatch and type, text, command, regexp, chat-ID, and user-ID filters.
