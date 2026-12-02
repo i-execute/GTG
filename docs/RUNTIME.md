@@ -29,3 +29,7 @@ The event model exposes Bot API and MTProto values with the same `Update`, `Mess
 `MTProtoAdapter` accepts an existing context-first MTProto caller, update state, and entity cache. It authorizes a bot only when the supplied caller exposes bot authorization, polls `updates.getDifference` through the existing updates engine, and converts supported MTProto message, callback, and inline update forms into the shared event model. Sending uses the same `Client.Send` method after the cache has a resolvable peer.
 
 Bot API callback and inline answer methods are intentionally unavailable on an MTProto transport and return `ErrTransport`. The adapter owns no credentials, session bytes, or global state.
+
+## Verification
+
+Runtime tests cover malformed polling and webhook input, duplicate update suppression, panic and timeout middleware, router cancellation and close behavior, concurrent dispatch without loss or duplicate handling, FSM concurrency, encrypted vault round trips, local Bot API fakes, MTProto difference dispatch, and bounded fuzzing of external Bot API update JSON.

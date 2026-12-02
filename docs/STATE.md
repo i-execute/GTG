@@ -1,5 +1,11 @@
 # Project state
 
+## Unified runtime checkpoint 2g
+
+- Added malformed-update and webhook failure tests, duplicate suppression coverage, high-concurrency router delivery coverage, lifecycle goleak checks, and an external Bot API update fuzz target.
+- A bounded single-worker runtime fuzz run completed without a crash or failure. It is malformed-input regression evidence, not an exhaustive protocol security claim.
+- Added an opt-in integration runtime Bot API lifecycle limited to one get-me, send, edit, and delete. No permitted live variables were observed, so it remains unverified live.
+
 ## Unified runtime checkpoint 2f
 
 - Added eight self-contained local examples: echo Bot API polling, inline answer, callback answer, file upload, MTProxy stream, synthetic user session, FSM, and webhook.

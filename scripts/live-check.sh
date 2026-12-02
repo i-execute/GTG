@@ -11,4 +11,4 @@ if [[ "${GTG_LIVE}" != "1" ]]; then
   printf 'live check skipped: GTG_LIVE must equal 1\n'
   exit 0
 fi
-go test -tags=integration -p 1 ./botapi ./core ./internal/bootstrap ./client -count=1
+go test -tags=integration -p 1 ./botapi ./runtime ./core ./internal/bootstrap ./client -count=1

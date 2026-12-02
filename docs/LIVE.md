@@ -26,6 +26,10 @@ Live verification is **not verified live** in this checkout. No permitted enviro
 | String-session user checks | Incomplete | No public string-session importer or bounded user-live runner exists in the recovered checkpoint. |
 | Unified Bot/MTProto router event | Incomplete | The recovered checkpoint has no unified runtime package. |
 
+## Runtime Bot API scenario
+
+`runtime.TestLiveBotAPILifecycle` is integration-tagged and requires `GTG_LIVE=1`, `GTG_BOT_TOKEN`, and `GTG_CHAT_ID`. It performs one `getMe`, one send, one edit, and one delete of its own fixed message, with a 45-second parent context and deferred deletion. It never logs tokens or chat identifiers. This scenario is **not verified live** in this checkout because permitted environment values were absent.
+
 ## Operational limits
 
 The existing MTProto message check targets only the supplied chat, attempts cleanup before and after its own fixed test messages, and has a 90-second parent context. The Bot API scenario is limited to a 30-second `getMe` request. The tests must not be used with a chat value that has not been explicitly selected by the operator. No constructor candidates were observed because this checkout did not run a live scenario.
