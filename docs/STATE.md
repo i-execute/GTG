@@ -1,5 +1,10 @@
 # Project state
 
+## Unified runtime checkpoint 2b
+
+- Added a context-first router with deterministic group/priority dispatch and type, text, command, regexp, chat-ID, and user-ID filters.
+- Added synchronous logging, panic recovery, timeout, and bounded-concurrency middleware. Router close/cancellation and no-goroutine-leak behavior have local coverage.
+
 ## Unified runtime checkpoint 2a
 
 - Added the `runtime` unified borrowed event model with explicit Bot API/MTProto transport identity, messages, callback queries, inline queries, users, chats, files, safe deep copies, and explicit release.
