@@ -1,5 +1,10 @@
 # Project state
 
+## Unified runtime checkpoint 2a
+
+- Added the `runtime` unified borrowed event model with explicit Bot API/MTProto transport identity, messages, callback queries, inline queries, users, chats, files, safe deep copies, and explicit release.
+- Bot API decoding validates the external JSON and keeps raw, text, callback-data, and nested-object byte slices borrowed from the supplied input. `docs/RUNTIME.md` defines the synchronous ownership boundary and safe-copy rule.
+
 ## Bot API union checkpoint 2.0
 
 - The Part 1 Bot API specification remains pinned to source digest `b967f6fb4d95a5598600361edac304b205c28b5e8d7cf2f0b8fc8cf51456cf30`; it was not refreshed to the separately reviewed newer official page.
