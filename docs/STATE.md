@@ -1,5 +1,10 @@
 # Project state
 
+## Unified runtime checkpoint 2d
+
+- Added a concurrent-safe dialogue FSM with explicit Bot API/MTProto chat-user keys, ordered guarded transitions, bounded copied data, lazy timeout reset, memory storage, and vault-backed records.
+- Vault-backed records are versioned and are preserved by the existing encrypted vault marshal/file APIs; FSM code neither handles credentials nor starts cleanup goroutines.
+
 ## Unified runtime checkpoint 2c
 
 - Added the context-first Bot API runtime client with explicit transport selection, functional options, sequential long polling, webhook handler/server lifecycle, owned offsets, command/callback/inline helpers, and no global state.

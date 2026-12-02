@@ -17,3 +17,9 @@ The event model exposes Bot API and MTProto values with the same `Update`, `Mess
 `NewClient` requires an explicit transport and router. A Bot API transport also requires an injected `botapi.Client`; it has no global mutable state. `Run` performs sequential long polling and advances its owned offset only after successful dispatch. `WebhookHandler` processes one borrowed request body synchronously, while `RunWebhook` owns a supplied listener until context cancellation and waits for the server to stop.
 
 `Command`, `OnCallback`, and `OnInlineQuery` register typed route shortcuts. `Send`, `AnswerCallback`, and `AnswerInline` are context-first Bot API helpers. `FormatHTML` converts the existing entity parser to Bot API entities; `FormatMarkdown` supports bold, italic, strike, spoiler, code, escaped characters, and text links with UTF-16 entity offsets.
+
+## Dialogue FSM
+
+`FSM` keys each dialogue by explicit transport, chat ID, and user ID. A transition runs under the FSM synchronization boundary, so data updates and state changes are atomic relative to other transitions. Dialogue data and returned values are copied. An expired dialogue is deleted lazily before `Get` or `Handle` returns it.
+
+`MemoryStore` is process-local. `VaultStore` stores versioned dialogue records in a supplied `vault.Vault`; persist that vault through its encrypted `Marshal`, `SaveFile`, or portable transfer APIs to retain encrypted dialogue records. The FSM does not receive credentials or perform I/O itself.
