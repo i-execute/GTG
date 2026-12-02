@@ -1,5 +1,10 @@
 # Project state
 
+## Unified runtime checkpoint 2f
+
+- Added eight self-contained local examples: echo Bot API polling, inline answer, callback answer, file upload, MTProxy stream, synthetic user session, FSM, and webhook.
+- Extended the existing CI example check to build and run every example against only local HTTP fakes or existing local protocol primitives.
+
 ## Unified runtime checkpoint 2e
 
 - Added an MTProto adapter over the existing context-first caller, `updates` difference engine, and entity cache. Its message, callback, and inline updates are translated into the common runtime model and dispatched through the same router.
