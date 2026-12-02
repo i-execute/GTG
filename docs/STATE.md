@@ -1,5 +1,10 @@
 # Project state
 
+## Unified runtime Part 2 completion
+
+- Checkpoints 2a through 2g are complete on local `next-r2`: borrowed shared events, router/middleware, Bot API client, FSM, MTProto adapter, local examples, and fault/concurrency/fuzz coverage.
+- Full serial tests, vet, assembly declaration vet, race tests, local examples, and CGO-disabled Linux/Windows amd64/arm64 builds passed on this host. Live execution remains unverified because permitted environment variables were absent.
+
 ## Unified runtime checkpoint 2g
 
 - Added malformed-update and webhook failure tests, duplicate suppression coverage, high-concurrency router delivery coverage, lifecycle goleak checks, and an external Bot API update fuzz target.
