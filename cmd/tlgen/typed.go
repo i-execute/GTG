@@ -145,6 +145,7 @@ func renderTypedRoot(groups []typedGroup) ([]byte, error) {
 	var out bytes.Buffer
 	out.WriteString("package typed\n\n")
 	out.WriteString("import (\n")
+	out.WriteString("\t\"github.com/i-execute/GTG/tl\"\n")
 	out.WriteString("\tcore \"github.com/i-execute/GTG/telegram/tltyped\"\n")
 	for _, group := range groups {
 		out.WriteString("\t")
@@ -166,7 +167,9 @@ func renderTypedRoot(groups []typedGroup) ([]byte, error) {
 		out.WriteString(group.Name)
 		out.WriteString(".Register(result); err != nil { return nil, err }\n")
 	}
-	out.WriteString("return result, nil\n}\n")
+	out.WriteString("return result, nil\n}\n\n")
+	out.WriteString("func EncodeDynamicCall(schema *tl.Schema, name string, fields map[string]any) ([]byte, error) { return schema.Encode(tl.Dynamic{Name:name, Fields:fields}) }\n\n")
+	out.WriteString("func DecodeDynamicCall(schema *tl.Schema, data []byte, borrowed bool) (tl.Dynamic, *tl.Unknown, error) { if borrowed { return schema.DecodeZeroCopy(data) }; return schema.Decode(data) }\n")
 	return out.Bytes(), nil
 }
 

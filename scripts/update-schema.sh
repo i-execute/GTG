@@ -39,6 +39,6 @@ with open("schema/telegram.lock.json", "w", encoding="utf-8") as handle:
     json.dump({"schema_revision": sys.argv[1], "layer": int(sys.argv[2]), "schemas": [{"name": "telegram_api", "source": "https://raw.githubusercontent.com/tdlib/td/" + sys.argv[1] + "/td/generate/scheme/telegram_api.tl", "sha256": sys.argv[3]}, {"name": "mtproto_api", "source": "https://raw.githubusercontent.com/tdlib/td/" + sys.argv[1] + "/td/generate/scheme/mtproto_api.tl", "sha256": sys.argv[4]}]}, handle, indent=2)
     handle.write("\n")
 PY
-go run ./cmd/tlgen -input "$first,$second" -out internal/tlgen/registry_generated.go -types-out internal/tlgen/types_generated.go -public-out telegram/types_generated.go
+go run ./cmd/tlgen -input "$first,$second" -out internal/tlgen/registry_generated.go -types-out internal/tlgen/types_generated.go -public-out telegram/types_generated.go -typed-out telegram/typed
 gofmt -w internal/tlgen telegram
-go test -p 1 ./tl ./internal/tlparse ./internal/tlgen ./telegram ./cmd/tlgen
+go test -p 1 ./tl ./internal/tlparse ./internal/tlgen ./telegram/... ./cmd/tlgen
