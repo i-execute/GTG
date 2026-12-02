@@ -23,3 +23,9 @@ The event model exposes Bot API and MTProto values with the same `Update`, `Mess
 `FSM` keys each dialogue by explicit transport, chat ID, and user ID. A transition runs under the FSM synchronization boundary, so data updates and state changes are atomic relative to other transitions. Dialogue data and returned values are copied. An expired dialogue is deleted lazily before `Get` or `Handle` returns it.
 
 `MemoryStore` is process-local. `VaultStore` stores versioned dialogue records in a supplied `vault.Vault`; persist that vault through its encrypted `Marshal`, `SaveFile`, or portable transfer APIs to retain encrypted dialogue records. The FSM does not receive credentials or perform I/O itself.
+
+## MTProto transport
+
+`MTProtoAdapter` accepts an existing context-first MTProto caller, update state, and entity cache. It authorizes a bot only when the supplied caller exposes bot authorization, polls `updates.getDifference` through the existing updates engine, and converts supported MTProto message, callback, and inline update forms into the shared event model. Sending uses the same `Client.Send` method after the cache has a resolvable peer.
+
+Bot API callback and inline answer methods are intentionally unavailable on an MTProto transport and return `ErrTransport`. The adapter owns no credentials, session bytes, or global state.

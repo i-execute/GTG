@@ -22,6 +22,7 @@ type ClientOption func(*clientConfig) error
 type clientConfig struct {
 	transport       Transport
 	bot             *botapi.Client
+	mtproto         MTProtoTransport
 	router          *Router
 	offset          int64
 	pollTimeout     time.Duration
@@ -62,6 +63,16 @@ func WithBotAPI(value *botapi.Client) ClientOption {
 			return ErrClient
 		}
 		config.bot = value
+		return nil
+	}
+}
+
+func WithMTProto(value MTProtoTransport) ClientOption {
+	return func(config *clientConfig) error {
+		if value == nil {
+			return ErrClient
+		}
+		config.mtproto = value
 		return nil
 	}
 }
@@ -131,6 +142,9 @@ func NewClient(options ...ClientOption) (*Client, error) {
 	if config.transport == TransportBotAPI && config.bot == nil {
 		return nil, ErrClient
 	}
+	if config.transport == TransportMTProto && config.mtproto == nil {
+		return nil, ErrClient
+	}
 	return &Client{config: config}, nil
 }
 
@@ -187,6 +201,8 @@ func (x *Client) Run(ctx context.Context) error {
 			return x.runWebhook(ctx, x.config.listener)
 		}
 		return x.runPolling(ctx)
+	case TransportMTProto:
+		return x.config.mtproto.Run(ctx, x.config.router.Dispatch)
 	default:
 		return ErrTransport
 	}
@@ -268,18 +284,37 @@ func (x *Client) OnInlineQuery(group, priority int, handler Handler, filters ...
 }
 
 func (x *Client) Send(ctx context.Context, chatID int64, text FormattedText) (botapi.Result, error) {
-	if x == nil || ctx == nil || x.config.transport != TransportBotAPI || x.config.bot == nil || chatID == 0 || text.Text == "" {
+	if x == nil || ctx == nil || chatID == 0 || text.Text == "" {
 		return botapi.Result{}, ErrClient
 	}
-	params := botapi.Params{"chat_id": chatID, "text": text.Text}
-	if len(text.Entities) != 0 {
-		params["entities"] = text.entityParams()
+	switch x.config.transport {
+	case TransportBotAPI:
+		if x.config.bot == nil {
+			return botapi.Result{}, ErrClient
+		}
+		params := botapi.Params{"chat_id": chatID, "text": text.Text}
+		if len(text.Entities) != 0 {
+			params["entities"] = text.entityParams()
+		}
+		return x.config.bot.Call(ctx, "sendMessage", params)
+	case TransportMTProto:
+		if x.config.mtproto == nil {
+			return botapi.Result{}, ErrClient
+		}
+		return botapi.Result{}, x.config.mtproto.Send(ctx, chatID, text)
+	default:
+		return botapi.Result{}, ErrTransport
 	}
-	return x.config.bot.Call(ctx, "sendMessage", params)
 }
 
 func (x *Client) AnswerCallback(ctx context.Context, identifier Bytes, text string, alert bool) (botapi.Result, error) {
-	if x == nil || ctx == nil || x.config.transport != TransportBotAPI || x.config.bot == nil || len(identifier) == 0 || len(text) > 200 {
+	if x == nil || ctx == nil || len(identifier) == 0 || len(text) > 200 {
+		return botapi.Result{}, ErrClient
+	}
+	if x.config.transport != TransportBotAPI {
+		return botapi.Result{}, ErrTransport
+	}
+	if x.config.bot == nil {
 		return botapi.Result{}, ErrClient
 	}
 	params := botapi.Params{"callback_query_id": identifier.String()}
@@ -293,7 +328,13 @@ func (x *Client) AnswerCallback(ctx context.Context, identifier Bytes, text stri
 }
 
 func (x *Client) AnswerInline(ctx context.Context, identifier Bytes, results []InlineResult, cache time.Duration) (botapi.Result, error) {
-	if x == nil || ctx == nil || x.config.transport != TransportBotAPI || x.config.bot == nil || len(identifier) == 0 || len(results) == 0 || len(results) > 50 || cache < 0 || cache > 24*time.Hour {
+	if x == nil || ctx == nil || len(identifier) == 0 || len(results) == 0 || len(results) > 50 || cache < 0 || cache > 24*time.Hour {
+		return botapi.Result{}, ErrClient
+	}
+	if x.config.transport != TransportBotAPI {
+		return botapi.Result{}, ErrTransport
+	}
+	if x.config.bot == nil {
 		return botapi.Result{}, ErrClient
 	}
 	values := make([]any, 0, len(results))

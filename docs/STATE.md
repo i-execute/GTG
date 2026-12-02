@@ -1,5 +1,10 @@
 # Project state
 
+## Unified runtime checkpoint 2e
+
+- Added an MTProto adapter over the existing context-first caller, `updates` difference engine, and entity cache. Its message, callback, and inline updates are translated into the common runtime model and dispatched through the same router.
+- The adapter supports explicit bot authorization when available and plain message send through cached peers. Bot-only callback and inline answer helpers reject MTProto with a clear transport error.
+
 ## Unified runtime checkpoint 2d
 
 - Added a concurrent-safe dialogue FSM with explicit Bot API/MTProto chat-user keys, ordered guarded transitions, bounded copied data, lazy timeout reset, memory storage, and vault-backed records.
