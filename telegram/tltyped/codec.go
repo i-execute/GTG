@@ -6,6 +6,7 @@ import (
 	"math"
 	"reflect"
 	"strings"
+	"sync"
 )
 
 var ErrCodec = errors.New("gtg typed TL: invalid value")
@@ -18,6 +19,11 @@ type Bytes []byte
 type String []byte
 type Int128 [16]byte
 type Int256 [32]byte
+
+type BufferPool struct {
+	size int
+	pool sync.Pool
+}
 
 type Limits struct {
 	MaxInput  int
@@ -80,6 +86,31 @@ type encoder struct {
 
 func DefaultLimits() Limits {
 	return Limits{MaxInput: 32 << 20, MaxBytes: 16 << 20, MaxVector: 1 << 20, MaxDepth: 64}
+}
+
+func NewBufferPool(size int) *BufferPool {
+	if size < 0 {
+		size = 0
+	}
+	return &BufferPool{size: size}
+}
+
+func (x *BufferPool) Get() []byte {
+	if x == nil {
+		return nil
+	}
+	if value, ok := x.pool.Get().([]byte); ok {
+		return value[:0]
+	}
+	return make([]byte, 0, x.size)
+}
+
+func (x *BufferPool) Put(value []byte) {
+	if x == nil || cap(value) < x.size || cap(value) > x.size*4+1 {
+		return
+	}
+	clear(value)
+	x.pool.Put(value[:0])
 }
 
 func NewRegistry(limits Limits) (*Registry, error) {

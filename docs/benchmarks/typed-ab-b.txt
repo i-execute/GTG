@@ -1,0 +1,35 @@
+goos: linux
+goarch: amd64
+pkg: github.com/i-execute/GTG/telegram/typed
+cpu: Intel(R) Xeon(R) Processor @ 2.60GHz
+                                        │ docs/benchmarks/typed-dynamic-b-normalized.txt │  docs/benchmarks/typed-typed-b.txt  │
+                                        │                     sec/op                     │   sec/op     vs base                │
+CodecBorrowed/Message/typed-2                                                1.846µ ± 2%   1.360µ ± 6%  -26.33% (p=0.000 n=20)
+CodecBorrowed/Updates/typed-2                                                402.8n ± 2%   323.7n ± 2%  -19.65% (p=0.000 n=20)
+CodecBorrowed/UpdatesDifference/typed-2                                      844.8n ± 4%   833.5n ± 3%        ~ (p=0.159 n=20)
+CodecBorrowed/MessagesHistory/typed-2                                        465.6n ± 6%   356.8n ± 4%  -23.38% (p=0.000 n=20)
+geomean                                                                      735.4n        601.5n       -18.21%
+
+                                        │ docs/benchmarks/typed-dynamic-b-normalized.txt │   docs/benchmarks/typed-typed-b.txt   │
+                                        │                      B/s                       │      B/s       vs base                │
+CodecBorrowed/Message/typed-2                                               22.73Mi ± 2%    30.86Mi ± 6%  +35.75% (p=0.000 n=20)
+CodecBorrowed/Updates/typed-2                                               85.23Mi ± 2%   106.08Mi ± 2%  +24.46% (p=0.000 n=20)
+CodecBorrowed/UpdatesDifference/typed-2                                     76.76Mi ± 3%    77.80Mi ± 3%        ~ (p=0.159 n=20)
+CodecBorrowed/MessagesHistory/typed-2                                       73.76Mi ± 6%    96.24Mi ± 4%  +30.48% (p=0.000 n=20)
+geomean                                                                     57.55Mi         70.36Mi       +22.26%
+
+                                        │ docs/benchmarks/typed-dynamic-b-normalized.txt │ docs/benchmarks/typed-typed-b.txt  │
+                                        │                      B/op                      │    B/op     vs base                │
+CodecBorrowed/Message/typed-2                                                2784.0 ± 0%   448.0 ± 0%  -83.91% (p=0.000 n=20)
+CodecBorrowed/Updates/typed-2                                                 408.0 ± 0%   152.0 ± 0%  -62.75% (p=0.000 n=20)
+CodecBorrowed/UpdatesDifference/typed-2                                       816.0 ± 0%   288.0 ± 0%  -64.71% (p=0.000 n=20)
+CodecBorrowed/MessagesHistory/typed-2                                         432.0 ± 0%   192.0 ± 0%  -55.56% (p=0.000 n=20)
+geomean                                                                       795.5        247.7       -68.86%
+
+                                        │ docs/benchmarks/typed-dynamic-b-normalized.txt │ docs/benchmarks/typed-typed-b.txt  │
+                                        │                   allocs/op                    │ allocs/op   vs base                │
+CodecBorrowed/Message/typed-2                                                 9.000 ± 0%   3.000 ± 0%  -66.67% (p=0.000 n=20)
+CodecBorrowed/Updates/typed-2                                                 5.000 ± 0%   4.000 ± 0%  -20.00% (p=0.000 n=20)
+CodecBorrowed/UpdatesDifference/typed-2                                      10.000 ± 0%   7.000 ± 0%  -30.00% (p=0.000 n=20)
+CodecBorrowed/MessagesHistory/typed-2                                         6.000 ± 0%   5.000 ± 0%  -16.67% (p=0.000 n=20)
+geomean                                                                       7.208        4.527       -37.20%

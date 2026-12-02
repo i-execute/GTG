@@ -108,6 +108,20 @@ func TestCodecBorrowedOwnedFlagsVectorsAndUnknown(t *testing.T) {
 	}
 }
 
+func TestBufferPool(t *testing.T) {
+	pool := NewBufferPool(32)
+	buffer := pool.Get()
+	if len(buffer) != 0 || cap(buffer) < 32 {
+		t.Fatalf("buffer len=%d cap=%d", len(buffer), cap(buffer))
+	}
+	buffer = append(buffer, 1, 2, 3)
+	pool.Put(buffer)
+	buffer = pool.Get()
+	if len(buffer) != 0 || cap(buffer) < 32 {
+		t.Fatalf("reused len=%d cap=%d", len(buffer), cap(buffer))
+	}
+}
+
 func TestCodecLimits(t *testing.T) {
 	registry := testRegistry(t, Limits{MaxInput: 128, MaxBytes: 2, MaxVector: 1, MaxDepth: 2})
 	text := String("hello")
