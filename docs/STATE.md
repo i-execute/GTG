@@ -5,7 +5,8 @@
 - Verified the GTG `next-r2` base at `9e9e326dff3c549e6d1b75ac01f2042037d4a800` and created local `next-r4`. GTG-bench is at its verified `next-r2` base `ef6b35649eee2fed2dd41a364e0d6051d996f149` on local `next-r4`.
 - Real baseline inspection confirms the Bot API generator/client, common runtime event/router/FSM, MTProto runtime adapter, eight local examples, partitioned reflect-based typed codec, and allocation-profile history are present. The root `gtg` public API, `client.CallTyped`, live command, and distribution binaries are absent.
 - Go 1.27.4 serial validation passed with `GOGC=20`: `go build -p 1 ./...`, `go vet -p 1 ./...`, `go test -p 1 ./... -count=1`, and `go test -race -p 1 ./... -count=1`. Measured peak resident memory was 626164 KiB for the serial build and 692252 KiB for race, below 2 GiB. The host has no `/usr/bin/time`; an isolated Python child-resource measurement was used for the package rows recorded in `docs/CODEC.md`.
-- CGO-disabled serial builds passed for Linux amd64/arm64 and Windows amd64/arm64. Step 1 resumes with the public context-first root API and typed MTProto call bridge; no live environment values were used.
+- CGO-disabled serial builds passed for Linux amd64/arm64 and Windows amd64/arm64. No live environment values were used.
+- Step 1.1 and 1.2 now add the root `gtg` API with context-first functional options and no global state, plus `client.CallTyped` backed by the generated typed registry. The root bot can construct typed authorization, self lookup, and send-message requests; a scripted typed caller verifies the concrete request types. `CallTyped` has local typed encode/decode coverage and shares the established encrypted exchange, initialization, and RPC-error paths. Bootstrap persistence, a wire fake, continuous recovery, edit/delete helpers, and live utility remain next.
 
 ## Unified runtime Part 2 completion
 

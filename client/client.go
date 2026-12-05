@@ -14,6 +14,7 @@ import (
 
 	"github.com/i-execute/GTG/internal/bootstrap"
 	"github.com/i-execute/GTG/internal/tlgen"
+	"github.com/i-execute/GTG/telegram/typed"
 	"github.com/i-execute/GTG/tl"
 )
 
@@ -59,6 +60,7 @@ type Client struct {
 	mu            sync.Mutex
 	session       *bootstrap.EncryptedSession
 	schema        *tl.Schema
+	typed         *typed.Registry
 	apiID         int
 	apiHash       []byte
 	deviceModel   string
@@ -76,7 +78,12 @@ func Dial(ctx context.Context, config Config) (*Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Client{session: session, schema: tlgen.Schema(), apiID: config.APIID, apiHash: append([]byte(nil), config.APIHash...), deviceModel: config.DeviceModel, systemVersion: config.SystemVersion, appVersion: config.AppVersion, language: config.Language}, nil
+	registry, err := typed.NewRegistry(typed.Limits{})
+	if err != nil {
+		_ = session.Close()
+		return nil, err
+	}
+	return &Client{session: session, schema: tlgen.Schema(), typed: registry, apiID: config.APIID, apiHash: append([]byte(nil), config.APIHash...), deviceModel: config.DeviceModel, systemVersion: config.SystemVersion, appVersion: config.AppVersion, language: config.Language}, nil
 }
 
 func (x *Client) Close() error {
@@ -272,7 +279,7 @@ func parseRPCError(code int, message string) error {
 			return result
 		}
 	}
-	for _, prefix := range []string{"PHONE_MIGRATE_", "NETWORK_MIGRATE_", "USER_MIGRATE_", "FILE_MIGRATE_"} {
+	for _, prefix := range []string{"PHONE_MIGRATE_", "NETWORK_MIGRATE_", "USER_MIGRATE_", "BOT_MIGRATE_", "FILE_MIGRATE_"} {
 		if strings.HasPrefix(message, prefix) {
 			result.MigrateDC, _ = strconv.Atoi(strings.TrimPrefix(message, prefix))
 			return result
