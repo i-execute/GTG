@@ -39,6 +39,23 @@ Default limits are 32 MiB input, 16 MiB bytes or strings, one million vector ele
 
 The full typed source is 2.9 MiB across 40 generated files. The `hot` direct constructor package is 28 KiB. Compiler measurements, method, and the complete table are in `docs/compiler-memory.md`; every measured target is below 2 GiB and no generated namespace is hidden behind a build tag.
 
+## Step 0 compiler-memory validation
+
+Go 1.27.4, `GOGC=20`, and `go build -a -p 1` were used for isolated package compilation. The host does not provide `/usr/bin/time`; each row is the maximum resident set reported for an otherwise fresh Python child-process measurement. The serial whole-module build peaked at 626164 KiB and the serial race suite at 692252 KiB. Every measured row is below the 2 GiB delivery limit.
+
+| Package | Peak resident memory (KiB) | Seconds |
+| --- | ---: | ---: |
+| `core` | 182080 | 15.464 |
+| `tl` | 179816 | 12.520 |
+| `botapi` | 280088 | 40.052 |
+| `runtime` | 624632 | 56.131 |
+| `client` | 639136 | 42.500 |
+| `telegram/tltyped` | 184308 | 11.996 |
+| `telegram/typed` | 181920 | 19.738 |
+| `telegram/typed/hot` | 183152 | 12.262 |
+
+Serial vet, ordinary tests, race tests, and CGO-disabled Linux/Windows amd64/arm64 builds passed in the same validation. This is a correctness and capacity gate, not optimization evidence.
+
 ## Performance evidence
 
 The retained A/B/A/B count-20 dynamic-versus-typed borrowed-decode results and `benchstat` reports are in `docs/benchmarks`. Typed throughput improves for the representative Message, Updates, and messages history cases. The generic reflection decoder reduces but does not eliminate allocations; the documented zero-allocation hot borrowed-path gate remains unmet.
