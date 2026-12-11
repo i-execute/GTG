@@ -12,6 +12,35 @@ layers on the fly. This is the first-class design principle of the project:
 `schema.BuildSchema`, `cmd/gtg schema fetch|diff|verify|use`, and the
 scheduled `schema-update` workflow all serve it.
 
+## Schema auto-refresh
+
+Every transport keeps its schema fresh on its own schedule, in a background
+routine that starts with the client and stops through its context (Close):
+
+- MTProto accounts refresh `api.tl`/layer through the same fetch, validate and
+  atomic-swap path used for manual loading (`schema.Loader.Apply`).
+- Bot API clients refresh the method/type catalog (`botapi.RefreshCatalog`)
+  and hot-swap it atomically; in-flight calls keep the snapshot they started
+  with.
+- A combined account (user session plus inline bot) refreshes both
+  independently, each on its own schedule.
+
+Schedules are standard 5-field cron expressions in `Europe/Amsterdam`
+(DST-aware):
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| `GTG_SCHEMA_REFRESH_MTPROTO_CRON` | MTProto schedule | `0 0 * * *` (00:00 daily) |
+| `GTG_SCHEMA_REFRESH_BOTAPI_CRON` | Bot API schedule | `0 0 * * *` (00:00 daily) |
+| `GTG_SCHEMA_REFRESH_DISABLE` | `1` disables all auto-refresh | off |
+
+An invalid or unverifiable schema response never replaces the active one: the
+client keeps the last accepted schema, logs a warning and tries again at the
+next scheduled run. In CI, `schema-refresh-mtproto` and `schema-refresh-botapi`
+run on an hourly tick gated to the `SCHEMA_REFRESH_INTERVAL_HOURS` repository
+variable (default 6 hours), validate the change with the full test suite and
+open a pull request with the refreshed builtin snapshot.
+
 ## Install
 
 ```sh

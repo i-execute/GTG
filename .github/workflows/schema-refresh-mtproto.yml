@@ -1,0 +1,75 @@
+name: schema-refresh-mtproto
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: schema-refresh-mtproto
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - id: gate
+        run: |
+          interval="${{ vars.SCHEMA_REFRESH_INTERVAL_HOURS }}"
+          interval=${interval:-6}
+          case "$interval" in
+            ''|*[!0-9]*) interval=6 ;;
+          esac
+          if [ "$interval" -lt 1 ]; then interval=6; fi
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            hour=$(date -u +%-H)
+            if [ $((hour % interval)) -ne 0 ]; then
+              run=false
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+      - if: steps.gate.outputs.run == 'true'
+        run: go run ./cmd/gtg schema fetch -cache "$RUNNER_TEMP/gtg-schema"
+      - if: steps.gate.outputs.run == 'true'
+        run: |
+          cp "$RUNNER_TEMP/gtg-schema/api.tl" schema/builtin_api.tl
+          cp "$RUNNER_TEMP/gtg-schema/mtproto.tl" schema/builtin_mtproto.tl
+          (cd schema && go generate .)
+      - if: steps.gate.outputs.run == 'true'
+        run: go test -p 1 ./... -count=1
+      - if: steps.gate.outputs.run == 'true'
+        run: go vet -p 1 ./...
+      - id: diff
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          if git diff --quiet -- schema/builtin_bundle.dat; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.run == 'true' && steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="schema-refresh-mtproto-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$branch"
+          git add schema/builtin_bundle.dat
+          layer=$(grep -m1 '^// LAYER ' schema/builtin_api.tl | awk '{print $3}')
+          git commit -m "schema: refresh embedded MTProto snapshot (layer ${layer})"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Schema refresh: embedded MTProto snapshot (layer ${layer})" \
+            --body "Scheduled MTProto schema refresh (GITHUB_TOKEN only). The builtin bundle is rebuilt and validated by the full test suite before this PR opens. Review the snapshot change before merging."
+        env:
+          GH_TOKEN: ${{ github.token }}

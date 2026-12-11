@@ -89,11 +89,13 @@ func NewManaged(config Config, dialer SessionDialer, resolver DCResolver, policy
 	}
 	x.lifetime, x.shutdown = context.WithCancel(context.Background())
 	x.snapshot.Store(builtinSnapshot())
+	startSchemaRefresh(x.lifetime, config, x)
 	return x, nil
 }
 
 func DialManaged(config Config, resolver DCResolver, policy RetryPolicy) (*Managed, error) {
 	return NewManaged(config, func(ctx context.Context, config Config) (RPCSession, error) {
+		config.skipSchemaRefresh = true
 		return Dial(ctx, config)
 	}, resolver, policy)
 }

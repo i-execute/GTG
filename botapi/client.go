@@ -18,6 +18,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 	"unicode/utf8"
 )
@@ -74,6 +75,9 @@ type Client struct {
 	methodPathPrefix string
 	filePathPrefix   string
 	mu               sync.Mutex
+	lifetime         context.Context
+	shutdown         context.CancelFunc
+	closed           atomic.Bool
 }
 
 func New(token string, options ...Option) (*Client, error) {
@@ -106,13 +110,26 @@ func New(token string, options ...Option) (*Client, error) {
 	if !strings.HasPrefix(filePrefix, "/") {
 		filePrefix = "/" + filePrefix
 	}
-	return &Client{
+	client := &Client{
 		token:            token,
 		value:            value,
 		baseURL:          baseCopy,
 		methodPathPrefix: methodPrefix + "/",
 		filePathPrefix:   filePrefix + "/",
-	}, nil
+	}
+	client.lifetime, client.shutdown = context.WithCancel(context.Background())
+	StartCatalogRefresh(client.lifetime, value.httpClient)
+	return client, nil
+}
+
+func (x *Client) Close() error {
+	if x == nil {
+		return ErrConfig
+	}
+	if x.closed.CompareAndSwap(false, true) && x.shutdown != nil {
+		x.shutdown()
+	}
+	return nil
 }
 
 func WithBaseURL(raw string) Option {

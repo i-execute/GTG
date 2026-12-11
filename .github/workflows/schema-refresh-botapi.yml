@@ -1,0 +1,68 @@
+name: schema-refresh-botapi
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: schema-refresh-botapi
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - id: gate
+        run: |
+          interval="${{ vars.SCHEMA_REFRESH_INTERVAL_HOURS }}"
+          interval=${interval:-6}
+          case "$interval" in
+            ''|*[!0-9]*) interval=6 ;;
+          esac
+          if [ "$interval" -lt 1 ]; then interval=6; fi
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            hour=$(date -u +%-H)
+            if [ $((hour % interval)) -ne 0 ]; then
+              run=false
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+      - if: steps.gate.outputs.run == 'true'
+        run: sh scripts/update-botapi.sh
+      - if: steps.gate.outputs.run == 'true'
+        run: go vet -p 1 ./...
+      - id: diff
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          if git diff --quiet -- botapi/spec.json botapi/catalog_generated.go botapi/botapi.lock.json botapi/source.html.gz; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.run == 'true' && steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="schema-refresh-botapi-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$branch"
+          git add botapi/spec.json botapi/catalog_generated.go botapi/botapi.lock.json botapi/source.html.gz
+          revision=$(python3 -c "import json;print(json.load(open('botapi/spec.json'))['revision'])")
+          git commit -m "botapi: refresh method catalog (${revision})"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Bot API catalog refresh: ${revision}" \
+            --body "Scheduled Bot API catalog refresh (GITHUB_TOKEN only). The generator, parser validation and the full test suite gate this PR. Review the catalog change before merging."
+        env:
+          GH_TOKEN: ${{ github.token }}

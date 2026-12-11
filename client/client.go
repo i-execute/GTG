@@ -56,6 +56,8 @@ type Config struct {
 	// SchemaLoader optionally applies a stateful schema.Loader during Dial.
 	// If both SchemaLoader and Schema are nil, the embedded schema is used.
 	SchemaLoader *schema.Loader
+
+	skipSchemaRefresh bool
 }
 
 type WSConfig struct {
@@ -154,6 +156,7 @@ func Dial(ctx context.Context, config Config) (*Client, error) {
 			return nil, err
 		}
 	}
+	startSchemaRefresh(client.lifetime, config, client)
 	return client, nil
 }
 
