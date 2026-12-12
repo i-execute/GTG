@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/i-execute/GTG/internal/botdocs"
 	"bytes"
 	"compress/gzip"
 	"encoding/json"
@@ -12,7 +13,7 @@ import (
 
 func TestParseAndRender(t *testing.T) {
 	input := []byte(`<html><body><h4><a name="revision"></a>Revision</h4><h4><a name="sampletype"></a>SampleType</h4><table><tr><th>Field</th><th>Type</th><th>Description</th></tr><tr><td>value</td><td>String</td><td>Optional.</td></tr></table><h4><a name="sampleMethod"></a>sampleMethod</h4><table><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr><tr><td>item</td><td>Integer</td><td>Yes</td><td>Required.</td></tr></table></body></html>`)
-	spec, err := parse(input)
+	spec, err := botdocs.Parse(input)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,7 +45,7 @@ func TestFrozenOfficialHTML(t *testing.T) {
 	if err != nil || closeErr != nil {
 		t.Fatal(err)
 	}
-	spec, err := parse(body)
+	spec, err := botdocs.Parse(body)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,7 +68,7 @@ func TestParseRejectsStructuralMutations(t *testing.T) {
 		bytes.Replace(base, []byte("<th>Required</th>"), nil, 1),
 		bytes.Replace(base, []byte("<td>item</td>"), []byte("<td></td>"), 1),
 	} {
-		if _, err := parse(mutation); err == nil {
+		if _, err := botdocs.Parse(mutation); err == nil {
 			t.Fatal("parse accepted structural mutation")
 		}
 	}
@@ -101,7 +102,7 @@ func TestLockedCatalog(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var spec specification
+	var spec botdocs.Spec
 	if err := json.Unmarshal(data, &spec); err != nil {
 		t.Fatal(err)
 	}

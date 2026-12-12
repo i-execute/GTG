@@ -168,3 +168,6 @@ vault/fuzz_test.go
 vault/vault_test.go
 views/constructors_test.go
 views/views_test.go
+botapi/refresh_test.go
+client/refresh_test.go
+internal/sched/sched_test.go
