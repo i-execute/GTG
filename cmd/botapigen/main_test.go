@@ -1,10 +1,10 @@
 package main
 
 import (
-	"github.com/i-execute/GTG/internal/botdocs"
 	"bytes"
 	"compress/gzip"
 	"encoding/json"
+	"github.com/i-execute/GTG/internal/botdocs"
 	"io"
 	"os"
 	"path/filepath"
