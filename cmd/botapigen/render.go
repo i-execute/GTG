@@ -76,6 +76,22 @@ func unionSpecs(spec specification) []unionSpec {
 			result = append(result, unionSpec{Name: value.Name, Variants: append([]string(nil), value.Variants...)})
 		}
 	}
+	synthetic := []unionSpec{
+		{Name: "ReplyMarkup", Variants: []string{"ForceReply", "InlineKeyboardMarkup", "ReplyKeyboardMarkup", "ReplyKeyboardRemove"}},
+		{Name: "InputMedia", Variants: []string{"InputMediaAnimation", "InputMediaAudio", "InputMediaDocument", "InputMediaPhoto", "InputMediaVideo", "InputMediaVoiceNote"}},
+	}
+	for _, value := range synthetic {
+		known := false
+		for _, existing := range result {
+			if existing.Name == value.Name {
+				known = true
+				break
+			}
+		}
+		if !known {
+			result = append(result, value)
+		}
+	}
 	sort.Slice(result, func(i, j int) bool { return result[i].Name < result[j].Name })
 	return result
 }
