@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 )
 
-const GeneratedSchemaDigest = "b967f6fb4d95a5598600361edac304b205c28b5e8d7cf2f0b8fc8cf51456cf30"
+const GeneratedSchemaDigest = "28c6b1296b82adeb3b7e9bc49bfe1e1773abb1e997dc1af479b081db62bad41d"
 
 const GeneratedSchemaRevision = "November 22, 2026"
 
@@ -81,18 +81,18 @@ type BackgroundTypeChatTheme struct {
 }
 
 type BackgroundTypeFill struct {
-	DarkThemeDimming int64           `json:"dark_theme_dimming"`
-	Fill             json.RawMessage `json:"fill"`
-	Type             string          `json:"type"`
+	DarkThemeDimming int64          `json:"dark_theme_dimming"`
+	Fill             BackgroundFill `json:"fill"`
+	Type             string         `json:"type"`
 }
 
 type BackgroundTypePattern struct {
-	Document   Document        `json:"document"`
-	Fill       json.RawMessage `json:"fill"`
-	Intensity  int64           `json:"intensity"`
-	IsInverted *bool           `json:"is_inverted,omitempty"`
-	IsMoving   *bool           `json:"is_moving,omitempty"`
-	Type       string          `json:"type"`
+	Document   Document       `json:"document"`
+	Fill       BackgroundFill `json:"fill"`
+	Intensity  int64          `json:"intensity"`
+	IsInverted *bool          `json:"is_inverted,omitempty"`
+	IsMoving   *bool          `json:"is_moving,omitempty"`
+	Type       string         `json:"type"`
 }
 
 type BackgroundTypeWallpaper struct {
@@ -245,13 +245,13 @@ type BusinessOpeningHoursInterval struct {
 }
 
 type CallbackQuery struct {
-	ChatInstance    string          `json:"chat_instance"`
-	Data            *string         `json:"data,omitempty"`
-	From            User            `json:"from"`
-	GameShortName   *string         `json:"game_short_name,omitempty"`
-	ID              string          `json:"id"`
-	InlineMessageID *string         `json:"inline_message_id,omitempty"`
-	Message         json.RawMessage `json:"message,omitempty"`
+	ChatInstance    string                   `json:"chat_instance"`
+	Data            *string                  `json:"data,omitempty"`
+	From            User                     `json:"from"`
+	GameShortName   *string                  `json:"game_short_name,omitempty"`
+	ID              string                   `json:"id"`
+	InlineMessageID *string                  `json:"inline_message_id,omitempty"`
+	Message         MaybeInaccessibleMessage `json:"message,omitempty"`
 }
 
 type Chat struct {
@@ -287,7 +287,7 @@ type ChatAdministratorRights struct {
 }
 
 type ChatBackground struct {
-	Type json.RawMessage `json:"type"`
+	Type BackgroundType `json:"type"`
 }
 
 type ChatBoost struct {
@@ -378,7 +378,7 @@ type ChatFullInfo struct {
 	ProfileAccentColorID               *int64                `json:"profile_accent_color_id,omitempty"`
 	ProfileBackgroundCustomEmojiID     *string               `json:"profile_background_custom_emoji_id,omitempty"`
 	Rating                             *UserRating           `json:"rating,omitempty"`
-	ShareTheme                         json.RawMessage       `json:"share_theme,omitempty"`
+	ShareTheme                         ChatShareTheme        `json:"share_theme,omitempty"`
 	SlowModeDelay                      *int64                `json:"slow_mode_delay,omitempty"`
 	StickerSetName                     *string               `json:"sticker_set_name,omitempty"`
 	Title                              *string               `json:"title,omitempty"`
@@ -548,9 +548,9 @@ type ChatShareThemeBackdrops struct {
 }
 
 type ChatShareThemeEmoji struct {
-	BackgroundBackdropID *int64            `json:"background_backdrop_id,omitempty"`
-	Emojis               []json.RawMessage `json:"emojis"`
-	Type                 string            `json:"type"`
+	BackgroundBackdropID *int64      `json:"background_backdrop_id,omitempty"`
+	Emojis               []EmojiType `json:"emojis"`
+	Type                 string      `json:"type"`
 }
 
 type ChatShareThemeUniqueGift struct {
@@ -1359,10 +1359,10 @@ type InputPaidMediaVideo struct {
 }
 
 type InputPollOption struct {
-	Media         json.RawMessage  `json:"media,omitempty"`
-	Text          string           `json:"text"`
-	TextEntities  *[]MessageEntity `json:"text_entities,omitempty"`
-	TextParseMode *string          `json:"text_parse_mode,omitempty"`
+	Media         InputPollOptionMedia `json:"media,omitempty"`
+	Text          string               `json:"text"`
+	TextEntities  *[]MessageEntity     `json:"text_entities,omitempty"`
+	TextParseMode *string              `json:"text_parse_mode,omitempty"`
 }
 
 type InputProfilePhotoAnimated struct {
@@ -1394,9 +1394,9 @@ type InputRichBlockAudio struct {
 }
 
 type InputRichBlockBlockQuotation struct {
-	Blocks []json.RawMessage `json:"blocks"`
-	Credit json.RawMessage   `json:"credit,omitempty"`
-	Type   string            `json:"type"`
+	Blocks []InputRichBlock `json:"blocks"`
+	Credit RichText         `json:"credit,omitempty"`
+	Type   string           `json:"type"`
 }
 
 type InputRichBlockButtons struct {
@@ -1406,16 +1406,16 @@ type InputRichBlockButtons struct {
 }
 
 type InputRichBlockCollage struct {
-	Blocks  []json.RawMessage `json:"blocks"`
+	Blocks  []InputRichBlock  `json:"blocks"`
 	Caption *RichBlockCaption `json:"caption,omitempty"`
 	Type    string            `json:"type"`
 }
 
 type InputRichBlockDetails struct {
-	Blocks  []json.RawMessage `json:"blocks"`
-	IsOpen  *bool             `json:"is_open,omitempty"`
-	Summary json.RawMessage   `json:"summary"`
-	Type    string            `json:"type"`
+	Blocks  []InputRichBlock `json:"blocks"`
+	IsOpen  *bool            `json:"is_open,omitempty"`
+	Summary RichText         `json:"summary"`
+	Type    string           `json:"type"`
 }
 
 type InputRichBlockDivider struct {
@@ -1429,14 +1429,14 @@ type InputRichBlockDocument struct {
 }
 
 type InputRichBlockExpandableBlockQuotation struct {
-	Blocks []json.RawMessage `json:"blocks"`
-	Credit json.RawMessage   `json:"credit,omitempty"`
-	Type   string            `json:"type"`
+	Blocks []InputRichBlock `json:"blocks"`
+	Credit RichText         `json:"credit,omitempty"`
+	Type   string           `json:"type"`
 }
 
 type InputRichBlockFooter struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type InputRichBlockList struct {
@@ -1445,11 +1445,11 @@ type InputRichBlockList struct {
 }
 
 type InputRichBlockListItem struct {
-	Blocks      []json.RawMessage `json:"blocks"`
-	HasCheckbox *bool             `json:"has_checkbox,omitempty"`
-	IsChecked   *bool             `json:"is_checked,omitempty"`
-	Type        *string           `json:"type,omitempty"`
-	Value       *int64            `json:"value,omitempty"`
+	Blocks      []InputRichBlock `json:"blocks"`
+	HasCheckbox *bool            `json:"has_checkbox,omitempty"`
+	IsChecked   *bool            `json:"is_checked,omitempty"`
+	Type        *string          `json:"type,omitempty"`
+	Value       *int64           `json:"value,omitempty"`
 }
 
 type InputRichBlockMap struct {
@@ -1467,8 +1467,8 @@ type InputRichBlockMathematicalExpression struct {
 }
 
 type InputRichBlockParagraph struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type InputRichBlockPhoto struct {
@@ -1478,31 +1478,31 @@ type InputRichBlockPhoto struct {
 }
 
 type InputRichBlockPreformatted struct {
-	Language *string         `json:"language,omitempty"`
-	Text     json.RawMessage `json:"text"`
-	Type     string          `json:"type"`
+	Language *string  `json:"language,omitempty"`
+	Text     RichText `json:"text"`
+	Type     string   `json:"type"`
 }
 
 type InputRichBlockPullQuotation struct {
-	Credit json.RawMessage `json:"credit,omitempty"`
-	Text   json.RawMessage `json:"text"`
-	Type   string          `json:"type"`
+	Credit RichText `json:"credit,omitempty"`
+	Text   RichText `json:"text"`
+	Type   string   `json:"type"`
 }
 
 type InputRichBlockSectionHeading struct {
-	Size int64           `json:"size"`
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Size int64    `json:"size"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type InputRichBlockSlideshow struct {
-	Blocks  []json.RawMessage `json:"blocks"`
+	Blocks  []InputRichBlock  `json:"blocks"`
 	Caption *RichBlockCaption `json:"caption,omitempty"`
 	Type    string            `json:"type"`
 }
 
 type InputRichBlockTable struct {
-	Caption    json.RawMessage        `json:"caption,omitempty"`
+	Caption    RichText               `json:"caption,omitempty"`
 	Cells      [][]RichBlockTableCell `json:"cells"`
 	IsBordered *bool                  `json:"is_bordered,omitempty"`
 	IsCompact  *bool                  `json:"is_compact,omitempty"`
@@ -1511,8 +1511,8 @@ type InputRichBlockTable struct {
 }
 
 type InputRichBlockThinking struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type InputRichBlockVideo struct {
@@ -1528,7 +1528,7 @@ type InputRichBlockVoiceNote struct {
 }
 
 type InputRichMessage struct {
-	Blocks              *[]json.RawMessage       `json:"blocks,omitempty"`
+	Blocks              []InputRichBlock         `json:"blocks,omitempty"`
 	Html                *string                  `json:"html,omitempty"`
 	IsRtl               *bool                    `json:"is_rtl,omitempty"`
 	Markdown            *string                  `json:"markdown,omitempty"`
@@ -1822,7 +1822,7 @@ type Message struct {
 	PaidStarCount                 *int64                         `json:"paid_star_count,omitempty"`
 	PassportData                  *PassportData                  `json:"passport_data,omitempty"`
 	Photo                         *[]PhotoSize                   `json:"photo,omitempty"`
-	PinnedMessage                 json.RawMessage                `json:"pinned_message,omitempty"`
+	PinnedMessage                 MaybeInaccessibleMessage       `json:"pinned_message,omitempty"`
 	Poll                          *Poll                          `json:"poll,omitempty"`
 	PollOptionAdded               *PollOptionAdded               `json:"poll_option_added,omitempty"`
 	PollOptionDeleted             *PollOptionDeleted             `json:"poll_option_deleted,omitempty"`
@@ -1977,14 +1977,14 @@ type OwnedGiftUnique struct {
 }
 
 type OwnedGifts struct {
-	Gifts      []json.RawMessage `json:"gifts"`
-	NextOffset *string           `json:"next_offset,omitempty"`
-	TotalCount int64             `json:"total_count"`
+	Gifts      []OwnedGift `json:"gifts"`
+	NextOffset *string     `json:"next_offset,omitempty"`
+	TotalCount int64       `json:"total_count"`
 }
 
 type PaidMediaInfo struct {
-	PaidMedia []json.RawMessage `json:"paid_media"`
-	StarCount int64             `json:"star_count"`
+	PaidMedia []PaidMedia `json:"paid_media"`
+	StarCount int64       `json:"star_count"`
 }
 
 type PaidMediaLivePhoto struct {
@@ -2159,17 +2159,17 @@ type PollOption struct {
 }
 
 type PollOptionAdded struct {
-	OptionPersistentID string           `json:"option_persistent_id"`
-	OptionText         string           `json:"option_text"`
-	OptionTextEntities *[]MessageEntity `json:"option_text_entities,omitempty"`
-	PollMessage        json.RawMessage  `json:"poll_message,omitempty"`
+	OptionPersistentID string                   `json:"option_persistent_id"`
+	OptionText         string                   `json:"option_text"`
+	OptionTextEntities *[]MessageEntity         `json:"option_text_entities,omitempty"`
+	PollMessage        MaybeInaccessibleMessage `json:"poll_message,omitempty"`
 }
 
 type PollOptionDeleted struct {
-	OptionPersistentID string           `json:"option_persistent_id"`
-	OptionText         string           `json:"option_text"`
-	OptionTextEntities *[]MessageEntity `json:"option_text_entities,omitempty"`
-	PollMessage        json.RawMessage  `json:"poll_message,omitempty"`
+	OptionPersistentID string                   `json:"option_persistent_id"`
+	OptionText         string                   `json:"option_text"`
+	OptionTextEntities *[]MessageEntity         `json:"option_text_entities,omitempty"`
+	PollMessage        MaybeInaccessibleMessage `json:"poll_message,omitempty"`
 }
 
 type PreCheckoutQuery struct {
@@ -2240,17 +2240,17 @@ type ReplyKeyboardRemove struct {
 }
 
 type ReplyParameters struct {
-	AllowSendingWithoutReply *bool              `json:"allow_sending_without_reply,omitempty"`
-	ChatID                   json.RawMessage    `json:"chat_id,omitempty"`
-	ChecklistTaskID          *int64             `json:"checklist_task_id,omitempty"`
-	EphemeralMessageID       *int64             `json:"ephemeral_message_id,omitempty"`
-	MessageID                *int64             `json:"message_id,omitempty"`
-	PollOptionID             *string            `json:"poll_option_id,omitempty"`
-	Quote                    *string            `json:"quote,omitempty"`
-	QuoteEntities            *[]MessageEntity   `json:"quote_entities,omitempty"`
-	QuoteParseMode           *string            `json:"quote_parse_mode,omitempty"`
-	QuotePosition            *int64             `json:"quote_position,omitempty"`
-	QuoteRichTexts           *[]json.RawMessage `json:"quote_rich_texts,omitempty"`
+	AllowSendingWithoutReply *bool            `json:"allow_sending_without_reply,omitempty"`
+	ChatID                   json.RawMessage  `json:"chat_id,omitempty"`
+	ChecklistTaskID          *int64           `json:"checklist_task_id,omitempty"`
+	EphemeralMessageID       *int64           `json:"ephemeral_message_id,omitempty"`
+	MessageID                *int64           `json:"message_id,omitempty"`
+	PollOptionID             *string          `json:"poll_option_id,omitempty"`
+	Quote                    *string          `json:"quote,omitempty"`
+	QuoteEntities            *[]MessageEntity `json:"quote_entities,omitempty"`
+	QuoteParseMode           *string          `json:"quote_parse_mode,omitempty"`
+	QuotePosition            *int64           `json:"quote_position,omitempty"`
+	QuoteRichTexts           []RichText       `json:"quote_rich_texts,omitempty"`
 }
 
 type ResponseParameters struct {
@@ -2291,9 +2291,9 @@ type RichBlockAudio struct {
 }
 
 type RichBlockBlockQuotation struct {
-	Blocks []json.RawMessage `json:"blocks"`
-	Credit json.RawMessage   `json:"credit,omitempty"`
-	Type   string            `json:"type"`
+	Blocks []RichBlock `json:"blocks"`
+	Credit RichText    `json:"credit,omitempty"`
+	Type   string      `json:"type"`
 }
 
 type RichBlockButtons struct {
@@ -2303,21 +2303,21 @@ type RichBlockButtons struct {
 }
 
 type RichBlockCaption struct {
-	Credit json.RawMessage `json:"credit,omitempty"`
-	Text   json.RawMessage `json:"text"`
+	Credit RichText `json:"credit,omitempty"`
+	Text   RichText `json:"text"`
 }
 
 type RichBlockCollage struct {
-	Blocks  []json.RawMessage `json:"blocks"`
+	Blocks  []RichBlock       `json:"blocks"`
 	Caption *RichBlockCaption `json:"caption,omitempty"`
 	Type    string            `json:"type"`
 }
 
 type RichBlockDetails struct {
-	Blocks  []json.RawMessage `json:"blocks"`
-	IsOpen  *bool             `json:"is_open,omitempty"`
-	Summary json.RawMessage   `json:"summary"`
-	Type    string            `json:"type"`
+	Blocks  []RichBlock `json:"blocks"`
+	IsOpen  *bool       `json:"is_open,omitempty"`
+	Summary RichText    `json:"summary"`
+	Type    string      `json:"type"`
 }
 
 type RichBlockDivider struct {
@@ -2331,14 +2331,14 @@ type RichBlockDocument struct {
 }
 
 type RichBlockExpandableBlockQuotation struct {
-	Blocks []json.RawMessage `json:"blocks"`
-	Credit json.RawMessage   `json:"credit,omitempty"`
-	Type   string            `json:"type"`
+	Blocks []RichBlock `json:"blocks"`
+	Credit RichText    `json:"credit,omitempty"`
+	Type   string      `json:"type"`
 }
 
 type RichBlockFooter struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichBlockList struct {
@@ -2347,12 +2347,12 @@ type RichBlockList struct {
 }
 
 type RichBlockListItem struct {
-	Blocks      []json.RawMessage `json:"blocks"`
-	HasCheckbox *bool             `json:"has_checkbox,omitempty"`
-	IsChecked   *bool             `json:"is_checked,omitempty"`
-	Label       string            `json:"label"`
-	Type        *string           `json:"type,omitempty"`
-	Value       *int64            `json:"value,omitempty"`
+	Blocks      []RichBlock `json:"blocks"`
+	HasCheckbox *bool       `json:"has_checkbox,omitempty"`
+	IsChecked   *bool       `json:"is_checked,omitempty"`
+	Label       string      `json:"label"`
+	Type        *string     `json:"type,omitempty"`
+	Value       *int64      `json:"value,omitempty"`
 }
 
 type RichBlockMap struct {
@@ -2370,8 +2370,8 @@ type RichBlockMathematicalExpression struct {
 }
 
 type RichBlockParagraph struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichBlockPhoto struct {
@@ -2382,31 +2382,31 @@ type RichBlockPhoto struct {
 }
 
 type RichBlockPreformatted struct {
-	Language *string         `json:"language,omitempty"`
-	Text     json.RawMessage `json:"text"`
-	Type     string          `json:"type"`
+	Language *string  `json:"language,omitempty"`
+	Text     RichText `json:"text"`
+	Type     string   `json:"type"`
 }
 
 type RichBlockPullQuotation struct {
-	Credit json.RawMessage `json:"credit,omitempty"`
-	Text   json.RawMessage `json:"text"`
-	Type   string          `json:"type"`
+	Credit RichText `json:"credit,omitempty"`
+	Text   RichText `json:"text"`
+	Type   string   `json:"type"`
 }
 
 type RichBlockSectionHeading struct {
-	Size int64           `json:"size"`
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Size int64    `json:"size"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichBlockSlideshow struct {
-	Blocks  []json.RawMessage `json:"blocks"`
+	Blocks  []RichBlock       `json:"blocks"`
 	Caption *RichBlockCaption `json:"caption,omitempty"`
 	Type    string            `json:"type"`
 }
 
 type RichBlockTable struct {
-	Caption    json.RawMessage        `json:"caption,omitempty"`
+	Caption    RichText               `json:"caption,omitempty"`
 	Cells      [][]RichBlockTableCell `json:"cells"`
 	IsBordered *bool                  `json:"is_bordered,omitempty"`
 	IsCompact  *bool                  `json:"is_compact,omitempty"`
@@ -2415,17 +2415,17 @@ type RichBlockTable struct {
 }
 
 type RichBlockTableCell struct {
-	Align    string          `json:"align"`
-	Colspan  *int64          `json:"colspan,omitempty"`
-	IsHeader *bool           `json:"is_header,omitempty"`
-	Rowspan  *int64          `json:"rowspan,omitempty"`
-	Text     json.RawMessage `json:"text,omitempty"`
-	Valign   string          `json:"valign"`
+	Align    string   `json:"align"`
+	Colspan  *int64   `json:"colspan,omitempty"`
+	IsHeader *bool    `json:"is_header,omitempty"`
+	Rowspan  *int64   `json:"rowspan,omitempty"`
+	Text     RichText `json:"text,omitempty"`
+	Valign   string   `json:"valign"`
 }
 
 type RichBlockThinking struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichBlockVideo struct {
@@ -2442,8 +2442,8 @@ type RichBlockVoiceNote struct {
 }
 
 type RichMessage struct {
-	Blocks []json.RawMessage `json:"blocks"`
-	IsRtl  *bool             `json:"is_rtl,omitempty"`
+	Blocks []RichBlock `json:"blocks"`
+	IsRtl  *bool       `json:"is_rtl,omitempty"`
 }
 
 type RichMessageButton struct {
@@ -2455,7 +2455,7 @@ type RichMessageButton struct {
 	SwitchInlineQuery            *string                      `json:"switch_inline_query,omitempty"`
 	SwitchInlineQueryChosenChat  *SwitchInlineQueryChosenChat `json:"switch_inline_query_chosen_chat,omitempty"`
 	SwitchInlineQueryCurrentChat *string                      `json:"switch_inline_query_current_chat,omitempty"`
-	Text                         json.RawMessage              `json:"text"`
+	Text                         RichText                     `json:"text"`
 	URL                          *string                      `json:"url,omitempty"`
 	WebApp                       *WebAppInfo                  `json:"web_app,omitempty"`
 }
@@ -2466,26 +2466,26 @@ type RichTextAnchor struct {
 }
 
 type RichTextAnchorLink struct {
-	AnchorName string          `json:"anchor_name"`
-	Text       json.RawMessage `json:"text"`
-	Type       string          `json:"type"`
+	AnchorName string   `json:"anchor_name"`
+	Text       RichText `json:"text"`
+	Type       string   `json:"type"`
 }
 
 type RichTextBankCardNumber struct {
-	BankCardNumber string          `json:"bank_card_number"`
-	Text           json.RawMessage `json:"text"`
-	Type           string          `json:"type"`
+	BankCardNumber string   `json:"bank_card_number"`
+	Text           RichText `json:"text"`
+	Type           string   `json:"type"`
 }
 
 type RichTextBold struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextBotCommand struct {
-	BotCommand string          `json:"bot_command"`
-	Text       json.RawMessage `json:"text"`
-	Type       string          `json:"type"`
+	BotCommand string   `json:"bot_command"`
+	Text       RichText `json:"text"`
+	Type       string   `json:"type"`
 }
 
 type RichTextButton struct {
@@ -2494,14 +2494,14 @@ type RichTextButton struct {
 }
 
 type RichTextCashtag struct {
-	Cashtag string          `json:"cashtag"`
-	Text    json.RawMessage `json:"text"`
-	Type    string          `json:"type"`
+	Cashtag string   `json:"cashtag"`
+	Text    RichText `json:"text"`
+	Type    string   `json:"type"`
 }
 
 type RichTextCode struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextCustomEmoji struct {
@@ -2511,32 +2511,32 @@ type RichTextCustomEmoji struct {
 }
 
 type RichTextDateTime struct {
-	DateTimeFormat string          `json:"date_time_format"`
-	Text           json.RawMessage `json:"text"`
-	Type           string          `json:"type"`
-	UnixTime       int64           `json:"unix_time"`
+	DateTimeFormat string   `json:"date_time_format"`
+	Text           RichText `json:"text"`
+	Type           string   `json:"type"`
+	UnixTime       int64    `json:"unix_time"`
 }
 
 type RichTextEmailAddress struct {
-	EmailAddress string          `json:"email_address"`
-	Text         json.RawMessage `json:"text"`
-	Type         string          `json:"type"`
+	EmailAddress string   `json:"email_address"`
+	Text         RichText `json:"text"`
+	Type         string   `json:"type"`
 }
 
 type RichTextHashtag struct {
-	Hashtag string          `json:"hashtag"`
-	Text    json.RawMessage `json:"text"`
-	Type    string          `json:"type"`
+	Hashtag string   `json:"hashtag"`
+	Text    RichText `json:"text"`
+	Type    string   `json:"type"`
 }
 
 type RichTextItalic struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextMarked struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextMathematicalExpression struct {
@@ -2545,70 +2545,70 @@ type RichTextMathematicalExpression struct {
 }
 
 type RichTextMention struct {
-	Text     json.RawMessage `json:"text"`
-	Type     string          `json:"type"`
-	Username string          `json:"username"`
+	Text     RichText `json:"text"`
+	Type     string   `json:"type"`
+	Username string   `json:"username"`
 }
 
 type RichTextPhoneNumber struct {
-	PhoneNumber string          `json:"phone_number"`
-	Text        json.RawMessage `json:"text"`
-	Type        string          `json:"type"`
+	PhoneNumber string   `json:"phone_number"`
+	Text        RichText `json:"text"`
+	Type        string   `json:"type"`
 }
 
 type RichTextReference struct {
-	Name string          `json:"name"`
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Name string   `json:"name"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextReferenceLink struct {
-	ReferenceName string          `json:"reference_name"`
-	Text          json.RawMessage `json:"text"`
-	Type          string          `json:"type"`
+	ReferenceName string   `json:"reference_name"`
+	Text          RichText `json:"text"`
+	Type          string   `json:"type"`
 }
 
 type RichTextSpoiler struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextStrikethrough struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextSubscript struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextSuperscript struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextTextMention struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
-	User User            `json:"user"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
+	User User     `json:"user"`
 }
 
 type RichTextTonAddress struct {
-	Address string          `json:"address"`
-	Text    json.RawMessage `json:"text"`
-	Type    string          `json:"type"`
+	Address string   `json:"address"`
+	Text    RichText `json:"text"`
+	Type    string   `json:"type"`
 }
 
 type RichTextUnderline struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
 }
 
 type RichTextUrl struct {
-	Text json.RawMessage `json:"text"`
-	Type string          `json:"type"`
-	URL  string          `json:"url"`
+	Text RichText `json:"text"`
+	Type string   `json:"type"`
+	URL  string   `json:"url"`
 }
 
 type SentGuestMessage struct {
@@ -2631,7 +2631,7 @@ type SharedWidgetQuery struct {
 	Data     string          `json:"data"`
 	From     User            `json:"from"`
 	ID       string          `json:"id"`
-	Type     json.RawMessage `json:"type"`
+	Type     WidgetQueryType `json:"type"`
 	WidgetID string          `json:"widget_id"`
 }
 
@@ -2663,12 +2663,12 @@ type StarAmount struct {
 }
 
 type StarTransaction struct {
-	Amount         int64           `json:"amount"`
-	Date           int64           `json:"date"`
-	ID             string          `json:"id"`
-	NanostarAmount *int64          `json:"nanostar_amount,omitempty"`
-	Receiver       json.RawMessage `json:"receiver,omitempty"`
-	Source         json.RawMessage `json:"source,omitempty"`
+	Amount         int64              `json:"amount"`
+	Date           int64              `json:"date"`
+	ID             string             `json:"id"`
+	NanostarAmount *int64             `json:"nanostar_amount,omitempty"`
+	Receiver       TransactionPartner `json:"receiver,omitempty"`
+	Source         TransactionPartner `json:"source,omitempty"`
 }
 
 type StarTransactions struct {
@@ -2707,8 +2707,8 @@ type Story struct {
 }
 
 type StoryArea struct {
-	Position AreaPosition    `json:"position"`
-	Type     json.RawMessage `json:"type"`
+	Position AreaPosition  `json:"position"`
+	Type     StoryAreaType `json:"type"`
 }
 
 type StoryAreaTypeLink struct {
@@ -2808,11 +2808,11 @@ type SwitchInlineQueryChosenChat struct {
 }
 
 type TextQuote struct {
-	Entities  *[]MessageEntity   `json:"entities,omitempty"`
-	IsManual  *bool              `json:"is_manual,omitempty"`
-	Position  int64              `json:"position"`
-	RichTexts *[]json.RawMessage `json:"rich_texts,omitempty"`
-	Text      string             `json:"text"`
+	Entities  *[]MessageEntity `json:"entities,omitempty"`
+	IsManual  *bool            `json:"is_manual,omitempty"`
+	Position  int64            `json:"position"`
+	RichTexts []RichText       `json:"rich_texts,omitempty"`
+	Text      string           `json:"text"`
 }
 
 type TonNft struct {
@@ -2862,8 +2862,8 @@ type TransactionPartnerChat struct {
 }
 
 type TransactionPartnerFragment struct {
-	Type            string          `json:"type"`
-	WithdrawalState json.RawMessage `json:"withdrawal_state,omitempty"`
+	Type            string                 `json:"type"`
+	WithdrawalState RevenueWithdrawalState `json:"withdrawal_state,omitempty"`
 }
 
 type TransactionPartnerOther struct {
@@ -2880,16 +2880,16 @@ type TransactionPartnerTelegramApi struct {
 }
 
 type TransactionPartnerUser struct {
-	Affiliate                   *AffiliateInfo     `json:"affiliate,omitempty"`
-	Gift                        *Gift              `json:"gift,omitempty"`
-	InvoicePayload              *string            `json:"invoice_payload,omitempty"`
-	PaidMedia                   *[]json.RawMessage `json:"paid_media,omitempty"`
-	PaidMediaPayload            *string            `json:"paid_media_payload,omitempty"`
-	PremiumSubscriptionDuration *int64             `json:"premium_subscription_duration,omitempty"`
-	SubscriptionPeriod          *int64             `json:"subscription_period,omitempty"`
-	TransactionType             string             `json:"transaction_type"`
-	Type                        string             `json:"type"`
-	User                        User               `json:"user"`
+	Affiliate                   *AffiliateInfo `json:"affiliate,omitempty"`
+	Gift                        *Gift          `json:"gift,omitempty"`
+	InvoicePayload              *string        `json:"invoice_payload,omitempty"`
+	PaidMedia                   []PaidMedia    `json:"paid_media,omitempty"`
+	PaidMediaPayload            *string        `json:"paid_media_payload,omitempty"`
+	PremiumSubscriptionDuration *int64         `json:"premium_subscription_duration,omitempty"`
+	SubscriptionPeriod          *int64         `json:"subscription_period,omitempty"`
+	TransactionType             string         `json:"transaction_type"`
+	Type                        string         `json:"type"`
+	User                        User           `json:"user"`
 }
 
 type UniqueGift struct {
@@ -3127,7 +3127,7 @@ type WidgetQuery struct {
 	ID              string          `json:"id"`
 	InlineMessageID *string         `json:"inline_message_id,omitempty"`
 	MessageID       *int64          `json:"message_id,omitempty"`
-	Type            json.RawMessage `json:"type"`
+	Type            WidgetQueryType `json:"type"`
 	WidgetID        *string         `json:"widget_id,omitempty"`
 }
 
@@ -3162,6 +3162,127 @@ type WriteAccessAllowed struct {
 	WebAppName         *string `json:"web_app_name,omitempty"`
 }
 
+type BackgroundFill interface{ backgroundFill() }
+type UnknownBackgroundFill struct{ Object Object }
+
+func (UnknownBackgroundFill) backgroundFill()          {}
+func (BackgroundFillFreeformGradient) backgroundFill() {}
+func (BackgroundFillGradient) backgroundFill()         {}
+func (BackgroundFillSolid) backgroundFill()            {}
+func DecodeBackgroundFill(value Object) BackgroundFill {
+	if valueType, ok := value.String("type"); ok && valueType == "freeform_gradient" {
+		return decodeBackgroundFillBackgroundFillFreeformGradient(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "gradient" {
+		return decodeBackgroundFillBackgroundFillGradient(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "solid" {
+		return decodeBackgroundFillBackgroundFillSolid(value)
+	}
+	return UnknownBackgroundFill{Object: value.Clone()}
+}
+func decodeBackgroundFillBackgroundFillFreeformGradient(value Object) BackgroundFill {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBackgroundFill{Object: value.Clone()}
+	}
+	var result BackgroundFillFreeformGradient
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBackgroundFill{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBackgroundFillBackgroundFillGradient(value Object) BackgroundFill {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBackgroundFill{Object: value.Clone()}
+	}
+	var result BackgroundFillGradient
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBackgroundFill{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBackgroundFillBackgroundFillSolid(value Object) BackgroundFill {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBackgroundFill{Object: value.Clone()}
+	}
+	var result BackgroundFillSolid
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBackgroundFill{Object: value.Clone()}
+	}
+	return result
+}
+
+type BackgroundType interface{ backgroundType() }
+type UnknownBackgroundType struct{ Object Object }
+
+func (UnknownBackgroundType) backgroundType()   {}
+func (BackgroundTypeChatTheme) backgroundType() {}
+func (BackgroundTypeFill) backgroundType()      {}
+func (BackgroundTypePattern) backgroundType()   {}
+func (BackgroundTypeWallpaper) backgroundType() {}
+func DecodeBackgroundType(value Object) BackgroundType {
+	if valueType, ok := value.String("type"); ok && valueType == "chat_theme" {
+		return decodeBackgroundTypeBackgroundTypeChatTheme(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "fill" {
+		return decodeBackgroundTypeBackgroundTypeFill(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "pattern" {
+		return decodeBackgroundTypeBackgroundTypePattern(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "wallpaper" {
+		return decodeBackgroundTypeBackgroundTypeWallpaper(value)
+	}
+	return UnknownBackgroundType{Object: value.Clone()}
+}
+func decodeBackgroundTypeBackgroundTypeChatTheme(value Object) BackgroundType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBackgroundType{Object: value.Clone()}
+	}
+	var result BackgroundTypeChatTheme
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBackgroundType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBackgroundTypeBackgroundTypeFill(value Object) BackgroundType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBackgroundType{Object: value.Clone()}
+	}
+	var result BackgroundTypeFill
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBackgroundType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBackgroundTypeBackgroundTypePattern(value Object) BackgroundType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBackgroundType{Object: value.Clone()}
+	}
+	var result BackgroundTypePattern
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBackgroundType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeBackgroundTypeBackgroundTypeWallpaper(value Object) BackgroundType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownBackgroundType{Object: value.Clone()}
+	}
+	var result BackgroundTypeWallpaper
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownBackgroundType{Object: value.Clone()}
+	}
+	return result
+}
+
 type BotCommandScope interface{ botCommandScope() }
 type UnknownBotCommandScope struct{ Object Object }
 
@@ -3174,14 +3295,26 @@ func (BotCommandScopeChatAdministrators) botCommandScope()    {}
 func (BotCommandScopeChatMember) botCommandScope()            {}
 func (BotCommandScopeDefault) botCommandScope()               {}
 func DecodeBotCommandScope(value Object) BotCommandScope {
-	if _, ok := value["chat_id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "all_chat_administrators" {
+		return decodeBotCommandScopeBotCommandScopeAllChatAdministrators(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "all_group_chats" {
+		return decodeBotCommandScopeBotCommandScopeAllGroupChats(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "all_private_chats" {
+		return decodeBotCommandScopeBotCommandScopeAllPrivateChats(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "chat" {
 		return decodeBotCommandScopeBotCommandScopeChat(value)
 	}
-	if _, ok := value["chat_id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "chat_administrators" {
 		return decodeBotCommandScopeBotCommandScopeChatAdministrators(value)
 	}
-	if _, ok := value["chat_id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "chat_member" {
 		return decodeBotCommandScopeBotCommandScopeChatMember(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "default" {
+		return decodeBotCommandScopeBotCommandScopeDefault(value)
 	}
 	return UnknownBotCommandScope{Object: value.Clone()}
 }
@@ -3414,6 +3547,82 @@ func decodeChatMemberChatMemberRestricted(value Object) ChatMember {
 	return result
 }
 
+type ChatShareTheme interface{ chatShareTheme() }
+type UnknownChatShareTheme struct{ Object Object }
+
+func (UnknownChatShareTheme) chatShareTheme()    {}
+func (ChatShareThemeEmoji) chatShareTheme()      {}
+func (ChatShareThemeUniqueGift) chatShareTheme() {}
+func DecodeChatShareTheme(value Object) ChatShareTheme {
+	if valueType, ok := value.String("type"); ok && valueType == "emoji" {
+		return decodeChatShareThemeChatShareThemeEmoji(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "unique_gift" {
+		return decodeChatShareThemeChatShareThemeUniqueGift(value)
+	}
+	return UnknownChatShareTheme{Object: value.Clone()}
+}
+func decodeChatShareThemeChatShareThemeEmoji(value Object) ChatShareTheme {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatShareTheme{Object: value.Clone()}
+	}
+	var result ChatShareThemeEmoji
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatShareTheme{Object: value.Clone()}
+	}
+	return result
+}
+func decodeChatShareThemeChatShareThemeUniqueGift(value Object) ChatShareTheme {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownChatShareTheme{Object: value.Clone()}
+	}
+	var result ChatShareThemeUniqueGift
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownChatShareTheme{Object: value.Clone()}
+	}
+	return result
+}
+
+type EmojiType interface{ emojiType() }
+type UnknownEmojiType struct{ Object Object }
+
+func (UnknownEmojiType) emojiType()     {}
+func (EmojiTypeCustomEmoji) emojiType() {}
+func (EmojiTypeEmoji) emojiType()       {}
+func DecodeEmojiType(value Object) EmojiType {
+	if valueType, ok := value.String("type"); ok && valueType == "custom_emoji" {
+		return decodeEmojiTypeEmojiTypeCustomEmoji(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "emoji" {
+		return decodeEmojiTypeEmojiTypeEmoji(value)
+	}
+	return UnknownEmojiType{Object: value.Clone()}
+}
+func decodeEmojiTypeEmojiTypeCustomEmoji(value Object) EmojiType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownEmojiType{Object: value.Clone()}
+	}
+	var result EmojiTypeCustomEmoji
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownEmojiType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeEmojiTypeEmojiTypeEmoji(value Object) EmojiType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownEmojiType{Object: value.Clone()}
+	}
+	var result EmojiTypeEmoji
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownEmojiType{Object: value.Clone()}
+	}
+	return result
+}
+
 type InlineQueryResult interface{ inlineQueryResult() }
 type UnknownInlineQueryResult struct{ Object Object }
 
@@ -3439,64 +3648,64 @@ func (InlineQueryResultVenue) inlineQueryResult()          {}
 func (InlineQueryResultVideo) inlineQueryResult()          {}
 func (InlineQueryResultVoice) inlineQueryResult()          {}
 func DecodeInlineQueryResult(value Object) InlineQueryResult {
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "article" {
 		return decodeInlineQueryResultInlineQueryResultArticle(value)
 	}
-	if _, ok := value["audio_url"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "audio" {
 		return decodeInlineQueryResultInlineQueryResultAudio(value)
 	}
-	if _, ok := value["audio_file_id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "audio" {
 		return decodeInlineQueryResultInlineQueryResultCachedAudio(value)
 	}
-	if _, ok := value["document_file_id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "document" {
 		return decodeInlineQueryResultInlineQueryResultCachedDocument(value)
 	}
-	if _, ok := value["gif_file_id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "gif" {
 		return decodeInlineQueryResultInlineQueryResultCachedGif(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "mpeg4_gif" {
 		return decodeInlineQueryResultInlineQueryResultCachedMpeg4Gif(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
 		return decodeInlineQueryResultInlineQueryResultCachedPhoto(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "sticker" {
 		return decodeInlineQueryResultInlineQueryResultCachedSticker(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
 		return decodeInlineQueryResultInlineQueryResultCachedVideo(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "voice" {
 		return decodeInlineQueryResultInlineQueryResultCachedVoice(value)
 	}
-	if _, ok := value["first_name"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "contact" {
 		return decodeInlineQueryResultInlineQueryResultContact(value)
 	}
-	if _, ok := value["document_url"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "document" {
 		return decodeInlineQueryResultInlineQueryResultDocument(value)
 	}
-	if _, ok := value["game_short_name"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "game" {
 		return decodeInlineQueryResultInlineQueryResultGame(value)
 	}
-	if _, ok := value["gif_url"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "gif" {
 		return decodeInlineQueryResultInlineQueryResultGif(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "location" {
 		return decodeInlineQueryResultInlineQueryResultLocation(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "mpeg4_gif" {
 		return decodeInlineQueryResultInlineQueryResultMpeg4Gif(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
 		return decodeInlineQueryResultInlineQueryResultPhoto(value)
 	}
-	if _, ok := value["address"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "venue" {
 		return decodeInlineQueryResultInlineQueryResultVenue(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
 		return decodeInlineQueryResultInlineQueryResultVideo(value)
 	}
-	if _, ok := value["id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "voice" {
 		return decodeInlineQueryResultInlineQueryResultVoice(value)
 	}
 	return UnknownInlineQueryResult{Object: value.Clone()}
@@ -3733,22 +3942,22 @@ func (InputMediaLivePhoto) inputMedia() {}
 func (InputMediaPhoto) inputMedia()     {}
 func (InputMediaVideo) inputMedia()     {}
 func DecodeInputMedia(value Object) InputMedia {
-	if _, ok := value["media"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "animation" {
 		return decodeInputMediaInputMediaAnimation(value)
 	}
-	if _, ok := value["media"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "audio" {
 		return decodeInputMediaInputMediaAudio(value)
 	}
-	if _, ok := value["media"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "document" {
 		return decodeInputMediaInputMediaDocument(value)
 	}
-	if _, ok := value["media"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "live_photo" {
 		return decodeInputMediaInputMediaLivePhoto(value)
 	}
-	if _, ok := value["media"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
 		return decodeInputMediaInputMediaPhoto(value)
 	}
-	if _, ok := value["media"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
 		return decodeInputMediaInputMediaVideo(value)
 	}
 	return UnknownInputMedia{Object: value.Clone()}
@@ -3948,6 +4157,797 @@ func decodeInputMessageContentInputWidgetMessageContent(value Object) InputMessa
 	return result
 }
 
+type InputPaidMedia interface{ inputPaidMedia() }
+type UnknownInputPaidMedia struct{ Object Object }
+
+func (UnknownInputPaidMedia) inputPaidMedia()   {}
+func (InputPaidMediaLivePhoto) inputPaidMedia() {}
+func (InputPaidMediaPhoto) inputPaidMedia()     {}
+func (InputPaidMediaVideo) inputPaidMedia()     {}
+func DecodeInputPaidMedia(value Object) InputPaidMedia {
+	if valueType, ok := value.String("type"); ok && valueType == "live_photo" {
+		return decodeInputPaidMediaInputPaidMediaLivePhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
+		return decodeInputPaidMediaInputPaidMediaPhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
+		return decodeInputPaidMediaInputPaidMediaVideo(value)
+	}
+	return UnknownInputPaidMedia{Object: value.Clone()}
+}
+func decodeInputPaidMediaInputPaidMediaLivePhoto(value Object) InputPaidMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPaidMedia{Object: value.Clone()}
+	}
+	var result InputPaidMediaLivePhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPaidMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPaidMediaInputPaidMediaPhoto(value Object) InputPaidMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPaidMedia{Object: value.Clone()}
+	}
+	var result InputPaidMediaPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPaidMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPaidMediaInputPaidMediaVideo(value Object) InputPaidMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPaidMedia{Object: value.Clone()}
+	}
+	var result InputPaidMediaVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPaidMedia{Object: value.Clone()}
+	}
+	return result
+}
+
+type InputPollMedia interface{ inputPollMedia() }
+type UnknownInputPollMedia struct{ Object Object }
+
+func (UnknownInputPollMedia) inputPollMedia() {}
+func (InputMediaAnimation) inputPollMedia()   {}
+func (InputMediaAudio) inputPollMedia()       {}
+func (InputMediaDocument) inputPollMedia()    {}
+func (InputMediaLivePhoto) inputPollMedia()   {}
+func (InputMediaLocation) inputPollMedia()    {}
+func (InputMediaPhoto) inputPollMedia()       {}
+func (InputMediaVenue) inputPollMedia()       {}
+func (InputMediaVideo) inputPollMedia()       {}
+func DecodeInputPollMedia(value Object) InputPollMedia {
+	if valueType, ok := value.String("type"); ok && valueType == "animation" {
+		return decodeInputPollMediaInputMediaAnimation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "audio" {
+		return decodeInputPollMediaInputMediaAudio(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "document" {
+		return decodeInputPollMediaInputMediaDocument(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "live_photo" {
+		return decodeInputPollMediaInputMediaLivePhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "location" {
+		return decodeInputPollMediaInputMediaLocation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
+		return decodeInputPollMediaInputMediaPhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "venue" {
+		return decodeInputPollMediaInputMediaVenue(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
+		return decodeInputPollMediaInputMediaVideo(value)
+	}
+	return UnknownInputPollMedia{Object: value.Clone()}
+}
+func decodeInputPollMediaInputMediaAnimation(value Object) InputPollMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	var result InputMediaAnimation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollMediaInputMediaAudio(value Object) InputPollMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	var result InputMediaAudio
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollMediaInputMediaDocument(value Object) InputPollMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	var result InputMediaDocument
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollMediaInputMediaLivePhoto(value Object) InputPollMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	var result InputMediaLivePhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollMediaInputMediaLocation(value Object) InputPollMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	var result InputMediaLocation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollMediaInputMediaPhoto(value Object) InputPollMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	var result InputMediaPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollMediaInputMediaVenue(value Object) InputPollMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	var result InputMediaVenue
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollMediaInputMediaVideo(value Object) InputPollMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	var result InputMediaVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollMedia{Object: value.Clone()}
+	}
+	return result
+}
+
+type InputPollOptionMedia interface{ inputPollOptionMedia() }
+type UnknownInputPollOptionMedia struct{ Object Object }
+
+func (UnknownInputPollOptionMedia) inputPollOptionMedia() {}
+func (InputMediaAnimation) inputPollOptionMedia()         {}
+func (InputMediaLink) inputPollOptionMedia()              {}
+func (InputMediaLivePhoto) inputPollOptionMedia()         {}
+func (InputMediaLocation) inputPollOptionMedia()          {}
+func (InputMediaPhoto) inputPollOptionMedia()             {}
+func (InputMediaSticker) inputPollOptionMedia()           {}
+func (InputMediaVenue) inputPollOptionMedia()             {}
+func (InputMediaVideo) inputPollOptionMedia()             {}
+func DecodeInputPollOptionMedia(value Object) InputPollOptionMedia {
+	if valueType, ok := value.String("type"); ok && valueType == "animation" {
+		return decodeInputPollOptionMediaInputMediaAnimation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "link" {
+		return decodeInputPollOptionMediaInputMediaLink(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "live_photo" {
+		return decodeInputPollOptionMediaInputMediaLivePhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "location" {
+		return decodeInputPollOptionMediaInputMediaLocation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
+		return decodeInputPollOptionMediaInputMediaPhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "sticker" {
+		return decodeInputPollOptionMediaInputMediaSticker(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "venue" {
+		return decodeInputPollOptionMediaInputMediaVenue(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
+		return decodeInputPollOptionMediaInputMediaVideo(value)
+	}
+	return UnknownInputPollOptionMedia{Object: value.Clone()}
+}
+func decodeInputPollOptionMediaInputMediaAnimation(value Object) InputPollOptionMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	var result InputMediaAnimation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollOptionMediaInputMediaLink(value Object) InputPollOptionMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	var result InputMediaLink
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollOptionMediaInputMediaLivePhoto(value Object) InputPollOptionMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	var result InputMediaLivePhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollOptionMediaInputMediaLocation(value Object) InputPollOptionMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	var result InputMediaLocation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollOptionMediaInputMediaPhoto(value Object) InputPollOptionMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	var result InputMediaPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollOptionMediaInputMediaSticker(value Object) InputPollOptionMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	var result InputMediaSticker
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollOptionMediaInputMediaVenue(value Object) InputPollOptionMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	var result InputMediaVenue
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputPollOptionMediaInputMediaVideo(value Object) InputPollOptionMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	var result InputMediaVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputPollOptionMedia{Object: value.Clone()}
+	}
+	return result
+}
+
+type InputProfilePhoto interface{ inputProfilePhoto() }
+type UnknownInputProfilePhoto struct{ Object Object }
+
+func (UnknownInputProfilePhoto) inputProfilePhoto()  {}
+func (InputProfilePhotoAnimated) inputProfilePhoto() {}
+func (InputProfilePhotoStatic) inputProfilePhoto()   {}
+func DecodeInputProfilePhoto(value Object) InputProfilePhoto {
+	if valueType, ok := value.String("type"); ok && valueType == "animated" {
+		return decodeInputProfilePhotoInputProfilePhotoAnimated(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "static" {
+		return decodeInputProfilePhotoInputProfilePhotoStatic(value)
+	}
+	return UnknownInputProfilePhoto{Object: value.Clone()}
+}
+func decodeInputProfilePhotoInputProfilePhotoAnimated(value Object) InputProfilePhoto {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputProfilePhoto{Object: value.Clone()}
+	}
+	var result InputProfilePhotoAnimated
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputProfilePhoto{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputProfilePhotoInputProfilePhotoStatic(value Object) InputProfilePhoto {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputProfilePhoto{Object: value.Clone()}
+	}
+	var result InputProfilePhotoStatic
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputProfilePhoto{Object: value.Clone()}
+	}
+	return result
+}
+
+type InputRichBlock interface{ inputRichBlock() }
+type UnknownInputRichBlock struct{ Object Object }
+
+func (UnknownInputRichBlock) inputRichBlock()                  {}
+func (InputRichBlockAnchor) inputRichBlock()                   {}
+func (InputRichBlockAnimation) inputRichBlock()                {}
+func (InputRichBlockAudio) inputRichBlock()                    {}
+func (InputRichBlockBlockQuotation) inputRichBlock()           {}
+func (InputRichBlockButtons) inputRichBlock()                  {}
+func (InputRichBlockCollage) inputRichBlock()                  {}
+func (InputRichBlockDetails) inputRichBlock()                  {}
+func (InputRichBlockDivider) inputRichBlock()                  {}
+func (InputRichBlockDocument) inputRichBlock()                 {}
+func (InputRichBlockExpandableBlockQuotation) inputRichBlock() {}
+func (InputRichBlockFooter) inputRichBlock()                   {}
+func (InputRichBlockList) inputRichBlock()                     {}
+func (InputRichBlockMap) inputRichBlock()                      {}
+func (InputRichBlockMathematicalExpression) inputRichBlock()   {}
+func (InputRichBlockParagraph) inputRichBlock()                {}
+func (InputRichBlockPhoto) inputRichBlock()                    {}
+func (InputRichBlockPreformatted) inputRichBlock()             {}
+func (InputRichBlockPullQuotation) inputRichBlock()            {}
+func (InputRichBlockSectionHeading) inputRichBlock()           {}
+func (InputRichBlockSlideshow) inputRichBlock()                {}
+func (InputRichBlockTable) inputRichBlock()                    {}
+func (InputRichBlockThinking) inputRichBlock()                 {}
+func (InputRichBlockVideo) inputRichBlock()                    {}
+func (InputRichBlockVoiceNote) inputRichBlock()                {}
+func DecodeInputRichBlock(value Object) InputRichBlock {
+	if valueType, ok := value.String("type"); ok && valueType == "anchor" {
+		return decodeInputRichBlockInputRichBlockAnchor(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "animation" {
+		return decodeInputRichBlockInputRichBlockAnimation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "audio" {
+		return decodeInputRichBlockInputRichBlockAudio(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "blockquote" {
+		return decodeInputRichBlockInputRichBlockBlockQuotation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "buttons" {
+		return decodeInputRichBlockInputRichBlockButtons(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "collage" {
+		return decodeInputRichBlockInputRichBlockCollage(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "details" {
+		return decodeInputRichBlockInputRichBlockDetails(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "divider" {
+		return decodeInputRichBlockInputRichBlockDivider(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "document" {
+		return decodeInputRichBlockInputRichBlockDocument(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "expandable_blockquote" {
+		return decodeInputRichBlockInputRichBlockExpandableBlockQuotation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "footer" {
+		return decodeInputRichBlockInputRichBlockFooter(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "list" {
+		return decodeInputRichBlockInputRichBlockList(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "map" {
+		return decodeInputRichBlockInputRichBlockMap(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "mathematical_expression" {
+		return decodeInputRichBlockInputRichBlockMathematicalExpression(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "paragraph" {
+		return decodeInputRichBlockInputRichBlockParagraph(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
+		return decodeInputRichBlockInputRichBlockPhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "pre" {
+		return decodeInputRichBlockInputRichBlockPreformatted(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "pullquote" {
+		return decodeInputRichBlockInputRichBlockPullQuotation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "heading" {
+		return decodeInputRichBlockInputRichBlockSectionHeading(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "slideshow" {
+		return decodeInputRichBlockInputRichBlockSlideshow(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "table" {
+		return decodeInputRichBlockInputRichBlockTable(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "thinking" {
+		return decodeInputRichBlockInputRichBlockThinking(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
+		return decodeInputRichBlockInputRichBlockVideo(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "voice_note" {
+		return decodeInputRichBlockInputRichBlockVoiceNote(value)
+	}
+	return UnknownInputRichBlock{Object: value.Clone()}
+}
+func decodeInputRichBlockInputRichBlockAnchor(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockAnchor
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockAnimation(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockAnimation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockAudio(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockAudio
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockBlockQuotation(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockBlockQuotation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockButtons(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockButtons
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockCollage(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockCollage
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockDetails(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockDetails
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockDivider(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockDivider
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockDocument(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockDocument
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockExpandableBlockQuotation(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockExpandableBlockQuotation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockFooter(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockFooter
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockList(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockList
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockMap(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockMap
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockMathematicalExpression(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockMathematicalExpression
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockParagraph(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockParagraph
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockPhoto(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockPreformatted(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockPreformatted
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockPullQuotation(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockPullQuotation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockSectionHeading(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockSectionHeading
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockSlideshow(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockSlideshow
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockTable(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockTable
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockThinking(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockThinking
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockVideo(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputRichBlockInputRichBlockVoiceNote(value Object) InputRichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	var result InputRichBlockVoiceNote
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+
+type InputStoryContent interface{ inputStoryContent() }
+type UnknownInputStoryContent struct{ Object Object }
+
+func (UnknownInputStoryContent) inputStoryContent() {}
+func (InputStoryContentPhoto) inputStoryContent()   {}
+func (InputStoryContentVideo) inputStoryContent()   {}
+func DecodeInputStoryContent(value Object) InputStoryContent {
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
+		return decodeInputStoryContentInputStoryContentPhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
+		return decodeInputStoryContentInputStoryContentVideo(value)
+	}
+	return UnknownInputStoryContent{Object: value.Clone()}
+}
+func decodeInputStoryContentInputStoryContentPhoto(value Object) InputStoryContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputStoryContent{Object: value.Clone()}
+	}
+	var result InputStoryContentPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputStoryContent{Object: value.Clone()}
+	}
+	return result
+}
+func decodeInputStoryContentInputStoryContentVideo(value Object) InputStoryContent {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownInputStoryContent{Object: value.Clone()}
+	}
+	var result InputStoryContentVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownInputStoryContent{Object: value.Clone()}
+	}
+	return result
+}
+
+type MaybeInaccessibleMessage interface{ maybeInaccessibleMessage() }
+type UnknownMaybeInaccessibleMessage struct{ Object Object }
+
+func (UnknownMaybeInaccessibleMessage) maybeInaccessibleMessage() {}
+func (InaccessibleMessage) maybeInaccessibleMessage()             {}
+func (Message) maybeInaccessibleMessage()                         {}
+func DecodeMaybeInaccessibleMessage(value Object) MaybeInaccessibleMessage {
+	if _, ok := value["chat"]; ok {
+		return decodeMaybeInaccessibleMessageInaccessibleMessage(value)
+	}
+	if _, ok := value["chat"]; ok {
+		return decodeMaybeInaccessibleMessageMessage(value)
+	}
+	return UnknownMaybeInaccessibleMessage{Object: value.Clone()}
+}
+func decodeMaybeInaccessibleMessageInaccessibleMessage(value Object) MaybeInaccessibleMessage {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownMaybeInaccessibleMessage{Object: value.Clone()}
+	}
+	var result InaccessibleMessage
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownMaybeInaccessibleMessage{Object: value.Clone()}
+	}
+	return result
+}
+func decodeMaybeInaccessibleMessageMessage(value Object) MaybeInaccessibleMessage {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownMaybeInaccessibleMessage{Object: value.Clone()}
+	}
+	var result Message
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownMaybeInaccessibleMessage{Object: value.Clone()}
+	}
+	return result
+}
+
 type MenuButton interface{ menuButton() }
 type UnknownMenuButton struct{ Object Object }
 
@@ -3956,7 +4956,13 @@ func (MenuButtonCommands) menuButton() {}
 func (MenuButtonDefault) menuButton()  {}
 func (MenuButtonWebApp) menuButton()   {}
 func DecodeMenuButton(value Object) MenuButton {
-	if _, ok := value["text"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "commands" {
+		return decodeMenuButtonMenuButtonCommands(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "default" {
+		return decodeMenuButtonMenuButtonDefault(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "web_app" {
 		return decodeMenuButtonMenuButtonWebApp(value)
 	}
 	return UnknownMenuButton{Object: value.Clone()}
@@ -4004,16 +5010,16 @@ func (MessageOriginChat) messageOrigin()       {}
 func (MessageOriginHiddenUser) messageOrigin() {}
 func (MessageOriginUser) messageOrigin()       {}
 func DecodeMessageOrigin(value Object) MessageOrigin {
-	if _, ok := value["chat"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "channel" {
 		return decodeMessageOriginMessageOriginChannel(value)
 	}
-	if _, ok := value["date"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "chat" {
 		return decodeMessageOriginMessageOriginChat(value)
 	}
-	if _, ok := value["date"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "hidden_user" {
 		return decodeMessageOriginMessageOriginHiddenUser(value)
 	}
-	if _, ok := value["date"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "user" {
 		return decodeMessageOriginMessageOriginUser(value)
 	}
 	return UnknownMessageOrigin{Object: value.Clone()}
@@ -4059,6 +5065,112 @@ func decodeMessageOriginMessageOriginUser(value Object) MessageOrigin {
 	var result MessageOriginUser
 	if json.Unmarshal(raw, &result) != nil {
 		return UnknownMessageOrigin{Object: value.Clone()}
+	}
+	return result
+}
+
+type OwnedGift interface{ ownedGift() }
+type UnknownOwnedGift struct{ Object Object }
+
+func (UnknownOwnedGift) ownedGift() {}
+func (OwnedGiftRegular) ownedGift() {}
+func (OwnedGiftUnique) ownedGift()  {}
+func DecodeOwnedGift(value Object) OwnedGift {
+	if valueType, ok := value.String("type"); ok && valueType == "regular" {
+		return decodeOwnedGiftOwnedGiftRegular(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "unique" {
+		return decodeOwnedGiftOwnedGiftUnique(value)
+	}
+	return UnknownOwnedGift{Object: value.Clone()}
+}
+func decodeOwnedGiftOwnedGiftRegular(value Object) OwnedGift {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownOwnedGift{Object: value.Clone()}
+	}
+	var result OwnedGiftRegular
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownOwnedGift{Object: value.Clone()}
+	}
+	return result
+}
+func decodeOwnedGiftOwnedGiftUnique(value Object) OwnedGift {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownOwnedGift{Object: value.Clone()}
+	}
+	var result OwnedGiftUnique
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownOwnedGift{Object: value.Clone()}
+	}
+	return result
+}
+
+type PaidMedia interface{ paidMedia() }
+type UnknownPaidMedia struct{ Object Object }
+
+func (UnknownPaidMedia) paidMedia()   {}
+func (PaidMediaLivePhoto) paidMedia() {}
+func (PaidMediaPhoto) paidMedia()     {}
+func (PaidMediaPreview) paidMedia()   {}
+func (PaidMediaVideo) paidMedia()     {}
+func DecodePaidMedia(value Object) PaidMedia {
+	if valueType, ok := value.String("type"); ok && valueType == "live_photo" {
+		return decodePaidMediaPaidMediaLivePhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
+		return decodePaidMediaPaidMediaPhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "preview" {
+		return decodePaidMediaPaidMediaPreview(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
+		return decodePaidMediaPaidMediaVideo(value)
+	}
+	return UnknownPaidMedia{Object: value.Clone()}
+}
+func decodePaidMediaPaidMediaLivePhoto(value Object) PaidMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPaidMedia{Object: value.Clone()}
+	}
+	var result PaidMediaLivePhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPaidMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodePaidMediaPaidMediaPhoto(value Object) PaidMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPaidMedia{Object: value.Clone()}
+	}
+	var result PaidMediaPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPaidMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodePaidMediaPaidMediaPreview(value Object) PaidMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPaidMedia{Object: value.Clone()}
+	}
+	var result PaidMediaPreview
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPaidMedia{Object: value.Clone()}
+	}
+	return result
+}
+func decodePaidMediaPaidMediaVideo(value Object) PaidMedia {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownPaidMedia{Object: value.Clone()}
+	}
+	var result PaidMediaVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownPaidMedia{Object: value.Clone()}
 	}
 	return result
 }
@@ -4214,11 +5326,14 @@ func (ReactionTypeCustomEmoji) reactionType() {}
 func (ReactionTypeEmoji) reactionType()       {}
 func (ReactionTypePaid) reactionType()        {}
 func DecodeReactionType(value Object) ReactionType {
-	if _, ok := value["custom_emoji_id"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "custom_emoji" {
 		return decodeReactionTypeReactionTypeCustomEmoji(value)
 	}
-	if _, ok := value["emoji"]; ok {
+	if valueType, ok := value.String("type"); ok && valueType == "emoji" {
 		return decodeReactionTypeReactionTypeEmoji(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "paid" {
+		return decodeReactionTypeReactionTypePaid(value)
 	}
 	return UnknownReactionType{Object: value.Clone()}
 }
@@ -4324,15 +5439,1100 @@ func decodeReplyMarkupReplyKeyboardRemove(value Object) ReplyMarkup {
 	return result
 }
 
+type RevenueWithdrawalState interface{ revenueWithdrawalState() }
+type UnknownRevenueWithdrawalState struct{ Object Object }
+
+func (UnknownRevenueWithdrawalState) revenueWithdrawalState()   {}
+func (RevenueWithdrawalStateFailed) revenueWithdrawalState()    {}
+func (RevenueWithdrawalStatePending) revenueWithdrawalState()   {}
+func (RevenueWithdrawalStateSucceeded) revenueWithdrawalState() {}
+func DecodeRevenueWithdrawalState(value Object) RevenueWithdrawalState {
+	if valueType, ok := value.String("type"); ok && valueType == "failed" {
+		return decodeRevenueWithdrawalStateRevenueWithdrawalStateFailed(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "pending" {
+		return decodeRevenueWithdrawalStateRevenueWithdrawalStatePending(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "succeeded" {
+		return decodeRevenueWithdrawalStateRevenueWithdrawalStateSucceeded(value)
+	}
+	return UnknownRevenueWithdrawalState{Object: value.Clone()}
+}
+func decodeRevenueWithdrawalStateRevenueWithdrawalStateFailed(value Object) RevenueWithdrawalState {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRevenueWithdrawalState{Object: value.Clone()}
+	}
+	var result RevenueWithdrawalStateFailed
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRevenueWithdrawalState{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRevenueWithdrawalStateRevenueWithdrawalStatePending(value Object) RevenueWithdrawalState {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRevenueWithdrawalState{Object: value.Clone()}
+	}
+	var result RevenueWithdrawalStatePending
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRevenueWithdrawalState{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRevenueWithdrawalStateRevenueWithdrawalStateSucceeded(value Object) RevenueWithdrawalState {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRevenueWithdrawalState{Object: value.Clone()}
+	}
+	var result RevenueWithdrawalStateSucceeded
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRevenueWithdrawalState{Object: value.Clone()}
+	}
+	return result
+}
+
+type RichBlock interface{ richBlock() }
+type UnknownRichBlock struct{ Object Object }
+
+func (UnknownRichBlock) richBlock()                  {}
+func (RichBlockAnchor) richBlock()                   {}
+func (RichBlockAnimation) richBlock()                {}
+func (RichBlockAudio) richBlock()                    {}
+func (RichBlockBlockQuotation) richBlock()           {}
+func (RichBlockButtons) richBlock()                  {}
+func (RichBlockCollage) richBlock()                  {}
+func (RichBlockDetails) richBlock()                  {}
+func (RichBlockDivider) richBlock()                  {}
+func (RichBlockDocument) richBlock()                 {}
+func (RichBlockExpandableBlockQuotation) richBlock() {}
+func (RichBlockFooter) richBlock()                   {}
+func (RichBlockList) richBlock()                     {}
+func (RichBlockMap) richBlock()                      {}
+func (RichBlockMathematicalExpression) richBlock()   {}
+func (RichBlockParagraph) richBlock()                {}
+func (RichBlockPhoto) richBlock()                    {}
+func (RichBlockPreformatted) richBlock()             {}
+func (RichBlockPullQuotation) richBlock()            {}
+func (RichBlockSectionHeading) richBlock()           {}
+func (RichBlockSlideshow) richBlock()                {}
+func (RichBlockTable) richBlock()                    {}
+func (RichBlockThinking) richBlock()                 {}
+func (RichBlockVideo) richBlock()                    {}
+func (RichBlockVoiceNote) richBlock()                {}
+func DecodeRichBlock(value Object) RichBlock {
+	if valueType, ok := value.String("type"); ok && valueType == "anchor" {
+		return decodeRichBlockRichBlockAnchor(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "animation" {
+		return decodeRichBlockRichBlockAnimation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "audio" {
+		return decodeRichBlockRichBlockAudio(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "blockquote" {
+		return decodeRichBlockRichBlockBlockQuotation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "buttons" {
+		return decodeRichBlockRichBlockButtons(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "collage" {
+		return decodeRichBlockRichBlockCollage(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "details" {
+		return decodeRichBlockRichBlockDetails(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "divider" {
+		return decodeRichBlockRichBlockDivider(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "document" {
+		return decodeRichBlockRichBlockDocument(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "expandable_blockquote" {
+		return decodeRichBlockRichBlockExpandableBlockQuotation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "footer" {
+		return decodeRichBlockRichBlockFooter(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "list" {
+		return decodeRichBlockRichBlockList(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "map" {
+		return decodeRichBlockRichBlockMap(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "mathematical_expression" {
+		return decodeRichBlockRichBlockMathematicalExpression(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "paragraph" {
+		return decodeRichBlockRichBlockParagraph(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "photo" {
+		return decodeRichBlockRichBlockPhoto(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "pre" {
+		return decodeRichBlockRichBlockPreformatted(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "pullquote" {
+		return decodeRichBlockRichBlockPullQuotation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "heading" {
+		return decodeRichBlockRichBlockSectionHeading(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "slideshow" {
+		return decodeRichBlockRichBlockSlideshow(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "table" {
+		return decodeRichBlockRichBlockTable(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "thinking" {
+		return decodeRichBlockRichBlockThinking(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "video" {
+		return decodeRichBlockRichBlockVideo(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "voice_note" {
+		return decodeRichBlockRichBlockVoiceNote(value)
+	}
+	return UnknownRichBlock{Object: value.Clone()}
+}
+func decodeRichBlockRichBlockAnchor(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockAnchor
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockAnimation(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockAnimation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockAudio(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockAudio
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockBlockQuotation(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockBlockQuotation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockButtons(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockButtons
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockCollage(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockCollage
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockDetails(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockDetails
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockDivider(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockDivider
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockDocument(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockDocument
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockExpandableBlockQuotation(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockExpandableBlockQuotation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockFooter(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockFooter
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockList(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockList
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockMap(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockMap
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockMathematicalExpression(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockMathematicalExpression
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockParagraph(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockParagraph
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockPhoto(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockPhoto
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockPreformatted(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockPreformatted
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockPullQuotation(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockPullQuotation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockSectionHeading(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockSectionHeading
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockSlideshow(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockSlideshow
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockTable(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockTable
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockThinking(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockThinking
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockVideo(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockVideo
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichBlockRichBlockVoiceNote(value Object) RichBlock {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	var result RichBlockVoiceNote
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichBlock{Object: value.Clone()}
+	}
+	return result
+}
+
+type RichText interface{ richText() }
+type UnknownRichText struct{ Object Object }
+
+func (UnknownRichText) richText()                {}
+func (RichTextAnchor) richText()                 {}
+func (RichTextAnchorLink) richText()             {}
+func (RichTextBankCardNumber) richText()         {}
+func (RichTextBold) richText()                   {}
+func (RichTextBotCommand) richText()             {}
+func (RichTextButton) richText()                 {}
+func (RichTextCashtag) richText()                {}
+func (RichTextCode) richText()                   {}
+func (RichTextCustomEmoji) richText()            {}
+func (RichTextDateTime) richText()               {}
+func (RichTextEmailAddress) richText()           {}
+func (RichTextHashtag) richText()                {}
+func (RichTextItalic) richText()                 {}
+func (RichTextMarked) richText()                 {}
+func (RichTextMathematicalExpression) richText() {}
+func (RichTextMention) richText()                {}
+func (RichTextPhoneNumber) richText()            {}
+func (RichTextReference) richText()              {}
+func (RichTextReferenceLink) richText()          {}
+func (RichTextSpoiler) richText()                {}
+func (RichTextStrikethrough) richText()          {}
+func (RichTextSubscript) richText()              {}
+func (RichTextSuperscript) richText()            {}
+func (RichTextTextMention) richText()            {}
+func (RichTextTonAddress) richText()             {}
+func (RichTextUnderline) richText()              {}
+func (RichTextUrl) richText()                    {}
+func DecodeRichText(value Object) RichText {
+	if valueType, ok := value.String("type"); ok && valueType == "anchor" {
+		return decodeRichTextRichTextAnchor(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "anchor_link" {
+		return decodeRichTextRichTextAnchorLink(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "bank_card_number" {
+		return decodeRichTextRichTextBankCardNumber(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "bold" {
+		return decodeRichTextRichTextBold(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "bot_command" {
+		return decodeRichTextRichTextBotCommand(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "button" {
+		return decodeRichTextRichTextButton(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "cashtag" {
+		return decodeRichTextRichTextCashtag(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "code" {
+		return decodeRichTextRichTextCode(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "custom_emoji" {
+		return decodeRichTextRichTextCustomEmoji(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "date_time" {
+		return decodeRichTextRichTextDateTime(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "email_address" {
+		return decodeRichTextRichTextEmailAddress(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "hashtag" {
+		return decodeRichTextRichTextHashtag(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "italic" {
+		return decodeRichTextRichTextItalic(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "marked" {
+		return decodeRichTextRichTextMarked(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "mathematical_expression" {
+		return decodeRichTextRichTextMathematicalExpression(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "mention" {
+		return decodeRichTextRichTextMention(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "phone_number" {
+		return decodeRichTextRichTextPhoneNumber(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "reference" {
+		return decodeRichTextRichTextReference(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "reference_link" {
+		return decodeRichTextRichTextReferenceLink(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "spoiler" {
+		return decodeRichTextRichTextSpoiler(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "strikethrough" {
+		return decodeRichTextRichTextStrikethrough(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "subscript" {
+		return decodeRichTextRichTextSubscript(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "superscript" {
+		return decodeRichTextRichTextSuperscript(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "text_mention" {
+		return decodeRichTextRichTextTextMention(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "ton_address" {
+		return decodeRichTextRichTextTonAddress(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "underline" {
+		return decodeRichTextRichTextUnderline(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "url" {
+		return decodeRichTextRichTextUrl(value)
+	}
+	return UnknownRichText{Object: value.Clone()}
+}
+func decodeRichTextRichTextAnchor(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextAnchor
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextAnchorLink(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextAnchorLink
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextBankCardNumber(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextBankCardNumber
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextBold(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextBold
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextBotCommand(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextBotCommand
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextButton(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextButton
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextCashtag(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextCashtag
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextCode(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextCode
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextCustomEmoji(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextCustomEmoji
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextDateTime(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextDateTime
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextEmailAddress(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextEmailAddress
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextHashtag(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextHashtag
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextItalic(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextItalic
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextMarked(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextMarked
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextMathematicalExpression(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextMathematicalExpression
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextMention(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextMention
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextPhoneNumber(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextPhoneNumber
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextReference(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextReference
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextReferenceLink(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextReferenceLink
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextSpoiler(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextSpoiler
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextStrikethrough(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextStrikethrough
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextSubscript(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextSubscript
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextSuperscript(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextSuperscript
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextTextMention(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextTextMention
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextTonAddress(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextTonAddress
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextUnderline(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextUnderline
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+func decodeRichTextRichTextUrl(value Object) RichText {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	var result RichTextUrl
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownRichText{Object: value.Clone()}
+	}
+	return result
+}
+
+type StoryAreaType interface{ storyAreaType() }
+type UnknownStoryAreaType struct{ Object Object }
+
+func (UnknownStoryAreaType) storyAreaType()           {}
+func (StoryAreaTypeLink) storyAreaType()              {}
+func (StoryAreaTypeLocation) storyAreaType()          {}
+func (StoryAreaTypeSuggestedReaction) storyAreaType() {}
+func (StoryAreaTypeUniqueGift) storyAreaType()        {}
+func (StoryAreaTypeWeather) storyAreaType()           {}
+func DecodeStoryAreaType(value Object) StoryAreaType {
+	if valueType, ok := value.String("type"); ok && valueType == "link" {
+		return decodeStoryAreaTypeStoryAreaTypeLink(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "location" {
+		return decodeStoryAreaTypeStoryAreaTypeLocation(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "suggested_reaction" {
+		return decodeStoryAreaTypeStoryAreaTypeSuggestedReaction(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "unique_gift" {
+		return decodeStoryAreaTypeStoryAreaTypeUniqueGift(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "weather" {
+		return decodeStoryAreaTypeStoryAreaTypeWeather(value)
+	}
+	return UnknownStoryAreaType{Object: value.Clone()}
+}
+func decodeStoryAreaTypeStoryAreaTypeLink(value Object) StoryAreaType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	var result StoryAreaTypeLink
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeStoryAreaTypeStoryAreaTypeLocation(value Object) StoryAreaType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	var result StoryAreaTypeLocation
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeStoryAreaTypeStoryAreaTypeSuggestedReaction(value Object) StoryAreaType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	var result StoryAreaTypeSuggestedReaction
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeStoryAreaTypeStoryAreaTypeUniqueGift(value Object) StoryAreaType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	var result StoryAreaTypeUniqueGift
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeStoryAreaTypeStoryAreaTypeWeather(value Object) StoryAreaType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	var result StoryAreaTypeWeather
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownStoryAreaType{Object: value.Clone()}
+	}
+	return result
+}
+
+type TransactionPartner interface{ transactionPartner() }
+type UnknownTransactionPartner struct{ Object Object }
+
+func (UnknownTransactionPartner) transactionPartner()          {}
+func (TransactionPartnerAffiliateProgram) transactionPartner() {}
+func (TransactionPartnerChat) transactionPartner()             {}
+func (TransactionPartnerFragment) transactionPartner()         {}
+func (TransactionPartnerOther) transactionPartner()            {}
+func (TransactionPartnerTelegramAds) transactionPartner()      {}
+func (TransactionPartnerTelegramApi) transactionPartner()      {}
+func (TransactionPartnerUser) transactionPartner()             {}
+func DecodeTransactionPartner(value Object) TransactionPartner {
+	if valueType, ok := value.String("type"); ok && valueType == "affiliate_program" {
+		return decodeTransactionPartnerTransactionPartnerAffiliateProgram(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "chat" {
+		return decodeTransactionPartnerTransactionPartnerChat(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "fragment" {
+		return decodeTransactionPartnerTransactionPartnerFragment(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "other" {
+		return decodeTransactionPartnerTransactionPartnerOther(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "telegram_ads" {
+		return decodeTransactionPartnerTransactionPartnerTelegramAds(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "telegram_api" {
+		return decodeTransactionPartnerTransactionPartnerTelegramApi(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "user" {
+		return decodeTransactionPartnerTransactionPartnerUser(value)
+	}
+	return UnknownTransactionPartner{Object: value.Clone()}
+}
+func decodeTransactionPartnerTransactionPartnerAffiliateProgram(value Object) TransactionPartner {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	var result TransactionPartnerAffiliateProgram
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	return result
+}
+func decodeTransactionPartnerTransactionPartnerChat(value Object) TransactionPartner {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	var result TransactionPartnerChat
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	return result
+}
+func decodeTransactionPartnerTransactionPartnerFragment(value Object) TransactionPartner {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	var result TransactionPartnerFragment
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	return result
+}
+func decodeTransactionPartnerTransactionPartnerOther(value Object) TransactionPartner {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	var result TransactionPartnerOther
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	return result
+}
+func decodeTransactionPartnerTransactionPartnerTelegramAds(value Object) TransactionPartner {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	var result TransactionPartnerTelegramAds
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	return result
+}
+func decodeTransactionPartnerTransactionPartnerTelegramApi(value Object) TransactionPartner {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	var result TransactionPartnerTelegramApi
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	return result
+}
+func decodeTransactionPartnerTransactionPartnerUser(value Object) TransactionPartner {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	var result TransactionPartnerUser
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownTransactionPartner{Object: value.Clone()}
+	}
+	return result
+}
+
+type WidgetQueryType interface{ widgetQueryType() }
+type UnknownWidgetQueryType struct{ Object Object }
+
+func (UnknownWidgetQueryType) widgetQueryType()         {}
+func (WidgetQueryTypeData) widgetQueryType()            {}
+func (WidgetQueryTypeSentTransaction) widgetQueryType() {}
+func (WidgetQueryTypeSignData) widgetQueryType()        {}
+func DecodeWidgetQueryType(value Object) WidgetQueryType {
+	if valueType, ok := value.String("type"); ok && valueType == "data" {
+		return decodeWidgetQueryTypeWidgetQueryTypeData(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "sent_transaction" {
+		return decodeWidgetQueryTypeWidgetQueryTypeSentTransaction(value)
+	}
+	if valueType, ok := value.String("type"); ok && valueType == "sign_data" {
+		return decodeWidgetQueryTypeWidgetQueryTypeSignData(value)
+	}
+	return UnknownWidgetQueryType{Object: value.Clone()}
+}
+func decodeWidgetQueryTypeWidgetQueryTypeData(value Object) WidgetQueryType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownWidgetQueryType{Object: value.Clone()}
+	}
+	var result WidgetQueryTypeData
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownWidgetQueryType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeWidgetQueryTypeWidgetQueryTypeSentTransaction(value Object) WidgetQueryType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownWidgetQueryType{Object: value.Clone()}
+	}
+	var result WidgetQueryTypeSentTransaction
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownWidgetQueryType{Object: value.Clone()}
+	}
+	return result
+}
+func decodeWidgetQueryTypeWidgetQueryTypeSignData(value Object) WidgetQueryType {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return UnknownWidgetQueryType{Object: value.Clone()}
+	}
+	var result WidgetQueryTypeSignData
+	if json.Unmarshal(raw, &result) != nil {
+		return UnknownWidgetQueryType{Object: value.Clone()}
+	}
+	return result
+}
+
 var generatedTypes = []TypeInfo{
 	{Name: "AcceptedGiftTypes", Fields: []FieldInfo{{Name: "gifts_from_channels", Type: "Boolean", Optional: false}, {Name: "limited_gifts", Type: "Boolean", Optional: false}, {Name: "premium_subscription", Type: "Boolean", Optional: false}, {Name: "unique_gifts", Type: "Boolean", Optional: false}, {Name: "unlimited_gifts", Type: "Boolean", Optional: false}}, Variants: []string{}},
 	{Name: "AffiliateInfo", Fields: []FieldInfo{{Name: "affiliate_chat", Type: "Chat", Optional: true}, {Name: "affiliate_user", Type: "User", Optional: true}, {Name: "amount", Type: "Integer", Optional: false}, {Name: "commission_per_mille", Type: "Integer", Optional: false}, {Name: "nanostar_amount", Type: "Integer", Optional: true}}, Variants: []string{}},
 	{Name: "Animation", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "height", Type: "Integer", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "width", Type: "Integer", Optional: false}}, Variants: []string{}},
 	{Name: "AreaPosition", Fields: []FieldInfo{{Name: "corner_radius_percentage", Type: "Float", Optional: false}, {Name: "height_percentage", Type: "Float", Optional: false}, {Name: "rotation_angle", Type: "Float", Optional: false}, {Name: "width_percentage", Type: "Float", Optional: false}, {Name: "x_percentage", Type: "Float", Optional: false}, {Name: "y_percentage", Type: "Float", Optional: false}}, Variants: []string{}},
 	{Name: "Audio", Fields: []FieldInfo{{Name: "duration", Type: "Integer", Optional: false}, {Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "performer", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "title", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "BackgroundFill", Fields: []FieldInfo{}, Variants: []string{"BackgroundFillFreeformGradient", "BackgroundFillGradient", "BackgroundFillSolid"}},
 	{Name: "BackgroundFillFreeformGradient", Fields: []FieldInfo{{Name: "colors", Type: "Array of Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "BackgroundFillGradient", Fields: []FieldInfo{{Name: "bottom_color", Type: "Integer", Optional: false}, {Name: "rotation_angle", Type: "Integer", Optional: false}, {Name: "top_color", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "BackgroundFillSolid", Fields: []FieldInfo{{Name: "color", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "BackgroundType", Fields: []FieldInfo{}, Variants: []string{"BackgroundTypeChatTheme", "BackgroundTypeFill", "BackgroundTypePattern", "BackgroundTypeWallpaper"}},
 	{Name: "BackgroundTypeChatTheme", Fields: []FieldInfo{{Name: "theme_name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "BackgroundTypeFill", Fields: []FieldInfo{{Name: "dark_theme_dimming", Type: "Integer", Optional: false}, {Name: "fill", Type: "BackgroundFill", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "BackgroundTypePattern", Fields: []FieldInfo{{Name: "document", Type: "Document", Optional: false}, {Name: "fill", Type: "BackgroundFill", Optional: false}, {Name: "intensity", Type: "Integer", Optional: false}, {Name: "is_inverted", Type: "True", Optional: true}, {Name: "is_moving", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
@@ -4388,6 +6588,7 @@ var generatedTypes = []TypeInfo{
 	{Name: "ChatOwnerLeft", Fields: []FieldInfo{{Name: "new_owner", Type: "User", Optional: true}}, Variants: []string{}},
 	{Name: "ChatPermissions", Fields: []FieldInfo{{Name: "can_add_web_page_previews", Type: "Boolean", Optional: true}, {Name: "can_change_info", Type: "Boolean", Optional: true}, {Name: "can_edit_tag", Type: "Boolean", Optional: true}, {Name: "can_invite_users", Type: "Boolean", Optional: true}, {Name: "can_manage_topics", Type: "Boolean", Optional: true}, {Name: "can_pin_messages", Type: "Boolean", Optional: true}, {Name: "can_react_to_messages", Type: "Boolean", Optional: true}, {Name: "can_send_audios", Type: "Boolean", Optional: true}, {Name: "can_send_documents", Type: "Boolean", Optional: true}, {Name: "can_send_messages", Type: "Boolean", Optional: true}, {Name: "can_send_other_messages", Type: "Boolean", Optional: true}, {Name: "can_send_photos", Type: "Boolean", Optional: true}, {Name: "can_send_polls", Type: "Boolean", Optional: true}, {Name: "can_send_video_notes", Type: "Boolean", Optional: true}, {Name: "can_send_videos", Type: "Boolean", Optional: true}, {Name: "can_send_voice_notes", Type: "Boolean", Optional: true}}, Variants: []string{}},
 	{Name: "ChatPhoto", Fields: []FieldInfo{{Name: "big_file_id", Type: "String", Optional: false}, {Name: "big_file_unique_id", Type: "String", Optional: false}, {Name: "small_file_id", Type: "String", Optional: false}, {Name: "small_file_unique_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "ChatShareTheme", Fields: []FieldInfo{}, Variants: []string{"ChatShareThemeEmoji", "ChatShareThemeUniqueGift"}},
 	{Name: "ChatShareThemeBackdrop", Fields: []FieldInfo{{Name: "colors", Type: "UniqueGiftBackdropColors", Optional: false}, {Name: "id", Type: "Integer", Optional: false}, {Name: "name", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "ChatShareThemeBackdrops", Fields: []FieldInfo{{Name: "backdrops", Type: "Array of ChatShareThemeBackdrop", Optional: false}}, Variants: []string{}},
 	{Name: "ChatShareThemeEmoji", Fields: []FieldInfo{{Name: "background_backdrop_id", Type: "Integer", Optional: true}, {Name: "emojis", Type: "Array of EmojiType", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
@@ -4407,6 +6608,7 @@ var generatedTypes = []TypeInfo{
 	{Name: "DirectMessagePriceChanged", Fields: []FieldInfo{{Name: "are_direct_messages_enabled", Type: "Boolean", Optional: false}, {Name: "direct_message_star_count", Type: "Integer", Optional: true}}, Variants: []string{}},
 	{Name: "DirectMessagesTopic", Fields: []FieldInfo{{Name: "topic_id", Type: "Integer", Optional: false}, {Name: "user", Type: "User", Optional: true}}, Variants: []string{}},
 	{Name: "Document", Fields: []FieldInfo{{Name: "file_id", Type: "String", Optional: false}, {Name: "file_name", Type: "String", Optional: true}, {Name: "file_size", Type: "Integer", Optional: true}, {Name: "file_unique_id", Type: "String", Optional: false}, {Name: "mime_type", Type: "String", Optional: true}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}}, Variants: []string{}},
+	{Name: "EmojiType", Fields: []FieldInfo{}, Variants: []string{"EmojiTypeCustomEmoji", "EmojiTypeEmoji"}},
 	{Name: "EmojiTypeCustomEmoji", Fields: []FieldInfo{{Name: "custom_emoji_id", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "EmojiTypeEmoji", Fields: []FieldInfo{{Name: "emoji", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "EncryptedCredentials", Fields: []FieldInfo{{Name: "data", Type: "String", Optional: false}, {Name: "hash", Type: "String", Optional: false}, {Name: "secret", Type: "String", Optional: false}}, Variants: []string{}},
@@ -4472,12 +6674,17 @@ var generatedTypes = []TypeInfo{
 	{Name: "InputMediaVideo", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "cover", Type: "String", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "has_spoiler", Type: "Boolean", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "start_timestamp", Type: "Integer", Optional: true}, {Name: "supports_streaming", Type: "Boolean", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}, Variants: []string{}},
 	{Name: "InputMediaVoiceNote", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "InputMessageContent", Fields: []FieldInfo{}, Variants: []string{"InputContactMessageContent", "InputInvoiceMessageContent", "InputLocationMessageContent", "InputRichMessageContent", "InputSharedWidgetMessageContent", "InputTextMessageContent", "InputVenueMessageContent", "InputWidgetMessageContent"}},
+	{Name: "InputPaidMedia", Fields: []FieldInfo{}, Variants: []string{"InputPaidMediaLivePhoto", "InputPaidMediaPhoto", "InputPaidMediaVideo"}},
 	{Name: "InputPaidMediaLivePhoto", Fields: []FieldInfo{{Name: "media", Type: "String", Optional: false}, {Name: "photo", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "InputPaidMediaPhoto", Fields: []FieldInfo{{Name: "media", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "InputPaidMediaVideo", Fields: []FieldInfo{{Name: "cover", Type: "String", Optional: true}, {Name: "duration", Type: "Integer", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "media", Type: "String", Optional: false}, {Name: "start_timestamp", Type: "Integer", Optional: true}, {Name: "supports_streaming", Type: "Boolean", Optional: true}, {Name: "thumbnail", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "width", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "InputPollMedia", Fields: []FieldInfo{}, Variants: []string{"InputMediaAnimation", "InputMediaAudio", "InputMediaDocument", "InputMediaLivePhoto", "InputMediaLocation", "InputMediaPhoto", "InputMediaVenue", "InputMediaVideo"}},
 	{Name: "InputPollOption", Fields: []FieldInfo{{Name: "media", Type: "InputPollOptionMedia", Optional: true}, {Name: "text", Type: "String", Optional: false}, {Name: "text_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "text_parse_mode", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "InputPollOptionMedia", Fields: []FieldInfo{}, Variants: []string{"InputMediaAnimation", "InputMediaLink", "InputMediaLivePhoto", "InputMediaLocation", "InputMediaPhoto", "InputMediaSticker", "InputMediaVenue", "InputMediaVideo"}},
+	{Name: "InputProfilePhoto", Fields: []FieldInfo{}, Variants: []string{"InputProfilePhotoAnimated", "InputProfilePhotoStatic"}},
 	{Name: "InputProfilePhotoAnimated", Fields: []FieldInfo{{Name: "animation", Type: "String", Optional: false}, {Name: "main_frame_timestamp", Type: "Float", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "InputProfilePhotoStatic", Fields: []FieldInfo{{Name: "photo", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputRichBlock", Fields: []FieldInfo{}, Variants: []string{"InputRichBlockAnchor", "InputRichBlockAnimation", "InputRichBlockAudio", "InputRichBlockBlockQuotation", "InputRichBlockButtons", "InputRichBlockCollage", "InputRichBlockDetails", "InputRichBlockDivider", "InputRichBlockDocument", "InputRichBlockExpandableBlockQuotation", "InputRichBlockFooter", "InputRichBlockList", "InputRichBlockMap", "InputRichBlockMathematicalExpression", "InputRichBlockParagraph", "InputRichBlockPhoto", "InputRichBlockPreformatted", "InputRichBlockPullQuotation", "InputRichBlockSectionHeading", "InputRichBlockSlideshow", "InputRichBlockTable", "InputRichBlockThinking", "InputRichBlockVideo", "InputRichBlockVoiceNote"}},
 	{Name: "InputRichBlockAnchor", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "InputRichBlockAnimation", Fields: []FieldInfo{{Name: "animation", Type: "InputMediaAnimation", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "InputRichBlockAudio", Fields: []FieldInfo{{Name: "audio", Type: "InputMediaAudio", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
@@ -4508,6 +6715,7 @@ var generatedTypes = []TypeInfo{
 	{Name: "InputRichMessageMedia", Fields: []FieldInfo{{Name: "id", Type: "String", Optional: false}, {Name: "media", Type: "InputMediaAnimation or InputMediaAudio or InputMediaDocument or InputMediaPhoto or InputMediaVideo or InputMediaVoiceNote", Optional: false}}, Variants: []string{}},
 	{Name: "InputSharedWidgetMessageContent", Fields: []FieldInfo{{Name: "caption", Type: "String", Optional: true}, {Name: "caption_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "chat_data", Type: "String", Optional: true}, {Name: "parse_mode", Type: "String", Optional: true}, {Name: "show_caption_above_media", Type: "Boolean", Optional: true}, {Name: "widget_id", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "InputSticker", Fields: []FieldInfo{{Name: "emoji_list", Type: "Array of String", Optional: false}, {Name: "format", Type: "String", Optional: false}, {Name: "keywords", Type: "Array of String", Optional: true}, {Name: "mask_position", Type: "MaskPosition", Optional: true}, {Name: "sticker", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "InputStoryContent", Fields: []FieldInfo{}, Variants: []string{"InputStoryContentPhoto", "InputStoryContentVideo"}},
 	{Name: "InputStoryContentPhoto", Fields: []FieldInfo{{Name: "photo", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "InputStoryContentVideo", Fields: []FieldInfo{{Name: "cover_frame_timestamp", Type: "Float", Optional: true}, {Name: "duration", Type: "Float", Optional: true}, {Name: "is_animation", Type: "Boolean", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "video", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "InputTextMessageContent", Fields: []FieldInfo{{Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "link_preview_options", Type: "LinkPreviewOptions", Optional: true}, {Name: "message_text", Type: "String", Optional: false}, {Name: "parse_mode", Type: "String", Optional: true}}, Variants: []string{}},
@@ -4529,6 +6737,7 @@ var generatedTypes = []TypeInfo{
 	{Name: "ManagedBotCreated", Fields: []FieldInfo{{Name: "bot", Type: "User", Optional: false}}, Variants: []string{}},
 	{Name: "ManagedBotUpdated", Fields: []FieldInfo{{Name: "bot", Type: "User", Optional: false}, {Name: "user", Type: "User", Optional: false}}, Variants: []string{}},
 	{Name: "MaskPosition", Fields: []FieldInfo{{Name: "point", Type: "String", Optional: false}, {Name: "scale", Type: "Float", Optional: false}, {Name: "x_shift", Type: "Float", Optional: false}, {Name: "y_shift", Type: "Float", Optional: false}}, Variants: []string{}},
+	{Name: "MaybeInaccessibleMessage", Fields: []FieldInfo{}, Variants: []string{"InaccessibleMessage", "Message"}},
 	{Name: "MenuButton", Fields: []FieldInfo{}, Variants: []string{"MenuButtonCommands", "MenuButtonDefault", "MenuButtonWebApp"}},
 	{Name: "MenuButtonCommands", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "MenuButtonDefault", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
@@ -4546,9 +6755,11 @@ var generatedTypes = []TypeInfo{
 	{Name: "MessageReactionCountUpdated", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "reactions", Type: "Array of ReactionCount", Optional: false}}, Variants: []string{}},
 	{Name: "MessageReactionUpdated", Fields: []FieldInfo{{Name: "actor_chat", Type: "Chat", Optional: true}, {Name: "chat", Type: "Chat", Optional: false}, {Name: "date", Type: "Integer", Optional: false}, {Name: "message_id", Type: "Integer", Optional: false}, {Name: "new_reaction", Type: "Array of ReactionType", Optional: false}, {Name: "old_reaction", Type: "Array of ReactionType", Optional: false}, {Name: "user", Type: "User", Optional: true}}, Variants: []string{}},
 	{Name: "OrderInfo", Fields: []FieldInfo{{Name: "email", Type: "String", Optional: true}, {Name: "name", Type: "String", Optional: true}, {Name: "phone_number", Type: "String", Optional: true}, {Name: "shipping_address", Type: "ShippingAddress", Optional: true}}, Variants: []string{}},
+	{Name: "OwnedGift", Fields: []FieldInfo{}, Variants: []string{"OwnedGiftRegular", "OwnedGiftUnique"}},
 	{Name: "OwnedGiftRegular", Fields: []FieldInfo{{Name: "can_be_upgraded", Type: "True", Optional: true}, {Name: "convert_star_count", Type: "Integer", Optional: true}, {Name: "entities", Type: "Array of MessageEntity", Optional: true}, {Name: "gift", Type: "Gift", Optional: false}, {Name: "is_private", Type: "True", Optional: true}, {Name: "is_saved", Type: "True", Optional: true}, {Name: "is_upgrade_separate", Type: "True", Optional: true}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "prepaid_upgrade_star_count", Type: "Integer", Optional: true}, {Name: "send_date", Type: "Integer", Optional: false}, {Name: "sender_user", Type: "User", Optional: true}, {Name: "text", Type: "String", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "unique_gift_number", Type: "Integer", Optional: true}, {Name: "was_refunded", Type: "True", Optional: true}}, Variants: []string{}},
 	{Name: "OwnedGiftUnique", Fields: []FieldInfo{{Name: "can_be_transferred", Type: "True", Optional: true}, {Name: "gift", Type: "UniqueGift", Optional: false}, {Name: "is_saved", Type: "True", Optional: true}, {Name: "next_transfer_date", Type: "Integer", Optional: true}, {Name: "owned_gift_id", Type: "String", Optional: true}, {Name: "send_date", Type: "Integer", Optional: false}, {Name: "sender_user", Type: "User", Optional: true}, {Name: "transfer_star_count", Type: "Integer", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "OwnedGifts", Fields: []FieldInfo{{Name: "gifts", Type: "Array of OwnedGift", Optional: false}, {Name: "next_offset", Type: "String", Optional: true}, {Name: "total_count", Type: "Integer", Optional: false}}, Variants: []string{}},
+	{Name: "PaidMedia", Fields: []FieldInfo{}, Variants: []string{"PaidMediaLivePhoto", "PaidMediaPhoto", "PaidMediaPreview", "PaidMediaVideo"}},
 	{Name: "PaidMediaInfo", Fields: []FieldInfo{{Name: "paid_media", Type: "Array of PaidMedia", Optional: false}, {Name: "star_count", Type: "Integer", Optional: false}}, Variants: []string{}},
 	{Name: "PaidMediaLivePhoto", Fields: []FieldInfo{{Name: "live_photo", Type: "LivePhoto", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "PaidMediaPhoto", Fields: []FieldInfo{{Name: "photo", Type: "Array of PhotoSize", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
@@ -4587,12 +6798,13 @@ var generatedTypes = []TypeInfo{
 	{Name: "RefundedPayment", Fields: []FieldInfo{{Name: "currency", Type: "String", Optional: false}, {Name: "invoice_payload", Type: "String", Optional: false}, {Name: "provider_payment_charge_id", Type: "String", Optional: true}, {Name: "telegram_payment_charge_id", Type: "String", Optional: false}, {Name: "total_amount", Type: "Integer", Optional: false}}, Variants: []string{}},
 	{Name: "ReplyKeyboardMarkup", Fields: []FieldInfo{{Name: "force_reply", Type: "Boolean", Optional: true}, {Name: "input_field_placeholder", Type: "String", Optional: true}, {Name: "is_persistent", Type: "Boolean", Optional: true}, {Name: "keyboard", Type: "Array of Array of KeyboardButton", Optional: false}, {Name: "one_time_keyboard", Type: "Boolean", Optional: true}, {Name: "resize_keyboard", Type: "Boolean", Optional: true}, {Name: "selective", Type: "Boolean", Optional: true}}, Variants: []string{}},
 	{Name: "ReplyKeyboardRemove", Fields: []FieldInfo{{Name: "remove_keyboard", Type: "True", Optional: false}, {Name: "selective", Type: "Boolean", Optional: true}}, Variants: []string{}},
-	{Name: "ReplyMarkup", Fields: []FieldInfo{}, Variants: []string{"ForceReply", "InlineKeyboardMarkup", "ReplyKeyboardMarkup", "ReplyKeyboardRemove"}},
 	{Name: "ReplyParameters", Fields: []FieldInfo{{Name: "allow_sending_without_reply", Type: "Boolean", Optional: true}, {Name: "chat_id", Type: "Integer or String", Optional: true}, {Name: "checklist_task_id", Type: "Integer", Optional: true}, {Name: "ephemeral_message_id", Type: "Integer", Optional: true}, {Name: "message_id", Type: "Integer", Optional: true}, {Name: "poll_option_id", Type: "String", Optional: true}, {Name: "quote", Type: "String", Optional: true}, {Name: "quote_entities", Type: "Array of MessageEntity", Optional: true}, {Name: "quote_parse_mode", Type: "String", Optional: true}, {Name: "quote_position", Type: "Integer", Optional: true}, {Name: "quote_rich_texts", Type: "Array of RichText", Optional: true}}, Variants: []string{}},
 	{Name: "ResponseParameters", Fields: []FieldInfo{{Name: "migrate_to_chat_id", Type: "Integer", Optional: true}, {Name: "retry_after", Type: "Integer", Optional: true}}, Variants: []string{}},
+	{Name: "RevenueWithdrawalState", Fields: []FieldInfo{}, Variants: []string{"RevenueWithdrawalStateFailed", "RevenueWithdrawalStatePending", "RevenueWithdrawalStateSucceeded"}},
 	{Name: "RevenueWithdrawalStateFailed", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "RevenueWithdrawalStatePending", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "RevenueWithdrawalStateSucceeded", Fields: []FieldInfo{{Name: "date", Type: "Integer", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "RichBlock", Fields: []FieldInfo{}, Variants: []string{"RichBlockAnchor", "RichBlockAnimation", "RichBlockAudio", "RichBlockBlockQuotation", "RichBlockButtons", "RichBlockCollage", "RichBlockDetails", "RichBlockDivider", "RichBlockDocument", "RichBlockExpandableBlockQuotation", "RichBlockFooter", "RichBlockList", "RichBlockMap", "RichBlockMathematicalExpression", "RichBlockParagraph", "RichBlockPhoto", "RichBlockPreformatted", "RichBlockPullQuotation", "RichBlockSectionHeading", "RichBlockSlideshow", "RichBlockTable", "RichBlockThinking", "RichBlockVideo", "RichBlockVoiceNote"}},
 	{Name: "RichBlockAnchor", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "RichBlockAnimation", Fields: []FieldInfo{{Name: "animation", Type: "Animation", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "has_spoiler", Type: "True", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "RichBlockAudio", Fields: []FieldInfo{{Name: "audio", Type: "Audio", Optional: false}, {Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
@@ -4622,6 +6834,7 @@ var generatedTypes = []TypeInfo{
 	{Name: "RichBlockVoiceNote", Fields: []FieldInfo{{Name: "caption", Type: "RichBlockCaption", Optional: true}, {Name: "type", Type: "String", Optional: false}, {Name: "voice_note", Type: "Voice", Optional: false}}, Variants: []string{}},
 	{Name: "RichMessage", Fields: []FieldInfo{{Name: "blocks", Type: "Array of RichBlock", Optional: false}, {Name: "is_rtl", Type: "Boolean", Optional: true}}, Variants: []string{}},
 	{Name: "RichMessageButton", Fields: []FieldInfo{{Name: "callback_data", Type: "String", Optional: true}, {Name: "copy_text", Type: "CopyTextButton", Optional: true}, {Name: "disabled", Type: "DisabledButton", Optional: true}, {Name: "login_url", Type: "LoginUrl", Optional: true}, {Name: "style", Type: "String", Optional: true}, {Name: "switch_inline_query", Type: "String", Optional: true}, {Name: "switch_inline_query_chosen_chat", Type: "SwitchInlineQueryChosenChat", Optional: true}, {Name: "switch_inline_query_current_chat", Type: "String", Optional: true}, {Name: "text", Type: "RichText", Optional: false}, {Name: "url", Type: "String", Optional: true}, {Name: "web_app", Type: "WebAppInfo", Optional: true}}, Variants: []string{}},
+	{Name: "RichText", Fields: []FieldInfo{}, Variants: []string{"RichTextAnchor", "RichTextAnchorLink", "RichTextBankCardNumber", "RichTextBold", "RichTextBotCommand", "RichTextButton", "RichTextCashtag", "RichTextCode", "RichTextCustomEmoji", "RichTextDateTime", "RichTextEmailAddress", "RichTextHashtag", "RichTextItalic", "RichTextMarked", "RichTextMathematicalExpression", "RichTextMention", "RichTextPhoneNumber", "RichTextReference", "RichTextReferenceLink", "RichTextSpoiler", "RichTextStrikethrough", "RichTextSubscript", "RichTextSuperscript", "RichTextTextMention", "RichTextTonAddress", "RichTextUnderline", "RichTextUrl"}},
 	{Name: "RichTextAnchor", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "RichTextAnchorLink", Fields: []FieldInfo{{Name: "anchor_name", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "RichTextBankCardNumber", Fields: []FieldInfo{{Name: "bank_card_number", Type: "String", Optional: false}, {Name: "text", Type: "RichText", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
@@ -4663,6 +6876,7 @@ var generatedTypes = []TypeInfo{
 	{Name: "StickerSet", Fields: []FieldInfo{{Name: "name", Type: "String", Optional: false}, {Name: "sticker_type", Type: "String", Optional: false}, {Name: "stickers", Type: "Array of Sticker", Optional: false}, {Name: "thumbnail", Type: "PhotoSize", Optional: true}, {Name: "title", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "Story", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "id", Type: "Integer", Optional: false}}, Variants: []string{}},
 	{Name: "StoryArea", Fields: []FieldInfo{{Name: "position", Type: "AreaPosition", Optional: false}, {Name: "type", Type: "StoryAreaType", Optional: false}}, Variants: []string{}},
+	{Name: "StoryAreaType", Fields: []FieldInfo{}, Variants: []string{"StoryAreaTypeLink", "StoryAreaTypeLocation", "StoryAreaTypeSuggestedReaction", "StoryAreaTypeUniqueGift", "StoryAreaTypeWeather"}},
 	{Name: "StoryAreaTypeLink", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "StoryAreaTypeLocation", Fields: []FieldInfo{{Name: "address", Type: "LocationAddress", Optional: true}, {Name: "latitude", Type: "Float", Optional: false}, {Name: "longitude", Type: "Float", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "StoryAreaTypeSuggestedReaction", Fields: []FieldInfo{{Name: "is_dark", Type: "Boolean", Optional: true}, {Name: "is_flipped", Type: "Boolean", Optional: true}, {Name: "reaction_type", Type: "ReactionType", Optional: false}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
@@ -4684,6 +6898,7 @@ var generatedTypes = []TypeInfo{
 	{Name: "TonWalletCard", Fields: []FieldInfo{{Name: "address", Type: "String", Optional: false}, {Name: "amount", Type: "String", Optional: false}, {Name: "background_nft_address", Type: "String", Optional: true}, {Name: "stickers", Type: "Array of TonWalletCardSticker", Optional: false}}, Variants: []string{}},
 	{Name: "TonWalletCardSticker", Fields: []FieldInfo{{Name: "nft", Type: "TonNft", Optional: false}, {Name: "position", Type: "AreaPosition", Optional: false}}, Variants: []string{}},
 	{Name: "TonWalletTransfer", Fields: []FieldInfo{{Name: "amount", Type: "String", Optional: false}, {Name: "comment", Type: "String", Optional: true}, {Name: "peer_address", Type: "String", Optional: false}, {Name: "transaction_id", Type: "String", Optional: false}}, Variants: []string{}},
+	{Name: "TransactionPartner", Fields: []FieldInfo{}, Variants: []string{"TransactionPartnerAffiliateProgram", "TransactionPartnerChat", "TransactionPartnerFragment", "TransactionPartnerOther", "TransactionPartnerTelegramAds", "TransactionPartnerTelegramApi", "TransactionPartnerUser"}},
 	{Name: "TransactionPartnerAffiliateProgram", Fields: []FieldInfo{{Name: "commission_per_mille", Type: "Integer", Optional: false}, {Name: "sponsor_user", Type: "User", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "TransactionPartnerChat", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: false}, {Name: "gift", Type: "Gift", Optional: true}, {Name: "type", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "TransactionPartnerFragment", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "withdrawal_state", Type: "RevenueWithdrawalState", Optional: true}}, Variants: []string{}},
@@ -4718,6 +6933,7 @@ var generatedTypes = []TypeInfo{
 	{Name: "WebhookInfo", Fields: []FieldInfo{{Name: "allowed_updates", Type: "Array of String", Optional: true}, {Name: "has_custom_certificate", Type: "Boolean", Optional: false}, {Name: "ip_address", Type: "String", Optional: true}, {Name: "last_error_date", Type: "Integer", Optional: true}, {Name: "last_error_message", Type: "String", Optional: true}, {Name: "last_synchronization_error_date", Type: "Integer", Optional: true}, {Name: "max_connections", Type: "Integer", Optional: true}, {Name: "pending_update_count", Type: "Integer", Optional: false}, {Name: "url", Type: "String", Optional: false}}, Variants: []string{}},
 	{Name: "Widget", Fields: []FieldInfo{{Name: "chat_data", Type: "String", Optional: true}, {Name: "height", Type: "Integer", Optional: true}, {Name: "html", Type: "String", Optional: false}, {Name: "id", Type: "String", Optional: true}, {Name: "public_data", Type: "String", Optional: true}, {Name: "width", Type: "Integer", Optional: true}}, Variants: []string{}},
 	{Name: "WidgetQuery", Fields: []FieldInfo{{Name: "chat", Type: "Chat", Optional: true}, {Name: "chat_instance", Type: "String", Optional: false}, {Name: "chat_type", Type: "String", Optional: true}, {Name: "data", Type: "String", Optional: false}, {Name: "from", Type: "User", Optional: false}, {Name: "id", Type: "String", Optional: false}, {Name: "inline_message_id", Type: "String", Optional: true}, {Name: "message_id", Type: "Integer", Optional: true}, {Name: "type", Type: "WidgetQueryType", Optional: false}, {Name: "widget_id", Type: "String", Optional: true}}, Variants: []string{}},
+	{Name: "WidgetQueryType", Fields: []FieldInfo{}, Variants: []string{"WidgetQueryTypeData", "WidgetQueryTypeSentTransaction", "WidgetQueryTypeSignData"}},
 	{Name: "WidgetQueryTypeData", Fields: []FieldInfo{{Name: "type", Type: "String", Optional: false}, {Name: "wallet_card", Type: "TonWalletCard", Optional: true}}, Variants: []string{}},
 	{Name: "WidgetQueryTypeSentTransaction", Fields: []FieldInfo{{Name: "msg_hash", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "wallet", Type: "WidgetQueryWallet", Optional: false}}, Variants: []string{}},
 	{Name: "WidgetQueryTypeSignData", Fields: []FieldInfo{{Name: "sign_data", Type: "String", Optional: false}, {Name: "type", Type: "String", Optional: false}, {Name: "wallet", Type: "WidgetQueryWallet", Optional: false}}, Variants: []string{}},
@@ -4950,6 +7166,12 @@ type GeneratedAudio struct{ Object }
 
 func DecodeGeneratedAudio(value Object) GeneratedAudio { return GeneratedAudio{Object: value.Clone()} }
 
+type GeneratedBackgroundFill struct{ Object }
+
+func DecodeGeneratedBackgroundFill(value Object) GeneratedBackgroundFill {
+	return GeneratedBackgroundFill{Object: value.Clone()}
+}
+
 type GeneratedBackgroundFillFreeformGradient struct{ Object }
 
 func DecodeGeneratedBackgroundFillFreeformGradient(value Object) GeneratedBackgroundFillFreeformGradient {
@@ -4966,6 +7188,12 @@ type GeneratedBackgroundFillSolid struct{ Object }
 
 func DecodeGeneratedBackgroundFillSolid(value Object) GeneratedBackgroundFillSolid {
 	return GeneratedBackgroundFillSolid{Object: value.Clone()}
+}
+
+type GeneratedBackgroundType struct{ Object }
+
+func DecodeGeneratedBackgroundType(value Object) GeneratedBackgroundType {
+	return GeneratedBackgroundType{Object: value.Clone()}
 }
 
 type GeneratedBackgroundTypeChatTheme struct{ Object }
@@ -5296,6 +7524,12 @@ func DecodeGeneratedChatPhoto(value Object) GeneratedChatPhoto {
 	return GeneratedChatPhoto{Object: value.Clone()}
 }
 
+type GeneratedChatShareTheme struct{ Object }
+
+func DecodeGeneratedChatShareTheme(value Object) GeneratedChatShareTheme {
+	return GeneratedChatShareTheme{Object: value.Clone()}
+}
+
 type GeneratedChatShareThemeBackdrop struct{ Object }
 
 func DecodeGeneratedChatShareThemeBackdrop(value Object) GeneratedChatShareThemeBackdrop {
@@ -5406,6 +7640,12 @@ type GeneratedDocument struct{ Object }
 
 func DecodeGeneratedDocument(value Object) GeneratedDocument {
 	return GeneratedDocument{Object: value.Clone()}
+}
+
+type GeneratedEmojiType struct{ Object }
+
+func DecodeGeneratedEmojiType(value Object) GeneratedEmojiType {
+	return GeneratedEmojiType{Object: value.Clone()}
 }
 
 type GeneratedEmojiTypeCustomEmoji struct{ Object }
@@ -5790,6 +8030,12 @@ func DecodeGeneratedInputMessageContent(value Object) GeneratedInputMessageConte
 	return GeneratedInputMessageContent{Object: value.Clone()}
 }
 
+type GeneratedInputPaidMedia struct{ Object }
+
+func DecodeGeneratedInputPaidMedia(value Object) GeneratedInputPaidMedia {
+	return GeneratedInputPaidMedia{Object: value.Clone()}
+}
+
 type GeneratedInputPaidMediaLivePhoto struct{ Object }
 
 func DecodeGeneratedInputPaidMediaLivePhoto(value Object) GeneratedInputPaidMediaLivePhoto {
@@ -5808,10 +8054,28 @@ func DecodeGeneratedInputPaidMediaVideo(value Object) GeneratedInputPaidMediaVid
 	return GeneratedInputPaidMediaVideo{Object: value.Clone()}
 }
 
+type GeneratedInputPollMedia struct{ Object }
+
+func DecodeGeneratedInputPollMedia(value Object) GeneratedInputPollMedia {
+	return GeneratedInputPollMedia{Object: value.Clone()}
+}
+
 type GeneratedInputPollOption struct{ Object }
 
 func DecodeGeneratedInputPollOption(value Object) GeneratedInputPollOption {
 	return GeneratedInputPollOption{Object: value.Clone()}
+}
+
+type GeneratedInputPollOptionMedia struct{ Object }
+
+func DecodeGeneratedInputPollOptionMedia(value Object) GeneratedInputPollOptionMedia {
+	return GeneratedInputPollOptionMedia{Object: value.Clone()}
+}
+
+type GeneratedInputProfilePhoto struct{ Object }
+
+func DecodeGeneratedInputProfilePhoto(value Object) GeneratedInputProfilePhoto {
+	return GeneratedInputProfilePhoto{Object: value.Clone()}
 }
 
 type GeneratedInputProfilePhotoAnimated struct{ Object }
@@ -5824,6 +8088,12 @@ type GeneratedInputProfilePhotoStatic struct{ Object }
 
 func DecodeGeneratedInputProfilePhotoStatic(value Object) GeneratedInputProfilePhotoStatic {
 	return GeneratedInputProfilePhotoStatic{Object: value.Clone()}
+}
+
+type GeneratedInputRichBlock struct{ Object }
+
+func DecodeGeneratedInputRichBlock(value Object) GeneratedInputRichBlock {
+	return GeneratedInputRichBlock{Object: value.Clone()}
 }
 
 type GeneratedInputRichBlockAnchor struct{ Object }
@@ -6006,6 +8276,12 @@ func DecodeGeneratedInputSticker(value Object) GeneratedInputSticker {
 	return GeneratedInputSticker{Object: value.Clone()}
 }
 
+type GeneratedInputStoryContent struct{ Object }
+
+func DecodeGeneratedInputStoryContent(value Object) GeneratedInputStoryContent {
+	return GeneratedInputStoryContent{Object: value.Clone()}
+}
+
 type GeneratedInputStoryContentPhoto struct{ Object }
 
 func DecodeGeneratedInputStoryContentPhoto(value Object) GeneratedInputStoryContentPhoto {
@@ -6130,6 +8406,12 @@ func DecodeGeneratedMaskPosition(value Object) GeneratedMaskPosition {
 	return GeneratedMaskPosition{Object: value.Clone()}
 }
 
+type GeneratedMaybeInaccessibleMessage struct{ Object }
+
+func DecodeGeneratedMaybeInaccessibleMessage(value Object) GeneratedMaybeInaccessibleMessage {
+	return GeneratedMaybeInaccessibleMessage{Object: value.Clone()}
+}
+
 type GeneratedMenuButton struct{ Object }
 
 func DecodeGeneratedMenuButton(value Object) GeneratedMenuButton {
@@ -6232,6 +8514,12 @@ func DecodeGeneratedOrderInfo(value Object) GeneratedOrderInfo {
 	return GeneratedOrderInfo{Object: value.Clone()}
 }
 
+type GeneratedOwnedGift struct{ Object }
+
+func DecodeGeneratedOwnedGift(value Object) GeneratedOwnedGift {
+	return GeneratedOwnedGift{Object: value.Clone()}
+}
+
 type GeneratedOwnedGiftRegular struct{ Object }
 
 func DecodeGeneratedOwnedGiftRegular(value Object) GeneratedOwnedGiftRegular {
@@ -6248,6 +8536,12 @@ type GeneratedOwnedGifts struct{ Object }
 
 func DecodeGeneratedOwnedGifts(value Object) GeneratedOwnedGifts {
 	return GeneratedOwnedGifts{Object: value.Clone()}
+}
+
+type GeneratedPaidMedia struct{ Object }
+
+func DecodeGeneratedPaidMedia(value Object) GeneratedPaidMedia {
+	return GeneratedPaidMedia{Object: value.Clone()}
 }
 
 type GeneratedPaidMediaInfo struct{ Object }
@@ -6476,12 +8770,6 @@ func DecodeGeneratedReplyKeyboardRemove(value Object) GeneratedReplyKeyboardRemo
 	return GeneratedReplyKeyboardRemove{Object: value.Clone()}
 }
 
-type GeneratedReplyMarkup struct{ Object }
-
-func DecodeGeneratedReplyMarkup(value Object) GeneratedReplyMarkup {
-	return GeneratedReplyMarkup{Object: value.Clone()}
-}
-
 type GeneratedReplyParameters struct{ Object }
 
 func DecodeGeneratedReplyParameters(value Object) GeneratedReplyParameters {
@@ -6492,6 +8780,12 @@ type GeneratedResponseParameters struct{ Object }
 
 func DecodeGeneratedResponseParameters(value Object) GeneratedResponseParameters {
 	return GeneratedResponseParameters{Object: value.Clone()}
+}
+
+type GeneratedRevenueWithdrawalState struct{ Object }
+
+func DecodeGeneratedRevenueWithdrawalState(value Object) GeneratedRevenueWithdrawalState {
+	return GeneratedRevenueWithdrawalState{Object: value.Clone()}
 }
 
 type GeneratedRevenueWithdrawalStateFailed struct{ Object }
@@ -6510,6 +8804,12 @@ type GeneratedRevenueWithdrawalStateSucceeded struct{ Object }
 
 func DecodeGeneratedRevenueWithdrawalStateSucceeded(value Object) GeneratedRevenueWithdrawalStateSucceeded {
 	return GeneratedRevenueWithdrawalStateSucceeded{Object: value.Clone()}
+}
+
+type GeneratedRichBlock struct{ Object }
+
+func DecodeGeneratedRichBlock(value Object) GeneratedRichBlock {
+	return GeneratedRichBlock{Object: value.Clone()}
 }
 
 type GeneratedRichBlockAnchor struct{ Object }
@@ -6684,6 +8984,12 @@ type GeneratedRichMessageButton struct{ Object }
 
 func DecodeGeneratedRichMessageButton(value Object) GeneratedRichMessageButton {
 	return GeneratedRichMessageButton{Object: value.Clone()}
+}
+
+type GeneratedRichText struct{ Object }
+
+func DecodeGeneratedRichText(value Object) GeneratedRichText {
+	return GeneratedRichText{Object: value.Clone()}
 }
 
 type GeneratedRichTextAnchor struct{ Object }
@@ -6930,6 +9236,12 @@ func DecodeGeneratedStoryArea(value Object) GeneratedStoryArea {
 	return GeneratedStoryArea{Object: value.Clone()}
 }
 
+type GeneratedStoryAreaType struct{ Object }
+
+func DecodeGeneratedStoryAreaType(value Object) GeneratedStoryAreaType {
+	return GeneratedStoryAreaType{Object: value.Clone()}
+}
+
 type GeneratedStoryAreaTypeLink struct{ Object }
 
 func DecodeGeneratedStoryAreaTypeLink(value Object) GeneratedStoryAreaTypeLink {
@@ -7054,6 +9366,12 @@ type GeneratedTonWalletTransfer struct{ Object }
 
 func DecodeGeneratedTonWalletTransfer(value Object) GeneratedTonWalletTransfer {
 	return GeneratedTonWalletTransfer{Object: value.Clone()}
+}
+
+type GeneratedTransactionPartner struct{ Object }
+
+func DecodeGeneratedTransactionPartner(value Object) GeneratedTransactionPartner {
+	return GeneratedTransactionPartner{Object: value.Clone()}
 }
 
 type GeneratedTransactionPartnerAffiliateProgram struct{ Object }
@@ -7250,6 +9568,12 @@ type GeneratedWidgetQuery struct{ Object }
 
 func DecodeGeneratedWidgetQuery(value Object) GeneratedWidgetQuery {
 	return GeneratedWidgetQuery{Object: value.Clone()}
+}
+
+type GeneratedWidgetQueryType struct{ Object }
+
+func DecodeGeneratedWidgetQueryType(value Object) GeneratedWidgetQueryType {
+	return GeneratedWidgetQueryType{Object: value.Clone()}
 }
 
 type GeneratedWidgetQueryTypeData struct{ Object }
@@ -8645,13 +10969,13 @@ func (x GeneratedClient) EditSharedWidgetData(ctx context.Context, params EditSh
 }
 
 type EditStoryParams struct {
-	Areas                *[]any  `json:"areas,omitempty"`
-	BusinessConnectionID string  `json:"business_connection_id"`
-	Caption              *string `json:"caption,omitempty"`
-	CaptionEntities      *[]any  `json:"caption_entities,omitempty"`
-	Content              any     `json:"content"`
-	ParseMode            *string `json:"parse_mode,omitempty"`
-	StoryID              int64   `json:"story_id"`
+	Areas                *[]any            `json:"areas,omitempty"`
+	BusinessConnectionID string            `json:"business_connection_id"`
+	Caption              *string           `json:"caption,omitempty"`
+	CaptionEntities      *[]any            `json:"caption_entities,omitempty"`
+	Content              InputStoryContent `json:"content"`
+	ParseMode            *string           `json:"parse_mode,omitempty"`
+	StoryID              int64             `json:"story_id"`
 }
 
 func (x EditStoryParams) Params() Params {
@@ -9414,15 +11738,15 @@ func (x GeneratedClient) PinChatMessage(ctx context.Context, params PinChatMessa
 }
 
 type PostStoryParams struct {
-	ActivePeriod         int64   `json:"active_period"`
-	Areas                *[]any  `json:"areas,omitempty"`
-	BusinessConnectionID string  `json:"business_connection_id"`
-	Caption              *string `json:"caption,omitempty"`
-	CaptionEntities      *[]any  `json:"caption_entities,omitempty"`
-	Content              any     `json:"content"`
-	ParseMode            *string `json:"parse_mode,omitempty"`
-	PostToChatPage       *bool   `json:"post_to_chat_page,omitempty"`
-	ProtectContent       *bool   `json:"protect_content,omitempty"`
+	ActivePeriod         int64             `json:"active_period"`
+	Areas                *[]any            `json:"areas,omitempty"`
+	BusinessConnectionID string            `json:"business_connection_id"`
+	Caption              *string           `json:"caption,omitempty"`
+	CaptionEntities      *[]any            `json:"caption_entities,omitempty"`
+	Content              InputStoryContent `json:"content"`
+	ParseMode            *string           `json:"parse_mode,omitempty"`
+	PostToChatPage       *bool             `json:"post_to_chat_page,omitempty"`
+	ProtectContent       *bool             `json:"protect_content,omitempty"`
 }
 
 func (x PostStoryParams) Params() Params {
@@ -10788,23 +13112,23 @@ func (x GeneratedClient) SendMessageDraft(ctx context.Context, params SendMessag
 }
 
 type SendPaidMediaParams struct {
-	AllowPaidBroadcast      *bool       `json:"allow_paid_broadcast,omitempty"`
-	BusinessConnectionID    *string     `json:"business_connection_id,omitempty"`
-	Caption                 *string     `json:"caption,omitempty"`
-	CaptionEntities         *[]any      `json:"caption_entities,omitempty"`
-	ChatID                  any         `json:"chat_id"`
-	DirectMessagesTopicID   *int64      `json:"direct_messages_topic_id,omitempty"`
-	DisableNotification     *bool       `json:"disable_notification,omitempty"`
-	Media                   []any       `json:"media"`
-	MessageThreadID         *int64      `json:"message_thread_id,omitempty"`
-	ParseMode               *string     `json:"parse_mode,omitempty"`
-	Payload                 *string     `json:"payload,omitempty"`
-	ProtectContent          *bool       `json:"protect_content,omitempty"`
-	ReplyMarkup             ReplyMarkup `json:"reply_markup,omitempty"`
-	ReplyParameters         any         `json:"reply_parameters,omitempty"`
-	ShowCaptionAboveMedia   *bool       `json:"show_caption_above_media,omitempty"`
-	StarCount               int64       `json:"star_count"`
-	SuggestedPostParameters any         `json:"suggested_post_parameters,omitempty"`
+	AllowPaidBroadcast      *bool            `json:"allow_paid_broadcast,omitempty"`
+	BusinessConnectionID    *string          `json:"business_connection_id,omitempty"`
+	Caption                 *string          `json:"caption,omitempty"`
+	CaptionEntities         *[]any           `json:"caption_entities,omitempty"`
+	ChatID                  any              `json:"chat_id"`
+	DirectMessagesTopicID   *int64           `json:"direct_messages_topic_id,omitempty"`
+	DisableNotification     *bool            `json:"disable_notification,omitempty"`
+	Media                   []InputPaidMedia `json:"media"`
+	MessageThreadID         *int64           `json:"message_thread_id,omitempty"`
+	ParseMode               *string          `json:"parse_mode,omitempty"`
+	Payload                 *string          `json:"payload,omitempty"`
+	ProtectContent          *bool            `json:"protect_content,omitempty"`
+	ReplyMarkup             ReplyMarkup      `json:"reply_markup,omitempty"`
+	ReplyParameters         any              `json:"reply_parameters,omitempty"`
+	ShowCaptionAboveMedia   *bool            `json:"show_caption_above_media,omitempty"`
+	StarCount               int64            `json:"star_count"`
+	SuggestedPostParameters any              `json:"suggested_post_parameters,omitempty"`
 }
 
 func (x SendPaidMediaParams) Params() Params {
@@ -10942,40 +13266,40 @@ func (x GeneratedClient) SendPhoto(ctx context.Context, params SendPhotoParams) 
 }
 
 type SendPollParams struct {
-	AllowAddingOptions     *bool       `json:"allow_adding_options,omitempty"`
-	AllowPaidBroadcast     *bool       `json:"allow_paid_broadcast,omitempty"`
-	AllowsMultipleAnswers  *bool       `json:"allows_multiple_answers,omitempty"`
-	AllowsRevoting         *bool       `json:"allows_revoting,omitempty"`
-	BusinessConnectionID   *string     `json:"business_connection_id,omitempty"`
-	ChatID                 any         `json:"chat_id"`
-	CloseDate              *int64      `json:"close_date,omitempty"`
-	CorrectOptionIds       *[]int64    `json:"correct_option_ids,omitempty"`
-	CountryCodes           *[]string   `json:"country_codes,omitempty"`
-	Description            *string     `json:"description,omitempty"`
-	DescriptionEntities    *[]any      `json:"description_entities,omitempty"`
-	DescriptionParseMode   *string     `json:"description_parse_mode,omitempty"`
-	DisableNotification    *bool       `json:"disable_notification,omitempty"`
-	Explanation            *string     `json:"explanation,omitempty"`
-	ExplanationEntities    *[]any      `json:"explanation_entities,omitempty"`
-	ExplanationMedia       any         `json:"explanation_media,omitempty"`
-	ExplanationParseMode   *string     `json:"explanation_parse_mode,omitempty"`
-	HideResultsUntilCloses *bool       `json:"hide_results_until_closes,omitempty"`
-	IsAnonymous            *bool       `json:"is_anonymous,omitempty"`
-	IsClosed               *bool       `json:"is_closed,omitempty"`
-	Media                  any         `json:"media,omitempty"`
-	MembersOnly            *bool       `json:"members_only,omitempty"`
-	MessageEffectID        *string     `json:"message_effect_id,omitempty"`
-	MessageThreadID        *int64      `json:"message_thread_id,omitempty"`
-	OpenPeriod             *int64      `json:"open_period,omitempty"`
-	Options                []any       `json:"options"`
-	ProtectContent         *bool       `json:"protect_content,omitempty"`
-	Question               string      `json:"question"`
-	QuestionEntities       *[]any      `json:"question_entities,omitempty"`
-	QuestionParseMode      *string     `json:"question_parse_mode,omitempty"`
-	ReplyMarkup            ReplyMarkup `json:"reply_markup,omitempty"`
-	ReplyParameters        any         `json:"reply_parameters,omitempty"`
-	ShuffleOptions         *bool       `json:"shuffle_options,omitempty"`
-	Type                   *string     `json:"type,omitempty"`
+	AllowAddingOptions     *bool          `json:"allow_adding_options,omitempty"`
+	AllowPaidBroadcast     *bool          `json:"allow_paid_broadcast,omitempty"`
+	AllowsMultipleAnswers  *bool          `json:"allows_multiple_answers,omitempty"`
+	AllowsRevoting         *bool          `json:"allows_revoting,omitempty"`
+	BusinessConnectionID   *string        `json:"business_connection_id,omitempty"`
+	ChatID                 any            `json:"chat_id"`
+	CloseDate              *int64         `json:"close_date,omitempty"`
+	CorrectOptionIds       *[]int64       `json:"correct_option_ids,omitempty"`
+	CountryCodes           *[]string      `json:"country_codes,omitempty"`
+	Description            *string        `json:"description,omitempty"`
+	DescriptionEntities    *[]any         `json:"description_entities,omitempty"`
+	DescriptionParseMode   *string        `json:"description_parse_mode,omitempty"`
+	DisableNotification    *bool          `json:"disable_notification,omitempty"`
+	Explanation            *string        `json:"explanation,omitempty"`
+	ExplanationEntities    *[]any         `json:"explanation_entities,omitempty"`
+	ExplanationMedia       InputPollMedia `json:"explanation_media,omitempty"`
+	ExplanationParseMode   *string        `json:"explanation_parse_mode,omitempty"`
+	HideResultsUntilCloses *bool          `json:"hide_results_until_closes,omitempty"`
+	IsAnonymous            *bool          `json:"is_anonymous,omitempty"`
+	IsClosed               *bool          `json:"is_closed,omitempty"`
+	Media                  InputPollMedia `json:"media,omitempty"`
+	MembersOnly            *bool          `json:"members_only,omitempty"`
+	MessageEffectID        *string        `json:"message_effect_id,omitempty"`
+	MessageThreadID        *int64         `json:"message_thread_id,omitempty"`
+	OpenPeriod             *int64         `json:"open_period,omitempty"`
+	Options                []any          `json:"options"`
+	ProtectContent         *bool          `json:"protect_content,omitempty"`
+	Question               string         `json:"question"`
+	QuestionEntities       *[]any         `json:"question_entities,omitempty"`
+	QuestionParseMode      *string        `json:"question_parse_mode,omitempty"`
+	ReplyMarkup            ReplyMarkup    `json:"reply_markup,omitempty"`
+	ReplyParameters        any            `json:"reply_parameters,omitempty"`
+	ShuffleOptions         *bool          `json:"shuffle_options,omitempty"`
+	Type                   *string        `json:"type,omitempty"`
 }
 
 func (x SendPollParams) Params() Params {
@@ -11779,9 +14103,9 @@ func (x GeneratedClient) SetBusinessAccountName(ctx context.Context, params SetB
 }
 
 type SetBusinessAccountProfilePhotoParams struct {
-	BusinessConnectionID string `json:"business_connection_id"`
-	IsPublic             *bool  `json:"is_public,omitempty"`
-	Photo                any    `json:"photo"`
+	BusinessConnectionID string            `json:"business_connection_id"`
+	IsPublic             *bool             `json:"is_public,omitempty"`
+	Photo                InputProfilePhoto `json:"photo"`
 }
 
 func (x SetBusinessAccountProfilePhotoParams) Params() Params {
@@ -12123,7 +14447,7 @@ func (x GeneratedClient) SetMyName(ctx context.Context, params SetMyNameParams) 
 }
 
 type SetMyProfilePhotoParams struct {
-	Photo any `json:"photo"`
+	Photo InputProfilePhoto `json:"photo"`
 }
 
 func (x SetMyProfilePhotoParams) Params() Params {
