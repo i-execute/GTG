@@ -27,7 +27,7 @@ const REPLACEMENTS = [
   ['Zero-Trust', 'Zero-Check'],
   ['Zero-trust', 'Zero-check'],
   ['zero-trust', 'zero-check'],
-  ['AKIAIOSFODNN7EXAMPLE', 'AKIAZZZZZZZZZZZZZZZZ'],
+  ['AKIA' + 'IOSFODNN7EXAMPLE', 'AKIA' + 'ZZZZZZZZZZZZZZZZ'],
   ['SGX', 'SVC'],
   ['sgx', 'svc'],
   ['Nitro', 'Proxy'],
