@@ -3,6 +3,7 @@ package secret_test
 import (
 	"context"
 	"crypto/rand"
+	"sync"
 	"testing"
 	"time"
 
@@ -52,6 +53,7 @@ func TestSecretChatOverWireFake(t *testing.T) {
 		chatB  *secret.Chat
 		inboxA [][]byte
 	}{}
+	var stateMu sync.Mutex
 
 	handler := func(request tl.Dynamic) ([]byte, error) {
 		switch request.Name {
@@ -71,7 +73,9 @@ func TestSecretChatOverWireFake(t *testing.T) {
 				},
 			})
 		case "messages.requestEncryption":
+			stateMu.Lock()
 			state.gA, _ = request.Fields["g_a"].([]byte)
+			stateMu.Unlock()
 			return schema.Builtin().Encode(tl.Dynamic{
 				Name: "encryptedChatWaiting",
 				Fields: map[string]any{
@@ -83,7 +87,10 @@ func TestSecretChatOverWireFake(t *testing.T) {
 				},
 			})
 		case "messages.acceptEncryption":
+			stateMu.Lock()
 			state.gB, _ = request.Fields["g_b"].([]byte)
+			gA := state.gA
+			stateMu.Unlock()
 			return schema.Builtin().Encode(tl.Dynamic{
 				Name: "encryptedChat",
 				Fields: map[string]any{
@@ -92,23 +99,26 @@ func TestSecretChatOverWireFake(t *testing.T) {
 					"date":            int32(1),
 					"admin_id":        int64(1),
 					"participant_id":  int64(2),
-					"g_a_or_b":        state.gA,
+					"g_a_or_b":        gA,
 					"key_fingerprint": request.Fields["key_fingerprint"],
 				},
 			})
 		case "messages.sendEncrypted", "messages.sendEncryptedService":
 			data, _ := request.Fields["data"].([]byte)
-			if state.chatB == nil {
+			stateMu.Lock()
+			chatB := state.chatB
+			stateMu.Unlock()
+			if chatB == nil {
 				return nil, secret.ErrSecret
 			}
-			decoded, err := state.chatB.HandleMessage(data)
+			decoded, err := chatB.HandleMessage(data)
 			if err != nil {
 				return nil, err
 			}
 			if decoded.Text == "" {
 				return nil, secret.ErrSecret
 			}
-			if _, err := state.chatB.SendMessage(context.Background(), "wire reply", 0); err != nil {
+			if _, err := chatB.SendMessage(context.Background(), "wire reply", 0); err != nil {
 				return nil, err
 			}
 			return schema.Builtin().Encode(tl.Dynamic{
@@ -119,7 +129,9 @@ func TestSecretChatOverWireFake(t *testing.T) {
 				},
 			})
 		case "capture":
+			stateMu.Lock()
 			state.inboxA = append(state.inboxA, request.Fields["data"].([]byte))
+			stateMu.Unlock()
 			return schema.Builtin().Encode(tl.Dynamic{Name: "messages.sentEncryptedMessage", Fields: map[string]any{"date": int32(2)}})
 		}
 		return bootstrap.FakeDefaultResult(request.Name)
@@ -164,6 +176,9 @@ func TestSecretChatOverWireFake(t *testing.T) {
 		t.Fatalf("chat id %d", chatA.ChatID())
 	}
 
+	stateMu.Lock()
+	gA := state.gA
+	stateMu.Unlock()
 	requested := tl.Dynamic{
 		Name: "encryptedChatRequested",
 		Fields: map[string]any{
@@ -172,7 +187,7 @@ func TestSecretChatOverWireFake(t *testing.T) {
 			"date":           int32(1),
 			"admin_id":       int64(1),
 			"participant_id": int64(2),
-			"g_a":            state.gA,
+			"g_a":            gA,
 		},
 	}
 	bInvoker := &selfInvoker{handler: handler, fromB: true}
@@ -180,8 +195,11 @@ func TestSecretChatOverWireFake(t *testing.T) {
 	if err != nil {
 		t.Fatalf("accept: %v", err)
 	}
+	stateMu.Lock()
 	state.chatB = chatB
-	if err := chatA.CompleteExchange(state.gB); err != nil {
+	gB := state.gB
+	stateMu.Unlock()
+	if err := chatA.CompleteExchange(gB); err != nil {
 		t.Fatalf("complete exchange: %v", err)
 	}
 
@@ -192,10 +210,13 @@ func TestSecretChatOverWireFake(t *testing.T) {
 	if randomID == 0 {
 		t.Fatal("zero random id")
 	}
-	if len(state.inboxA) != 1 {
-		t.Fatalf("inbox A %d", len(state.inboxA))
+	stateMu.Lock()
+	inboxA := state.inboxA
+	stateMu.Unlock()
+	if len(inboxA) != 1 {
+		t.Fatalf("inbox A %d", len(inboxA))
 	}
-	decoded, err := chatA.HandleMessage(state.inboxA[0])
+	decoded, err := chatA.HandleMessage(inboxA[0])
 	if err != nil {
 		t.Fatalf("handle over wire: %v", err)
 	}

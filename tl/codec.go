@@ -34,7 +34,7 @@ func (x *Schema) Encode(value Dynamic) ([]byte, error) {
 	if !ok {
 		return nil, ErrCodec
 	}
-	out := encoder{}
+	out := encoder{data: make([]byte, 0, 128)}
 	out.u32(declaration.Constructor)
 	if err := x.encodeFields(&out, declaration, value.Fields); err != nil {
 		clear(out.data)
@@ -143,28 +143,6 @@ func (x *Schema) encodeFields(out *encoder, declaration Declaration, fields map[
 	}
 	out.depth++
 	defer func() { out.depth-- }()
-	var flags map[string]uint32
-	for _, field := range declaration.Fields {
-		if field.Type != "#" {
-			continue
-		}
-		if flags == nil {
-			flags = make(map[string]uint32, 4)
-		}
-		if supplied, ok := fields[field.Name]; ok {
-			value, ok := unsigned(supplied)
-			if !ok {
-				return ErrCodec
-			}
-			flags[field.Name] = value
-		} else {
-			flags[field.Name] = 0
-		}
-	}
-	type flagGroup struct {
-		word string
-		bit  int
-	}
 	presence := func(field Field) bool {
 		if bareType(field.Type) == "true" {
 			return boolean(fields[field.Name])
@@ -172,32 +150,47 @@ func (x *Schema) encodeFields(out *encoder, declaration Declaration, fields map[
 		_, ok := fields[field.Name]
 		return ok
 	}
-	var groups map[flagGroup][]Field
+	type flagWord struct {
+		name  string
+		value uint32
+	}
+	var stack [32]flagWord
+	words := stack[:0]
+	lookup := func(name string) (int, bool) {
+		for index := range words {
+			if words[index].name == name {
+				return index, true
+			}
+		}
+		return 0, false
+	}
 	for _, field := range declaration.Fields {
+		if field.Type != "#" {
+			continue
+		}
+		value := uint32(0)
+		if supplied, ok := fields[field.Name]; ok {
+			number, ok := unsigned(supplied)
+			if !ok {
+				return ErrCodec
+			}
+			value = number
+		}
+		if index, ok := lookup(field.Name); ok {
+			words[index].value = value
+		} else {
+			words = append(words, flagWord{name: field.Name, value: value})
+		}
+	}
+	for index, field := range declaration.Fields {
 		if field.Flag < 0 {
 			continue
 		}
-		if groups == nil {
-			groups = make(map[flagGroup][]Field, len(declaration.Fields))
-		}
-		word := optionalFlagName(field.Type)
-		group := flagGroup{word, field.Flag}
-		groups[group] = append(groups[group], field)
-	}
-	for _, members := range groups {
-		if len(members) < 2 {
-			continue
-		}
-		count := 0
-		for _, field := range members {
-			if presence(field) {
-				count++
+		flagName := optionalFlagName(field.Type)
+		for _, other := range declaration.Fields[index+1:] {
+			if other.Flag == field.Flag && optionalFlagName(other.Type) == flagName && presence(field) != presence(other) {
+				return ErrCodec
 			}
-		}
-		if count != 0 && count != len(members) {
-			// multiple members share one flag bit (e.g. views/forwards):
-			// a partial group is not representable on the wire
-			return ErrCodec
 		}
 	}
 	for _, field := range declaration.Fields {
@@ -205,31 +198,33 @@ func (x *Schema) encodeFields(out *encoder, declaration Declaration, fields map[
 			continue
 		}
 		flagName := optionalFlagName(field.Type)
-		current, ok := flags[flagName]
+		position, ok := lookup(flagName)
 		if !ok {
 			return ErrCodec
 		}
-		present := presence(field)
-		for _, member := range groups[flagGroup{flagName, field.Flag}] {
-			if !presence(member) {
-				present = false
-				break
-			}
-		}
-		if present {
-			current |= 1 << field.Flag
+		if presence(field) {
+			words[position].value |= 1 << field.Flag
 		} else {
-			current &^= 1 << field.Flag
+			words[position].value &^= 1 << field.Flag
 		}
-		flags[flagName] = current
 	}
 	for _, field := range declaration.Fields {
 		if field.Type == "#" {
-			out.u32(flags[field.Name])
+			position, ok := lookup(field.Name)
+			if !ok {
+				return ErrCodec
+			}
+			out.u32(words[position].value)
 			continue
 		}
-		if field.Flag >= 0 && flags[optionalFlagName(field.Type)]&(1<<field.Flag) == 0 {
-			continue
+		if field.Flag >= 0 {
+			position, ok := lookup(optionalFlagName(field.Type))
+			if !ok {
+				return ErrCodec
+			}
+			if words[position].value&(1<<field.Flag) == 0 {
+				continue
+			}
 		}
 		if bareType(field.Type) == "true" {
 			continue

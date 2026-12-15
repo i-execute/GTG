@@ -235,8 +235,11 @@ func (s *Stream) exchangeMode(ctx context.Context, body []byte, contentRelated b
 	if ctx == nil || len(body) < 4 {
 		return 0, nil, ErrEncrypted
 	}
-	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
-	defer cancel()
+	if deadline, ok := ctx.Deadline(); !ok || deadline.After(time.Now().Add(30*time.Second)) {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, 30*time.Second)
+		defer cancel()
+	}
 	var lastServiceCode int32
 	for attempt := 0; attempt < maxServiceAttempts; attempt++ {
 		if err := ctx.Err(); err != nil {

@@ -97,18 +97,28 @@ func BenchmarkNetEstablishedRPC(b *testing.B) {
 }
 
 func BenchmarkNetEstablishedInFlight8(b *testing.B) {
-	netflowInFlight(b, 8)
+	netflowInFlight(b, 8, 0)
 }
 
 func BenchmarkNetEstablishedInFlight32(b *testing.B) {
-	netflowInFlight(b, 32)
+	netflowInFlight(b, 32, 0)
 }
 
-func netflowInFlight(b *testing.B, workers int) {
+func BenchmarkNetStreamInFlight8(b *testing.B) {
+	netflowInFlight(b, 8, 128)
+}
+
+func BenchmarkNetStreamInFlight32(b *testing.B) {
+	netflowInFlight(b, 32, 128)
+}
+
+func netflowInFlight(b *testing.B, workers int, updateBuffer int) {
 	server := netflowServer(b)
 	result := netflowHandshake(b, server)
 	defer result.Close()
-	managed, err := NewManaged(configFromAuth(result), func(ctx context.Context, value Config) (RPCSession, error) {
+	config := configFromAuth(result)
+	config.UpdateBuffer = updateBuffer
+	managed, err := NewManaged(config, func(ctx context.Context, value Config) (RPCSession, error) {
 		return Dial(ctx, value)
 	}, nil, RetryPolicy{MaxAttempts: 3, Backoff: 20 * time.Millisecond, MaxFloodWait: 3 * time.Second})
 	if err != nil {

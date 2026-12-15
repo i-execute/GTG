@@ -133,19 +133,16 @@ func encodeIntermediate(packet []byte, padded bool, now time.Time) []byte {
 }
 
 func encodeIntermediateWithPad(packet []byte, pad int) []byte {
-	frame := make([]byte, 4+len(packet)+pad)
-	body := packet
+	frame := borrowBytes(4 + len(packet) + pad)
+	binary.LittleEndian.PutUint32(frame[:4], uint32(len(packet)+pad))
+	copy(frame[4:], packet)
 	if pad > 0 {
-		padding := make([]byte, pad)
-		if _, err := io.ReadFull(rand.Reader, padding); err == nil {
-			body = append(append([]byte(nil), packet...), padding...)
-		} else {
+		if _, err := io.ReadFull(rand.Reader, frame[4+len(packet):]); err != nil {
 			pad = 0
+			binary.LittleEndian.PutUint32(frame[:4], uint32(len(packet)))
 		}
 	}
-	binary.LittleEndian.PutUint32(frame[:4], uint32(len(body)))
-	copy(frame[4:], body)
-	return frame[:4+len(body)]
+	return frame[:4+len(packet)+pad]
 }
 
 func frameAppData(payload []byte) []byte {
