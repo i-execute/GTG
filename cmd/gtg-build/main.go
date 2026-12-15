@@ -95,6 +95,8 @@ func compareVersions(a, b string) int {
 
 func runBuild(args []string) {
 	out := ""
+	osTarget := ""
+	garbleSeed := ""
 	tiny := false
 	noVerify := false
 	var pkgs []string
@@ -103,6 +105,11 @@ func runBuild(args []string) {
 		case args[i] == "-o" && i+1 < len(args):
 			out = args[i+1]
 			i++
+		case args[i] == "-os" && i+1 < len(args):
+			osTarget = args[i+1]
+			i++
+		case strings.HasPrefix(args[i], "-seed="):
+			garbleSeed = strings.TrimPrefix(args[i], "-seed=")
 		case args[i] == "-tiny":
 			tiny = true
 		case args[i] == "-no-verify":
@@ -127,7 +134,11 @@ func runBuild(args []string) {
 	}
 	localToolchainOK()
 	garble := ensureGarble()
-	command := []string{"-literals", "-seed=random", "build", "-trimpath", "-ldflags=-s -w"}
+	seed := "random"
+	if garbleSeed != "" {
+		seed = garbleSeed
+	}
+	command := []string{"-literals", "-seed=" + seed, "build", "-trimpath", "-ldflags=-s -w"}
 	if tiny {
 		command = append(command, "-tiny")
 	}
@@ -135,6 +146,9 @@ func runBuild(args []string) {
 	command = append(command, pkgs...)
 	build := exec.Command(garble, command...)
 	build.Env = append(os.Environ(), "GOTOOLCHAIN=local", defaultEnv("CGO_ENABLED", "0"))
+	if osTarget != "" {
+		build.Env = append(build.Env, "GOOS="+osTarget)
+	}
 	build.Stdout = os.Stdout
 	build.Stderr = os.Stderr
 	if err := build.Run(); err != nil {
