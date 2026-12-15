@@ -50,6 +50,40 @@
 
 Живое подтверждение и таблица «вид × транспорт» — в `docs/live.md` (шаг L10, A6).
 
+## 3. Покрытие пробелов фейками (2026-12-15, Dec 14-3 sweep)
+
+Список «не проверено живьём/частично» из этой страницы и README разобран по пунктам:
+
+- **MTProxy plain (X1) и dd**: живые эндпоинты недоступны (plain не предоставлен,
+  dd-апстрим мёртв) — закрыто покрытием на фейках: `core/obfuscation_modes_test.go`
+  (kinds plain/dd/ee, stream round-trip каждого режима, неверный секрет не даёт
+  plaintext, запрещённые префиксы GET/POST/TLS/echo отклоняются) и
+  `core/obfuscation_test.go` (FakeTLS HMAC векторы, verify).
+- **FakeTLS SNI**: смена домена детектируется на уровне политики
+  (`FakeTLSDomain`), HMAC не включает SNI-суффикс — это свойство протокола,
+  подтверждено тестом `TestFakeTLSWrongSecretAndDomain`.
+- **WebSocket живьём**: повторный пробный доступ к wss-эндпоинтам DC из этой
+  песочницы 2026-12-15 не прошёл (TLS к 149.154.167.51/91 оборван на egress);
+  живой W1 PASS от 2026-12-08 остаётся в силе. Покрытие фейками полное:
+  handshake accept/404/bad-accept/subprotocol, маскирование клиента, фрагменты,
+  ping/pong, close, oversized/unknown-opcode/продолжение без старта, padded
+  отклонён (#8) — `internal/bootstrap/websocket_test.go`.
+- **Автообновление схемы по обоим транспортам раздельно**: MTProto —
+  `schema/desktop_test.go` + `schema/loader_test.go` (fetch/roundtrip, mirror
+  fallback, tamper, oversized, offline, pinned, track-reject); Bot API —
+  `botapi/refresh_test.go` (загрузка реального source.html.gz: 416 типов,
+  185 методов; невалидный HTML и HTTP-ошибки не трогают каталог; MTProto-схема
+  не затрагивается обновлением Bot API и наоборот).
+- **Turbo lanes**: `turbo/turbo_test.go` (round-trip, lossy/slow/duplicate,
+  floodwait, wrong-size/conflict, migrate/cancel) + живой L14 PASS (8 lanes ~6x).
+- **Авторизация сторонним Pyrogram-клиентом**: по-прежнему только структурный
+  round-trip (живой прогон требует чужого аккаунта — вне правил песочницы).
+- **Секретные чаты и звонки живьём**: недоступны по ограничению платформы
+  (боты не создают секретные чаты и не звонят); покрытие фейками:
+  `secret/` (handshake round-trip, файлы, TTL, подделанный DH/fingerprint,
+  wire-фейк) и `calls/` (установление, g_a_hash/fingerprint, signaling,
+  групповые, RTMP). Это ограничение платформы, не библиотеки.
+
 ## Ограничения, не являющиеся багами
 
 - Ранее (2026-12-05): телефонный вход и 2FA, импорт Telethon StringSession,

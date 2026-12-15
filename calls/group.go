@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/binary"
 	"encoding/json"
+	"github.com/i-execute/GTG/internal/mask"
 	"io"
 	"sync"
 
@@ -46,7 +47,7 @@ func CreateGroupCall(ctx context.Context, invoker Invoker, peer tl.Dynamic, titl
 		fields["rtmp_stream"] = true
 	}
 	fields["flags"] = flags
-	result, err := invoker.Call(ctx, tl.Dynamic{Name: "phone.createGroupCall", Fields: fields})
+	result, err := invoker.Call(ctx, tl.Dynamic{Name: mask.PhoneCreateGroupCall.String(), Fields: fields})
 	if err != nil {
 		return nil, tl.Dynamic{}, err
 	}
@@ -64,7 +65,7 @@ func (x *GroupCall) Join(ctx context.Context, joinAs tl.Dynamic, params map[stri
 	fields := map[string]any{
 		"call":    x.inputCall(),
 		"join_as": joinAs,
-		"params":  tl.Dynamic{Name: "dataJSON", Fields: map[string]any{"data": string(payload)}},
+		"params":  tl.Dynamic{Name: mask.DataJSON.String(), Fields: map[string]any{"data": string(payload)}},
 	}
 	if muted {
 		flags |= 1
@@ -75,7 +76,7 @@ func (x *GroupCall) Join(ctx context.Context, joinAs tl.Dynamic, params map[stri
 		fields["video_stopped"] = true
 	}
 	fields["flags"] = flags
-	result, err := x.invoker.Call(ctx, tl.Dynamic{Name: "phone.joinGroupCall", Fields: fields})
+	result, err := x.invoker.Call(ctx, tl.Dynamic{Name: mask.PhoneJoinGroupCall.String(), Fields: fields})
 	if err != nil {
 		return tl.Dynamic{}, err
 	}
@@ -89,31 +90,31 @@ func (x *GroupCall) JoinPresentation(ctx context.Context, params map[string]any)
 		return tl.Dynamic{}, err
 	}
 	return x.invoker.Call(ctx, tl.Dynamic{
-		Name: "phone.joinGroupCallPresentation",
+		Name: mask.PhoneJoinGroupCallPresentation.String(),
 		Fields: map[string]any{
 			"call":   x.inputCall(),
-			"params": tl.Dynamic{Name: "dataJSON", Fields: map[string]any{"data": string(payload)}},
+			"params": tl.Dynamic{Name: mask.DataJSON.String(), Fields: map[string]any{"data": string(payload)}},
 		},
 	})
 }
 
 func (x *GroupCall) Leave(ctx context.Context, source int32) (tl.Dynamic, error) {
 	return x.invoker.Call(ctx, tl.Dynamic{
-		Name:   "phone.leaveGroupCall",
+		Name:   mask.PhoneLeaveGroupCall.String(),
 		Fields: map[string]any{"call": x.inputCall(), "source": source},
 	})
 }
 
 func (x *GroupCall) Invite(ctx context.Context, users []any) (tl.Dynamic, error) {
 	return x.invoker.Call(ctx, tl.Dynamic{
-		Name:   "phone.inviteToGroupCall",
+		Name:   mask.PhoneInviteToGroupCall.String(),
 		Fields: map[string]any{"call": x.inputCall(), "users": users},
 	})
 }
 
 func (x *GroupCall) Discard(ctx context.Context) (tl.Dynamic, error) {
 	result, err := x.invoker.Call(ctx, tl.Dynamic{
-		Name:   "phone.discardGroupCall",
+		Name:   mask.PhoneDiscardGroupCall.String(),
 		Fields: map[string]any{"call": x.inputCall()},
 	})
 	if err == nil {
@@ -124,7 +125,7 @@ func (x *GroupCall) Discard(ctx context.Context) (tl.Dynamic, error) {
 
 func (x *GroupCall) Get(ctx context.Context, limit int32) (tl.Dynamic, error) {
 	result, err := x.invoker.Call(ctx, tl.Dynamic{
-		Name:   "phone.getGroupCall",
+		Name:   mask.PhoneGetGroupCall.String(),
 		Fields: map[string]any{"call": x.inputCall(), "limit": limit},
 	})
 	if err != nil {
@@ -136,7 +137,7 @@ func (x *GroupCall) Get(ctx context.Context, limit int32) (tl.Dynamic, error) {
 
 func (x *GroupCall) Participants(ctx context.Context, ids []any, sources []any, offset string, limit int32) (tl.Dynamic, error) {
 	return x.invoker.Call(ctx, tl.Dynamic{
-		Name: "phone.getGroupParticipants",
+		Name: mask.PhoneGetGroupParticipants.String(),
 		Fields: map[string]any{
 			"call":    x.inputCall(),
 			"ids":     ids,
@@ -149,7 +150,7 @@ func (x *GroupCall) Participants(ctx context.Context, ids []any, sources []any, 
 
 func (x *GroupCall) CheckSources(ctx context.Context, sources []any) (tl.Dynamic, error) {
 	return x.invoker.Call(ctx, tl.Dynamic{
-		Name:   "phone.checkGroupCall",
+		Name:   mask.PhoneCheckGroupCall.String(),
 		Fields: map[string]any{"call": x.inputCall(), "sources": sources},
 	})
 }
@@ -174,7 +175,7 @@ func (x *GroupCall) EditParticipant(ctx context.Context, participant tl.Dynamic,
 		fields["video_stopped"] = true
 	}
 	fields["flags"] = flags
-	return x.invoker.Call(ctx, tl.Dynamic{Name: "phone.editGroupCallParticipant", Fields: fields})
+	return x.invoker.Call(ctx, tl.Dynamic{Name: mask.PhoneEditGroupCallParticipant.String(), Fields: fields})
 }
 
 func (x *GroupCall) EditTitle(ctx context.Context, title string) (tl.Dynamic, error) {
@@ -182,14 +183,14 @@ func (x *GroupCall) EditTitle(ctx context.Context, title string) (tl.Dynamic, er
 	x.title = title
 	x.mu.Unlock()
 	return x.invoker.Call(ctx, tl.Dynamic{
-		Name:   "phone.editGroupCallTitle",
+		Name:   mask.PhoneEditGroupCallTitle.String(),
 		Fields: map[string]any{"call": x.inputCall(), "title": title},
 	})
 }
 
 func (x *GroupCall) JoinAsPeers(ctx context.Context, peer tl.Dynamic) (tl.Dynamic, error) {
 	return x.invoker.Call(ctx, tl.Dynamic{
-		Name:   "phone.getGroupCallJoinAs",
+		Name:   mask.PhoneGetGroupCallJoinAs.String(),
 		Fields: map[string]any{"peer": peer},
 	})
 }
@@ -202,12 +203,12 @@ func (x *GroupCall) ExportInvite(ctx context.Context, canSelfUnmute bool) (tl.Dy
 		fields["can_self_unmute"] = true
 	}
 	fields["flags"] = flags
-	return x.invoker.Call(ctx, tl.Dynamic{Name: "phone.exportGroupCallInvite", Fields: fields})
+	return x.invoker.Call(ctx, tl.Dynamic{Name: mask.PhoneExportGroupCallInvite.String(), Fields: fields})
 }
 
 func (x *GroupCall) StartScheduled(ctx context.Context) (tl.Dynamic, error) {
 	return x.invoker.Call(ctx, tl.Dynamic{
-		Name:   "phone.startScheduledGroupCall",
+		Name:   mask.PhoneStartScheduledGroupCall.String(),
 		Fields: map[string]any{"call": x.inputCall()},
 	})
 }
@@ -224,12 +225,12 @@ func (x *GroupCall) ToggleSettings(ctx context.Context, joinMuted *bool, message
 		fields["messages_enabled"] = *messagesEnabled
 	}
 	fields["flags"] = flags
-	return x.invoker.Call(ctx, tl.Dynamic{Name: "phone.toggleGroupCallSettings", Fields: fields})
+	return x.invoker.Call(ctx, tl.Dynamic{Name: mask.PhoneToggleGroupCallSettings.String(), Fields: fields})
 }
 
 func (x *GroupCall) StreamChannels(ctx context.Context) (tl.Dynamic, error) {
 	return x.invoker.Call(ctx, tl.Dynamic{
-		Name:   "phone.getGroupCallStreamChannels",
+		Name:   mask.PhoneGetGroupCallStreamChannels.String(),
 		Fields: map[string]any{"call": x.inputCall()},
 	})
 }
@@ -245,7 +246,7 @@ func StreamRtmpURL(ctx context.Context, invoker Invoker, peer tl.Dynamic, revoke
 		fields["live_story"] = true
 	}
 	fields["flags"] = flags
-	return invoker.Call(ctx, tl.Dynamic{Name: "phone.getGroupCallStreamRtmpUrl", Fields: fields})
+	return invoker.Call(ctx, tl.Dynamic{Name: mask.PhoneGetGroupCallStreamRtmpUrl.String(), Fields: fields})
 }
 
 func (x *GroupCall) CallID() int64 {
@@ -258,7 +259,7 @@ func (x *GroupCall) inputCall() tl.Dynamic {
 	x.mu.Lock()
 	defer x.mu.Unlock()
 	return tl.Dynamic{
-		Name: "inputGroupCall",
+		Name: mask.InputGroupCall.String(),
 		Fields: map[string]any{
 			"id":          x.callID,
 			"access_hash": x.accessHash,
@@ -273,7 +274,7 @@ func (x *GroupCall) absorbUpdates(value tl.Dynamic) {
 	raw, _ := value.Fields["updates"].([]any)
 	for _, item := range raw {
 		update, ok := item.(tl.Dynamic)
-		if !ok || update.Name != "updateGroupCall" {
+		if !ok || update.Name != mask.UpdateGroupCall.String() {
 			continue
 		}
 		call, ok := update.Fields["call"].(tl.Dynamic)

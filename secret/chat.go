@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/binary"
 	"fmt"
+	"github.com/i-execute/GTG/internal/mask"
 	"io"
 	"math/big"
 	"sync"
@@ -81,7 +82,7 @@ func RequestChat(ctx context.Context, invoker Invoker, user tl.Dynamic, rng io.R
 	}
 	randomID := int64(int32(binary.LittleEndian.Uint32(random[:])))
 	result, err := invoker.Call(ctx, tl.Dynamic{
-		Name: "messages.requestEncryption",
+		Name: mask.MessagesRequestEncryption.String(),
 		Fields: map[string]any{
 			"user_id":   user,
 			"random_id": int32(randomID),
@@ -112,7 +113,7 @@ func dhRegenerate(group core.DHGroup, exponent *big.Int, rng io.Reader) []byte {
 }
 
 func AcceptChat(ctx context.Context, invoker Invoker, requested tl.Dynamic, rng io.Reader) (*Chat, error) {
-	if invoker == nil || requested.Name != "encryptedChatRequested" {
+	if invoker == nil || requested.Name != mask.EncryptedChatRequested.String() {
 		return nil, ErrSecret
 	}
 	if rng == nil {
@@ -160,7 +161,7 @@ func AcceptChat(ctx context.Context, invoker Invoker, requested tl.Dynamic, rng 
 		rng:           rng,
 	}
 	result, err := invoker.Call(ctx, tl.Dynamic{
-		Name: "messages.acceptEncryption",
+		Name: mask.MessagesAcceptEncryption.String(),
 		Fields: map[string]any{
 			"peer":            chat.inputPeer(),
 			"g_b":             gB,
@@ -262,7 +263,7 @@ func (x *Chat) SendMessage(ctx context.Context, text string, ttl int32) (int64, 
 		return 0, err
 	}
 	inner := tl.Dynamic{
-		Name: "decryptedMessage",
+		Name: mask.DecryptedMessage.String(),
 		Fields: map[string]any{
 			"random_id": randomID,
 			"ttl":       ttl,
@@ -281,7 +282,7 @@ func (x *Chat) SendMedia(ctx context.Context, text string, media tl.Dynamic, ttl
 		return 0, err
 	}
 	inner := tl.Dynamic{
-		Name: "decryptedMessage",
+		Name: mask.DecryptedMessage.String(),
 		Fields: map[string]any{
 			"random_id": randomID,
 			"ttl":       ttl,
@@ -301,7 +302,7 @@ func (x *Chat) SendService(ctx context.Context, action tl.Dynamic, ttl int32) (i
 		return 0, err
 	}
 	inner := tl.Dynamic{
-		Name: "decryptedMessageService",
+		Name: mask.DecryptedMessageService.String(),
 		Fields: map[string]any{
 			"random_id": randomID,
 			"ttl":       ttl,
@@ -316,7 +317,7 @@ func (x *Chat) SendService(ctx context.Context, action tl.Dynamic, ttl int32) (i
 
 func (x *Chat) NotifyLayer(ctx context.Context) error {
 	_, err := x.SendService(ctx, tl.Dynamic{
-		Name:   "decryptedMessageActionNotifyLayer",
+		Name:   mask.DecryptedMessageActionNotifyLayer.String(),
 		Fields: map[string]any{"layer": int32(SecretLayer)},
 	}, 0)
 	return err
@@ -324,7 +325,7 @@ func (x *Chat) NotifyLayer(ctx context.Context) error {
 
 func (x *Chat) SetMessageTTL(ctx context.Context, seconds int32) error {
 	_, err := x.SendService(ctx, tl.Dynamic{
-		Name:   "decryptedMessageActionSetMessageTTL",
+		Name:   mask.DecryptedMessageActionSetMessageTTL.String(),
 		Fields: map[string]any{"ttl_seconds": seconds},
 	}, 0)
 	if err == nil {
@@ -342,7 +343,7 @@ func (x *Chat) MarkRead(ctx context.Context, randomIDs ...int64) error {
 		ids[index] = randomID
 	}
 	_, err := x.SendService(ctx, tl.Dynamic{
-		Name:   "decryptedMessageActionReadMessages",
+		Name:   mask.DecryptedMessageActionReadMessages.String(),
 		Fields: map[string]any{"random_ids": ids},
 	}, 0)
 	if err == nil {
@@ -370,7 +371,7 @@ func (x *Chat) HandleMessage(data []byte) (Decoded, error) {
 	}
 	decoded := Decoded{InSeq: inSeq, OutSeq: outSeq}
 	switch inner.Name {
-	case "decryptedMessage", "decryptedMessage46", "decryptedMessage23", "decryptedMessage8":
+	case mask.DecryptedMessage.String(), mask.DecryptedMessage46.String(), mask.DecryptedMessage23.String(), mask.DecryptedMessage8.String():
 		decoded.RandomID = fieldInt64(inner, "random_id")
 		decoded.Text = fieldString(inner, "message")
 		decoded.TTL = fieldInt32(inner, "ttl")
@@ -380,7 +381,7 @@ func (x *Chat) HandleMessage(data []byte) (Decoded, error) {
 		if decoded.TTL > 0 {
 			x.ttl.Track(decoded.RandomID)
 		}
-	case "decryptedMessageService", "decryptedMessageService8":
+	case mask.DecryptedMessageService.String(), mask.DecryptedMessageService8.String():
 		decoded.RandomID = fieldInt64(inner, "random_id")
 		decoded.TTL = fieldInt32(inner, "ttl")
 		action, ok := inner.Fields["action"].(tl.Dynamic)
@@ -399,15 +400,15 @@ func (x *Chat) HandleMessage(data []byte) (Decoded, error) {
 
 func (x *Chat) handleAction(action tl.Dynamic) error {
 	switch action.Name {
-	case "decryptedMessageActionSetMessageTTL":
+	case mask.DecryptedMessageActionSetMessageTTL.String():
 		x.ttl.SetDuration(fieldInt32(action, "ttl_seconds"))
-	case "decryptedMessageActionReadMessages":
+	case mask.DecryptedMessageActionReadMessages.String():
 		x.ttl.MarkRead(int64Slice(action, "random_ids")...)
-	case "decryptedMessageActionDeleteMessages":
+	case mask.DecryptedMessageActionDeleteMessages.String():
 		x.ttl.Remove(int64Slice(action, "random_ids")...)
-	case "decryptedMessageActionFlushHistory":
+	case mask.DecryptedMessageActionFlushHistory.String():
 		x.ttl.Flush()
-	case "decryptedMessageActionNotifyLayer":
+	case mask.DecryptedMessageActionNotifyLayer.String():
 		x.mu.Lock()
 		x.peerLayer = fieldInt32(action, "layer")
 		x.mu.Unlock()
@@ -433,14 +434,14 @@ func (x *Chat) sendInner(ctx context.Context, inner tl.Dynamic, service bool, ra
 	if err != nil {
 		return err
 	}
-	name := "messages.sendEncrypted"
+	name := mask.MessagesSendEncrypted.String()
 	fields := map[string]any{
 		"peer":      x.inputPeer(),
 		"random_id": randomID,
 		"data":      data,
 	}
 	if service {
-		name = "messages.sendEncryptedService"
+		name = mask.MessagesSendEncryptedService.String()
 	}
 	request := tl.Dynamic{Name: name, Fields: fields}
 	_, err = x.invoker.Call(ctx, request)
@@ -451,7 +452,7 @@ func (x *Chat) inputPeer() tl.Dynamic {
 	x.mu.Lock()
 	defer x.mu.Unlock()
 	return tl.Dynamic{
-		Name: "inputEncryptedChat",
+		Name: mask.InputEncryptedChat.String(),
 		Fields: map[string]any{
 			"chat_id":     x.chatID,
 			"access_hash": x.accessHash,
@@ -475,7 +476,7 @@ func (x *Chat) randomID() (int64, error) {
 
 func (x *Chat) absorbEncryptedChat(value tl.Dynamic) error {
 	switch value.Name {
-	case "encryptedChat", "encryptedChatWaiting", "encryptedChatRequested":
+	case mask.EncryptedChat.String(), mask.EncryptedChatWaiting.String(), mask.EncryptedChatRequested.String():
 		x.mu.Lock()
 		if x.chatID == 0 {
 			x.chatID = fieldInt32(value, "id")
@@ -485,7 +486,7 @@ func (x *Chat) absorbEncryptedChat(value tl.Dynamic) error {
 		}
 		x.mu.Unlock()
 		return nil
-	case "encryptedChatDiscarded":
+	case mask.EncryptedChatDiscarded.String():
 		x.mu.Lock()
 		x.state = StateDiscarded
 		x.mu.Unlock()
@@ -496,16 +497,16 @@ func (x *Chat) absorbEncryptedChat(value tl.Dynamic) error {
 
 func requestDHConfig(ctx context.Context, invoker Invoker) (core.DHGroup, []byte, error) {
 	result, err := invoker.Call(ctx, tl.Dynamic{
-		Name:   "messages.getDhConfig",
+		Name:   mask.MessagesGetDhConfig.String(),
 		Fields: map[string]any{"version": int32(0), "random_length": int32(256)},
 	})
 	if err != nil {
 		return core.DHGroup{}, nil, err
 	}
-	if result.Name == "messages.dhConfigNotModified" {
+	if result.Name == mask.MessagesDhConfigNotModified.String() {
 		return core.KnownDHGroup(), fieldBytes(result, "random"), nil
 	}
-	if result.Name != "messages.dhConfig" {
+	if result.Name != mask.MessagesDhConfig.String() {
 		return core.DHGroup{}, nil, ErrSecret
 	}
 	p := fieldBytes(result, "p")

@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"github.com/i-execute/GTG/internal/mask"
 	"io"
 
 	"github.com/i-execute/GTG/core"
@@ -109,7 +110,7 @@ func WrapLayer(inner tl.Dynamic, inSeq, outSeq int32, rng io.Reader) (tl.Dynamic
 		return tl.Dynamic{}, err
 	}
 	return tl.Dynamic{
-		Name: "decryptedMessageLayer",
+		Name: mask.DecryptedMessageLayer.String(),
 		Fields: map[string]any{
 			"random_bytes": random,
 			"layer":        int32(SecretLayer),
@@ -121,7 +122,7 @@ func WrapLayer(inner tl.Dynamic, inSeq, outSeq int32, rng io.Reader) (tl.Dynamic
 }
 
 func UnwrapLayer(outer tl.Dynamic) (tl.Dynamic, int32, int32, error) {
-	if outer.Name != "decryptedMessageLayer" && outer.Name != "decryptedMessageLayer8" {
+	if outer.Name != mask.DecryptedMessageLayer.String() && outer.Name != mask.DecryptedMessageLayer8.String() {
 		message, ok := outer.Fields["message"].(tl.Dynamic)
 		if !ok {
 			return tl.Dynamic{}, 0, 0, ErrSecret

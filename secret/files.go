@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"crypto/sha1"
 	"encoding/binary"
+	"github.com/i-execute/GTG/internal/mask"
 	"io"
 
 	"github.com/i-execute/GTG/core"
@@ -84,7 +85,7 @@ func DecryptFile(key, iv, ciphertext []byte) ([]byte, error) {
 
 func FileMedia(name, mimeType string, size int64, key, iv []byte, caption string) tl.Dynamic {
 	return tl.Dynamic{
-		Name: "decryptedMessageMediaDocument",
+		Name: mask.DecryptedMessageMediaDocument.String(),
 		Fields: map[string]any{
 			"thumb":      []byte{},
 			"thumb_w":    int32(0),
@@ -93,7 +94,7 @@ func FileMedia(name, mimeType string, size int64, key, iv []byte, caption string
 			"size":       size,
 			"key":        key,
 			"iv":         iv,
-			"attributes": []any{tl.Dynamic{Name: "documentAttributeFilename", Fields: map[string]any{"file_name": name}}},
+			"attributes": []any{tl.Dynamic{Name: mask.DocumentAttributeFilename.String(), Fields: map[string]any{"file_name": name}}},
 			"caption":    caption,
 		},
 	}

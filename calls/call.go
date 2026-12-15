@@ -7,6 +7,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"github.com/i-execute/GTG/internal/mask"
 	"io"
 	"math/big"
 	"sync"
@@ -63,7 +64,7 @@ func (p Protocol) dynamic() tl.Dynamic {
 		flags |= 2
 	}
 	return tl.Dynamic{
-		Name: "phoneCallProtocol",
+		Name: mask.PhoneCallProtocol.String(),
 		Fields: map[string]any{
 			"flags":            flags,
 			"udp_p2p":          true,
@@ -133,7 +134,7 @@ func RequestCall(ctx context.Context, invoker Invoker, user tl.Dynamic, video bo
 	}
 	call.gAHash = gAHash(gA)
 	result, err := invoker.Call(ctx, tl.Dynamic{
-		Name: "phone.requestCall",
+		Name: mask.PhoneRequestCall.String(),
 		Fields: map[string]any{
 			"video":     video,
 			"user_id":   user,
@@ -156,7 +157,7 @@ func RequestCall(ctx context.Context, invoker Invoker, user tl.Dynamic, video bo
 }
 
 func AcceptCall(ctx context.Context, invoker Invoker, requested tl.Dynamic, protocol Protocol, rng io.Reader) (*Call, error) {
-	if invoker == nil || requested.Name != "phoneCallRequested" {
+	if invoker == nil || requested.Name != mask.PhoneCallRequested.String() {
 		return nil, ErrCall
 	}
 	if rng == nil {
@@ -191,7 +192,7 @@ func AcceptCall(ctx context.Context, invoker Invoker, requested tl.Dynamic, prot
 	copy(call.gAHash[:], fieldBytes(requested, "g_a_hash"))
 	call.video = flagSet(requested, 6)
 	result, err := invoker.Call(ctx, tl.Dynamic{
-		Name: "phone.acceptCall",
+		Name: mask.PhoneAcceptCall.String(),
 		Fields: map[string]any{
 			"peer":     call.inputPeer(),
 			"g_b":      gB,
@@ -237,7 +238,7 @@ func (x *Call) Confirm(ctx context.Context) error {
 	fingerprint := int64(binary.LittleEndian.Uint64(x.fingerprint[:]))
 	gA := x.gA
 	request := tl.Dynamic{
-		Name: "phone.confirmCall",
+		Name: mask.PhoneConfirmCall.String(),
 		Fields: map[string]any{
 			"peer":            x.inputPeerLocked(),
 			"g_a":             gA,
@@ -292,7 +293,7 @@ func (x *Call) OnConfirmed(gA []byte, fingerprint int64) error {
 
 func (x *Call) Received(ctx context.Context) error {
 	x.mu.Lock()
-	request := tl.Dynamic{Name: "phone.receivedCall", Fields: map[string]any{"peer": x.inputPeerLocked()}}
+	request := tl.Dynamic{Name: mask.PhoneReceivedCall.String(), Fields: map[string]any{"peer": x.inputPeerLocked()}}
 	x.mu.Unlock()
 	_, err := x.invoker.Call(ctx, request)
 	return err
@@ -301,7 +302,7 @@ func (x *Call) Received(ctx context.Context) error {
 func (x *Call) Discard(ctx context.Context, duration int32, reason tl.Dynamic, connectionID int64) error {
 	x.mu.Lock()
 	request := tl.Dynamic{
-		Name: "phone.discardCall",
+		Name: mask.PhoneDiscardCall.String(),
 		Fields: map[string]any{
 			"video":         x.video,
 			"peer":          x.inputPeerLocked(),
@@ -319,7 +320,7 @@ func (x *Call) Discard(ctx context.Context, duration int32, reason tl.Dynamic, c
 func (x *Call) SendSignalingData(ctx context.Context, data []byte) error {
 	x.mu.Lock()
 	request := tl.Dynamic{
-		Name:   "phone.sendSignalingData",
+		Name:   mask.PhoneSendSignalingData.String(),
 		Fields: map[string]any{"peer": x.inputPeerLocked(), "data": data},
 	}
 	x.mu.Unlock()
@@ -381,7 +382,7 @@ func (x *Call) inputPeer() tl.Dynamic {
 
 func (x *Call) inputPeerLocked() tl.Dynamic {
 	return tl.Dynamic{
-		Name: "inputPhoneCall",
+		Name: mask.InputPhoneCall.String(),
 		Fields: map[string]any{
 			"id":          x.callID,
 			"access_hash": x.accessHash,
@@ -397,7 +398,7 @@ func (x *Call) absorb(value tl.Dynamic) error {
 
 func (x *Call) absorbLocked(value tl.Dynamic) error {
 	switch value.Name {
-	case "phoneCall", "phoneCallRequested":
+	case mask.PhoneCall.String(), mask.PhoneCallRequested.String():
 		if x.callID == 0 {
 			x.callID = fieldInt64(value, "id")
 			x.accessHash = fieldInt64(value, "access_hash")
@@ -408,7 +409,7 @@ func (x *Call) absorbLocked(value tl.Dynamic) error {
 			x.gA = fieldBytes(value, "g_a_or_b")
 		}
 		return nil
-	case "phoneCallDiscarded":
+	case mask.PhoneCallDiscarded.String():
 		x.state = StateDiscarded
 		return ErrCall
 	}
@@ -433,7 +434,7 @@ func dhPublic(group core.DHGroup, exponent *big.Int) []byte {
 }
 
 func unwrapPhoneCall(value tl.Dynamic) (tl.Dynamic, error) {
-	if value.Name == "phone.phoneCall" {
+	if value.Name == mask.PhonePhoneCall.String() {
 		inner, ok := value.Fields["phone_call"].(tl.Dynamic)
 		if !ok {
 			return tl.Dynamic{}, ErrCall
@@ -445,16 +446,16 @@ func unwrapPhoneCall(value tl.Dynamic) (tl.Dynamic, error) {
 
 func requestDHConfig(ctx context.Context, invoker Invoker) (core.DHGroup, []byte, error) {
 	result, err := invoker.Call(ctx, tl.Dynamic{
-		Name:   "messages.getDhConfig",
+		Name:   mask.MessagesGetDhConfig.String(),
 		Fields: map[string]any{"version": int32(0), "random_length": int32(256)},
 	})
 	if err != nil {
 		return core.DHGroup{}, nil, err
 	}
-	if result.Name == "messages.dhConfigNotModified" {
+	if result.Name == mask.MessagesDhConfigNotModified.String() {
 		return core.KnownDHGroup(), fieldBytes(result, "random"), nil
 	}
-	if result.Name != "messages.dhConfig" {
+	if result.Name != mask.MessagesDhConfig.String() {
 		return core.DHGroup{}, nil, ErrCall
 	}
 	group, err := core.DHGroupFrom(int(fieldInt32(result, "g")), fieldBytes(result, "p"))
