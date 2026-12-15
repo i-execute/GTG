@@ -118,6 +118,13 @@ func (x *SecretChat) KeyFingerprint() [8]byte {
 	return x.packet.AuthorizationKeyID()
 }
 
+func (x *SecretChat) ActiveVisualization() ([36]byte, error) {
+	if x == nil || x.packet == nil {
+		return [36]byte{}, ErrSecretChat
+	}
+	return SecretChatVisualization(x.packet.auth[:], x.packet.auth[:])
+}
+
 func (x *SecretChat) InitialVisualizationPrefix() [16]byte {
 	if x == nil {
 		return [16]byte{}
