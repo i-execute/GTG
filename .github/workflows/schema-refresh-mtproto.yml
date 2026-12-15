@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.repository == 'i-execute/GTG' || github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - id: gate

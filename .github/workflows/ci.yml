@@ -31,9 +31,11 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version: '1.27.4'
-      - name: restore tests when present
+      - name: restore tests when absent
         run: |
-          if git ls-remote --exit-code --heads origin tests >/dev/null 2>&1; then
+          if [ -n "$(find . -maxdepth 3 -name '*_test.go' -print -quit)" ]; then
+            echo 'repository tests already present; skipping tests branch overlay'
+          elif git ls-remote --exit-code --heads origin tests >/dev/null 2>&1; then
             sh scripts/restore-tests.sh
           else
             echo 'tests branch not present; running repository tests only'

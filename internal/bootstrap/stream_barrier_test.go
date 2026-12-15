@@ -112,6 +112,8 @@ func TestStreamControlBarrierResealsQueuedWithNewSaltAndRecordsDiag(t *testing.T
 	if session.Salt() != updatedSalt {
 		t.Fatalf("salt not updated")
 	}
+	// Wait for writeLoop to finish recording post-write diag entries before snapshotting.
+	stream.Close()
 	diag := session.DiagSnapshot()
 	if len(diag) < 3 {
 		t.Fatalf("expected >= 3 diag entries, got %d", len(diag))

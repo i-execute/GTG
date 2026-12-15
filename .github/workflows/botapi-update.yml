@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   update:
+    if: github.repository == 'i-execute/GTG' || github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +39,6 @@ jobs:
           git add botapi/spec.json botapi/catalog_generated.go botapi/botapi.lock.json
           git commit -m "schema: update bot api catalog"
           git push origin "$branch"
-          gh pr create --base next --head "$branch" --title "Schema update: Bot API catalog" --body "Automated official Bot API documentation refresh. Review the normalized specification and generated catalog before merging." --label schema
+          gh pr create --base main --head "$branch" --title "Schema update: Bot API catalog" --body "Automated official Bot API documentation refresh. Review the normalized specification and generated catalog before merging." --label schema
         env:
           GH_TOKEN: ${{ github.token }}
