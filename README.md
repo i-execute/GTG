@@ -94,8 +94,8 @@ runs them all.
 | Turbo lanes: parallel file transfer up to 8 lanes | works, live-verified |
 | Crypto agility: ml-kem-768, x25519, hybrid | works |
 | Vault v3 GTC1 with post-quantum KEM, full SRP 2FA | works |
-| Secret chats: end-to-end DH, fingerprint verification, TTL self-destruct | works, fake-wire tested |
-| Call signaling: p2p and group calls, RTMP stream params (no media codec) | works, fake-wire tested |
+| Secret chats: end-to-end DH, fingerprint verification, TTL self-destruct | protocol implemented, live e2e is a platform limitation (bots cannot open secret chats) |
+| Call signaling: p2p and group calls, RTMP stream params | signaling implemented, codecs and device capture are application responsibility |
 | Binary hardening: masked TL literals by default, one-command garble build | works |
 
 Architecture state, capability details and honest limits:
