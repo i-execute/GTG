@@ -138,11 +138,11 @@ func runBuild(args []string) {
 	if garbleSeed != "" {
 		seed = garbleSeed
 	}
-	command := []string{"-literals", "-seed=" + seed, "build", "-trimpath", "-ldflags=-s -w"}
+	command := []string{"-literals", "-seed=" + seed}
 	if tiny {
 		command = append(command, "-tiny")
 	}
-	command = append(command, "-o", out)
+	command = append(command, "build", "-trimpath", "-ldflags=-s -w", "-o", out)
 	command = append(command, pkgs...)
 	build := exec.Command(garble, command...)
 	build.Env = append(os.Environ(), "GOTOOLCHAIN=local", defaultEnv("CGO_ENABLED", "0"))

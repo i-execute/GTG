@@ -6,7 +6,7 @@ crypto-agile transport. MIT licensed, no cgo, no code generation.
 ## Install
 
 ```sh
-go get github.com/i-execute/GTG@v0.0.4
+go get github.com/i-execute/GTG@v0.0.7
 ```
 
 ## Dynamic schema first
