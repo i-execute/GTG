@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 )
 
-const GeneratedSchemaDigest = "cca9219412c40a1c5d55f25ea93475502622374bcaf5846b428bf88702e05363"
+const GeneratedSchemaDigest = "750a29ff85bc896f8369618a494cbedda5b21a0827c12fb0f68cee2e77af8325"
 
 const GeneratedSchemaRevision = "November 22, 2026"
 
