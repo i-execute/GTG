@@ -1,0 +1,9 @@
+{
+  "chat": "ANON",
+  "date": 1796560709,
+  "kind": "text",
+  "message_id": 1372,
+  "text": "🛂🛂🛂",
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796560709, \"entities\": [{\"custom_emoji_id\": \"ANON\", \"length\": 2, \"offset\": 0, \"type\": \"custom_emoji\"}, {\"custom_emoji_id\": \"ANON\", \"length\": 2, \"offset\": 2, \"type\": \"custom_emoji\"}, {\"custom_emoji_id\": \"ANON\", \"length\": 2, \"offset\": 4, \"type\": \"custom_emoji\"}], \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1372, \"text\": \"🛂🛂🛂\"}"
+}

@@ -1,0 +1,8 @@
+{
+  "chat": "ANON",
+  "date": 1796567323,
+  "kind": "poll",
+  "message_id": 1522,
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796567323, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1522, \"poll\": {\"allows_multiple_answers\": true, \"allows_revoting\": true, \"description\": \"типо описание\", \"id\": \"ANON\", \"is_anonymous\": false, \"is_closed\": false, \"members_only\": false, \"options\": [{\"persistent_id\": \"0\", \"text\": \"вот 1\", \"voter_count\": 0}, {\"persistent_id\": \"1\", \"text\": \"вот 2\", \"voter_count\": 0}, {\"media\": {\"photo\": [{\"file_id\": \"ANON\", \"file_size\": 1845, \"file_unique_id\": \"ANON\", \"height\": 71, \"width\": 90}, {\"file_id\": \"ANON\", \"file_size\": 27367, \"file_unique_id\": \"ANON\", \"height\": 251, \"width\": 320}, {\"file_id\": \"ANON\", \"file_size\": 51676, \"file_unique_id\": \"ANON\", \"height\": 498, \"width\": 634}]}, \"persistent_id\": \"2\", \"text\": \"вот с фоткойо\", \"voter_count\": 0}, {\"persistent_id\": \"3\", \"text\": \"😏😏😏 эмодзи\", \"text_entities\": [{\"custom_emoji_id\": \"ANON\", \"length\": 2, \"offset\": 0, \"type\": \"custom_emoji\"}, {\"custom_emoji_id\": \"ANON\", \"length\": 2, \"offset\": 2, \"type\": \"custom_emoji\"}, {\"custom_emoji_id\": \"ANON\", \"length\": 2, \"offset\": 4, \"type\": \"custom_emoji\"}], \"voter_count\": 0}], \"question\": \"тест \", \"total_voter_count\": 0, \"type\": \"regular\"}}"
+}

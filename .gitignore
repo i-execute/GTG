@@ -1,0 +1,201 @@
+# Official GitHub .gitignore templates:
+# - https://raw.githubusercontent.com/github/gitignore/main/Go.gitignore
+# - https://raw.githubusercontent.com/github/gitignore/main/Rust.gitignore
+# - https://raw.githubusercontent.com/github/gitignore/main/Python.gitignore
+# - https://raw.githubusercontent.com/github/gitignore/main/Global/Windows.gitignore
+# - https://raw.githubusercontent.com/github/gitignore/main/Global/Linux.gitignore
+# - https://raw.githubusercontent.com/github/gitignore/main/Global/macOS.gitignore
+# - https://raw.githubusercontent.com/github/gitignore/main/Global/VisualStudioCode.gitignore
+# - https://raw.githubusercontent.com/github/gitignore/main/Global/JetBrains.gitignore
+
+# === Go (github/gitignore Go.gitignore) ===
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.html
+coverage.txt
+coverage.xml
+*.coverprofile
+profile.cov
+go.work
+go.work.sum
+
+# === Project build artifacts & binaries ===
+/gtg-build
+/gtgctl
+/gtg-cache/
+/tdlib-lock.json
+/schema-inspect
+/schema-inspect-verified
+/deploy/
+/gtg-live
+/gtg-live.exe
+/gtg
+/gtg.exe
+dist/
+.bla-hardened/
+.blarc
+.bla-manifest.json
+bla.config.json
+benchmarks/bin/
+benchmarks/rs/target/
+benchmarks/rs/debug/
+benchmarks/rs/**/*.rs.bk
+benchmarks/rs/**/*.pdb
+benchmarks/rs/**/mutants.out*/
+benchmarks/rs/**/rustc-ice-*.txt
+benchmarks/rs/Cargo.lock
+benchmarks/py/.venv/
+benchmarks/py/__pycache__/
+benchmarks/py/**/*.py[codz]
+benchmarks/py/**/.pytest_cache/
+benchmarks/py/**/.mypy_cache/
+benchmarks/py/**/.ruff_cache/
+benchmarks/py/build/
+benchmarks/py/wheels/
+benchmarks/results.json
+
+# === Secrets, credentials, private env & keys ===
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+*.secret
+secrets/
+
+# === Telegram sessions, encrypted vaults & local runtime data ===
+*.session
+*.session-journal
+*.vault
+*-vault.bin
+vault.bin
+session.json
+sessions/
+.gtg/
+schema-cache/
+handoff/
+private/
+exports/
+conversations/
+private-media/
+logs/
+*.log
+!evidence/*.log
+.cache/
+tmp/
+temp/
+
+# === Agent / browser local profiles ===
+.agent/
+.claude/
+.codex/
+.cursor/
+browser_profile/
+
+# === Windows (github/gitignore Global/Windows.gitignore) ===
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# === Linux (github/gitignore Global/Linux.gitignore) ===
+*~
+.fuse_hidden*
+.directory
+.Trash/
+.Trash-*
+.nfs*
+nohup.out
+
+# === macOS (github/gitignore Global/macOS.gitignore) ===
+.DS_Store
+.localized
+__MACOSX/
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.com.apple.timemachine.supported
+.PKInstallSandboxManager
+.PKInstallSandboxManager-SystemSoftware
+.hotfiles.btree
+.vol
+.file
+.disk_label*
+lost+found
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# === Visual Studio Code (github/gitignore Global/VisualStudioCode.gitignore) ===
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+!*.code-workspace
+*.vsix
+
+# === JetBrains (github/gitignore Global/JetBrains.gitignore) ===
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+.idea/**/aws.xml
+.idea/**/contentModel.xml
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+cmake-build-*/
+*.iws
+out/
+.idea_modules/
+atlassian-ide-plugin.xml
+.idea/replstate.xml
+.idea/sonarlint/
+.idea/sonarlint.xml
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
+.idea/httpRequests
+http-client.private.env.json
+.idea/caches/build_file_checksums.ser
+.idea/.cache/.Apifox_Helper
+.idea/ApifoxUploaderProjectSetting.xml
+.idea/**/copilot.data.migration.*.xml
+.idea/kubernetes/configs/kubeconfig_*
+
+*.gtg-refresh.lock

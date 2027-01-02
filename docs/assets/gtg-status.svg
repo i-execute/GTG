@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="76" viewBox="0 0 472 76" role="img" aria-labelledby="title">
+  <title id="title">Bundled snapshots: MTProto layer 238; Bot API: 194 methods and 426 types.</title>
+  <style>.panel{fill:#fff;stroke:#bbb}.rule{stroke:#ccc}.label{fill:#515151;font:10px monospace;letter-spacing:1px}.value{fill:#111;font:bold 24px sans-serif}@media(prefers-color-scheme:dark){.panel{fill:#101010;stroke:#444}.rule{stroke:#444}.label{fill:#aaa}.value{fill:#f4f4f4}}</style>
+  <rect class="panel" x=".5" y=".5" width="471" height="75" rx="8"/>
+  <path class="rule" d="M151.5 14v48m152-48v48"/>
+  <text class="label" x="16" y="25">MTPROTO LAYER</text><text class="value" x="16" y="55">238</text>
+  <text class="label" x="168" y="25">BOT METHODS</text><text class="value" x="168" y="55">194</text>
+  <text class="label" x="320" y="25">BOT TYPES</text><text class="value" x="320" y="55">426</text>
+</svg>

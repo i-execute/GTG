@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTG Multi-Userbot Pool</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; background: var(--tg-theme-bg-color, #0f172a); color: var(--tg-theme-text-color, #f8fafc); }
+    .card { background: var(--tg-theme-secondary-bg-color, #1e293b); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #0ea5e9; color: #0f172a; }
+    .badge.quarantined { background: #ef4444; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 style="margin:0 0 6px;">GTG Userbot Pool</h2>
+    <div id="summary">Loading pool status...</div>
+  </div>
+  <div class="card" id="accounts"></div>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    async function refresh() {
+      const res = await fetch("/api/pool", { headers: { "X-Telegram-Init-Data": tg ? tg.initData : "" } });
+      const data = await res.json();
+      if (!res.ok) { document.getElementById("summary").textContent = data.error || res.status; return; }
+      document.getElementById("summary").textContent = "Accounts: " + data.accounts.length + " · Active chats: " + data.stats.active_chats;
+      document.getElementById("accounts").innerHTML = data.accounts.map(a =>
+        `<div class="row"><span><b>${a.id}</b> (dc${a.dc}, events=${a.events_count})</span><span class="badge ${a.status}">${a.status}</span></div>`
+      ).join("") || "No accounts configured.";
+    }
+    refresh();
+  </script>
+</body>
+</html>

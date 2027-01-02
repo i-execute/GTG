@@ -1,0 +1,10 @@
+{
+  "chat": "ANON",
+  "date": 1796565534,
+  "forwarded": true,
+  "kind": "text",
+  "message_id": 1463,
+  "text": "🛂🛂🛂",
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796565534, \"entities\": [{\"custom_emoji_id\": \"ANON\", \"length\": 2, \"offset\": 0, \"type\": \"custom_emoji\"}, {\"custom_emoji_id\": \"ANON\", \"length\": 2, \"offset\": 2, \"type\": \"custom_emoji\"}, {\"custom_emoji_id\": \"ANON\", \"length\": 2, \"offset\": 4, \"type\": \"custom_emoji\"}], \"forward_date\": 1796560709, \"forward_from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"forward_origin\": {\"date\": 1796560709, \"sender_user\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"type\": \"user\"}, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1463, \"text\": \"🛂🛂🛂\"}"
+}

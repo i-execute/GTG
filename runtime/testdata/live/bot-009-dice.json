@@ -1,0 +1,8 @@
+{
+  "chat": "ANON",
+  "date": 1796567344,
+  "kind": "dice",
+  "message_id": 1526,
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796567344, \"dice\": {\"emoji\": \"🎲\", \"value\": 2}, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1526}"
+}

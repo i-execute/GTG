@@ -1,0 +1,10 @@
+{
+  "chat": "ANON",
+  "date": 1796559663,
+  "kind": "text",
+  "message_id": 1354,
+  "reply_to": 1347,
+  "text": ".l кит гтг бенч",
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796559663, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1354, \"reply_to_message\": {\"caption\": \"Репозиторий GTG-bench (полный, с .git) — ветка next-r5 HEAD ef6b356, синхронен с origin/next-r4. Без .env и секретов. SHA-256: 80ed9eb07f61358c3e0abc019883fc3748eb9bff3e98e90ac84f74f4a83d4912\", \"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796556929, \"document\": {\"file_id\": \"ANON\", \"file_name\": \"gtg-bench-repo.tar.gz\", \"file_size\": 164626, \"file_unique_id\": \"ANON\"}, \"from\": {\"first_name\": \"Bot Agent\", \"id\": 900000001, \"is_bot\": true, \"username\": \"ArenaAI_agent_Bot\"}, \"message_id\": 1347}, \"text\": \".l кит гтг бенч\"}"
+}

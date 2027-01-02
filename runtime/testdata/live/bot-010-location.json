@@ -1,0 +1,9 @@
+{
+  "chat": "ANON",
+  "date": 1796567386,
+  "forwarded": true,
+  "kind": "location",
+  "message_id": 1528,
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796567386, \"forward_date\": 1796567380, \"forward_from\": {\"first_name\": \"lexenz\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"username\": \"Iexenz\"}, \"forward_origin\": {\"date\": 1796567380, \"sender_user\": {\"first_name\": \"lexenz\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"username\": \"Iexenz\"}, \"type\": \"user\"}, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"location\": {\"latitude\": 55.619034, \"longitude\": 37.720569}, \"message_id\": 1528}"
+}

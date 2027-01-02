@@ -1,0 +1,25 @@
+[Unit]
+Description=GTG application instance %i
+After=network.target
+
+[Service]
+Type=exec
+ExecStart=/opt/gtg-app/%i/app
+User=gtg-%i
+DynamicUser=yes
+StateDirectory=gtg-%i
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/gtg-%i
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+LimitCORE=0
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+{
+  "chat": "ANON",
+  "date": 1796567263,
+  "kind": "document",
+  "message_id": 1520,
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796567263, \"document\": {\"file_id\": \"ANON\", \"file_name\": \"go-to-goal.skill\", \"file_size\": 19381, \"file_unique_id\": \"ANON\", \"mime_type\": \"application/binary\"}, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1520}"
+}

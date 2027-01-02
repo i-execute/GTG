@@ -1,0 +1,37 @@
+name: schema-update
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: mtproto-snapshot
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'i-execute/GTG' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.5'
+      - run: sh scripts/update-tdlib-runtime.sh
+      - run: sh scripts/verify-generated-snapshot.sh mtproto
+      - id: diff
+        run: sh scripts/schema-snapshot-files.sh changed mtproto >> "$GITHUB_OUTPUT"
+      - if: steps.diff.outputs.changed == 'true'
+        run: |
+          go test -p 1 -count=1 ./...
+          go vet -p 1 ./...
+          python3 scripts/check-source-only.py
+      - if: steps.diff.outputs.changed == 'true'
+        run: sh scripts/propose-schema-snapshot.sh mtproto
+        env:
+          GH_TOKEN: ${{ github.token }}

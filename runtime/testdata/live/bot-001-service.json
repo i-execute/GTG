@@ -1,0 +1,8 @@
+{
+  "chat": "ANON",
+  "date": 1796553876,
+  "kind": "service",
+  "message_id": 1340,
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796553876, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1340, \"pinned_message\": {\"caption\": \"GTG stage6 handoff: HEAD d05274b, live L3-L9 all PASS, stage6-validation ALL PASS [part 1/3]\", \"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796553813, \"document\": {\"file_id\": \"ANON\", \"file_name\": \"gtg-handoff-stage6.tar.gz.part-aa\", \"file_size\": 47185920, \"file_unique_id\": \"ANON\"}, \"from\": {\"first_name\": \"Bot Agent\", \"id\": 900000001, \"is_bot\": true, \"username\": \"ArenaAI_agent_Bot\"}, \"message_id\": 1334}}"
+}

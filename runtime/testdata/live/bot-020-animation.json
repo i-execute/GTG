@@ -1,0 +1,8 @@
+{
+  "chat": "ANON",
+  "date": 1796560703,
+  "kind": "animation",
+  "message_id": 1368,
+  "transport": "bot",
+  "update_json": "{\"animation\": {\"duration\": 7, \"file_id\": \"ANON\", \"file_size\": 1152108, \"file_unique_id\": \"ANON\", \"height\": 576, \"mime_type\": \"video/mp4\", \"thumb\": {\"file_id\": \"ANON\", \"file_size\": 17351, \"file_unique_id\": \"ANON\", \"height\": 223, \"width\": 320}, \"thumbnail\": {\"file_id\": \"ANON\", \"file_size\": 17351, \"file_unique_id\": \"ANON\", \"height\": 223, \"width\": 320}, \"width\": 828}, \"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796560703, \"document\": {\"file_id\": \"ANON\", \"file_size\": 1152108, \"file_unique_id\": \"ANON\", \"mime_type\": \"video/mp4\", \"thumb\": {\"file_id\": \"ANON\", \"file_size\": 17351, \"file_unique_id\": \"ANON\", \"height\": 223, \"width\": 320}, \"thumbnail\": {\"file_id\": \"ANON\", \"file_size\": 17351, \"file_unique_id\": \"ANON\", \"height\": 223, \"width\": 320}}, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1368}"
+}

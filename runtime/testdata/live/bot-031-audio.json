@@ -1,0 +1,9 @@
+{
+  "chat": "ANON",
+  "date": 1796560762,
+  "forwarded": true,
+  "kind": "audio",
+  "message_id": 1379,
+  "transport": "bot",
+  "update_json": "{\"audio\": {\"duration\": 181, \"file_id\": \"ANON\", \"file_name\": \"Reysvig - Wir sind des Geyers schwarzer Haufen_cover.mp3\", \"file_size\": 4838859, \"file_unique_id\": \"ANON\", \"mime_type\": \"audio/mpeg\", \"performer\": \"Reysvig\", \"thumb\": {\"file_id\": \"ANON\", \"file_size\": 34584, \"file_unique_id\": \"ANON\", \"height\": 320, \"width\": 320}, \"thumbnail\": {\"file_id\": \"ANON\", \"file_size\": 34584, \"file_unique_id\": \"ANON\", \"height\": 320, \"width\": 320}, \"title\": \"Wir sind des Geyers schwarzer Haufen\"}, \"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796560762, \"forward_date\": 1796485567, \"forward_from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"forward_origin\": {\"date\": 1796485567, \"sender_user\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"type\": \"user\"}, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1379}"
+}

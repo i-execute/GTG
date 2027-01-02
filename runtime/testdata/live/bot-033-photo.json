@@ -1,0 +1,8 @@
+{
+  "chat": "ANON",
+  "date": 1796561028,
+  "kind": "photo",
+  "message_id": 1381,
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796561028, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1381, \"photo\": [{\"file_id\": \"ANON\", \"file_size\": 1845, \"file_unique_id\": \"ANON\", \"height\": 71, \"width\": 90}, {\"file_id\": \"ANON\", \"file_size\": 27367, \"file_unique_id\": \"ANON\", \"height\": 251, \"width\": 320}, {\"file_id\": \"ANON\", \"file_size\": 51676, \"file_unique_id\": \"ANON\", \"height\": 498, \"width\": 634}]}"
+}

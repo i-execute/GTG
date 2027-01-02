@@ -1,0 +1,8 @@
+{
+  "chat": "ANON",
+  "date": 1796560736,
+  "kind": "voice",
+  "message_id": 1378,
+  "transport": "bot",
+  "update_json": "{\"chat\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"type\": \"private\", \"username\": \"i_execute\"}, \"date\": 1796560736, \"from\": {\"first_name\": \"Forget me not\", \"id\": 900000001, \"is_bot\": false, \"is_premium\": true, \"language_code\": \"ru\", \"username\": \"i_execute\"}, \"message_id\": 1378, \"voice\": {\"duration\": 4, \"file_id\": \"ANON\", \"file_size\": 19037, \"file_unique_id\": \"ANON\", \"mime_type\": \"audio/ogg\"}}"
+}

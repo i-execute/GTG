@@ -1,0 +1,42 @@
+name: render-readme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'docs/assets/gtg-status.svg'
+      - 'schema/runtime.lock.json'
+      - 'botapi/spec.json'
+      - 'botapi/botapi.lock.json'
+      - 'scripts/render-readme.mjs'
+      - 'scripts/test-render-readme.mjs'
+      - '.github/workflows/readme.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: render-readme
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.repository == 'i-execute/GTG' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test scripts/test-render-readme.mjs
+      - run: node scripts/render-readme.mjs
+      - run: node scripts/render-readme.mjs --check
+      - id: diff
+        run: sh scripts/schema-snapshot-files.sh changed readme >> "$GITHUB_OUTPUT"
+      - if: steps.diff.outputs.changed == 'true'
+        run: sh scripts/propose-schema-snapshot.sh readme
+        env:
+          GH_TOKEN: ${{ github.token }}

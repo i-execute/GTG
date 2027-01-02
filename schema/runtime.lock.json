@@ -1,0 +1,22 @@
+{
+  "source": "tdlib/td",
+  "commit": "61f2c63ee8aa0020f00d1d937b3eefb47a466767",
+  "layer": 238,
+  "files": {
+    "Version.h": {
+      "url": "https://raw.githubusercontent.com/tdlib/td/61f2c63ee8aa0020f00d1d937b3eefb47a466767/td/telegram/Version.h",
+      "sha256": "6dd7958ca9fa6b6ff693cd354f0aaece349705615cc76c23056eac3fd7446655",
+      "size": 2519
+    },
+    "mtproto_api.tl": {
+      "url": "https://raw.githubusercontent.com/tdlib/td/61f2c63ee8aa0020f00d1d937b3eefb47a466767/td/generate/scheme/mtproto_api.tl",
+      "sha256": "bde4942be06dc112dfc655e2a8aa5163a4e3aa0d859d7840cfc76ec3a00654c4",
+      "size": 4057
+    },
+    "telegram_api.tl": {
+      "url": "https://raw.githubusercontent.com/tdlib/td/61f2c63ee8aa0020f00d1d937b3eefb47a466767/td/generate/scheme/telegram_api.tl",
+      "sha256": "77499b25fdd2ea849641e3fa208ec14077357353a4d0076692b6717ae6aed34c",
+      "size": 312714
+    }
+  }
+}
